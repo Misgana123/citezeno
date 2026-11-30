@@ -49,6 +49,7 @@ export type ShelfItem = {
 export type PdfTextStatus = 'pending' | 'done' | 'none' | 'failed';
 export type ShelfPdf = { id: string; fileName: string; sizeBytes: number; pageCount: number | null; textStatus: PdfTextStatus };
 
-export type Project = { id: string; name: string; createdAt: string; count: number };
+/* updatedAt: when a paper last joined it (or when it was created) */
+export type Project = { id: string; name: string; createdAt: string; updatedAt: string; count: number };
 export type Folder = { id: string; projectId: string; name: string; createdAt: string; count: number };
 export type Tag = { id: string; name: string; color: string | null; count: number };

@@ -8,8 +8,8 @@ import { readHref } from './api';
 import './read-button.css';
 
 /* A row of the papers the user opened last in the reader, with the page they
-   reached. Shown on the shelf and the home screen; hidden until there is one. */
-export function ContinueReading({ limit = 4, className = '' }: { limit?: number; className?: string }) {
+   reached; hidden until there is one. "strip": one line of small links (the shelf). */
+export function ContinueReading({ limit = 4, className = '', variant = 'cards' }: { limit?: number; className?: string; variant?: 'cards' | 'strip' }) {
   const [papers, setPapers] = useState<ReadingPosition[] | null>(null);
   useEffect(() => {
     const ctl = new AbortController();
@@ -20,6 +20,19 @@ export function ContinueReading({ limit = 4, className = '' }: { limit?: number;
     return () => ctl.abort();
   }, []);
   if (!papers?.length) return null;
+  if (variant === 'strip')
+    return (
+      <nav className={`rd-strip ${className}`.trim()} aria-label="Continue reading">
+        <span className="rd-strip-h">Continue reading</span>
+        {papers.slice(0, limit).map((p) => (
+          <Link key={p.paperId} href={readHref(p.paperId)} prefetch={false} className="rd-strip-item" title={p.title}>
+            <Icon name="book" />
+            <span>{p.title}</span>
+            <small>{p.pageCount ? `p. ${p.page}/${p.pageCount}` : `p. ${p.page}`}</small>
+          </Link>
+        ))}
+      </nav>
+    );
   return (
     <section className={`rd-cont ${className}`.trim()} aria-label="Continue reading">
       <h3 className="rd-cont-h">

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLab } from '../labs/useLab';
 import { Icon } from '../Icon';
 import { setShelfSpace } from './api';
+import { useMenu } from './useMenu';
 
 /* Which shelf the page shows: yours, your lab's, or a lab where you're a guest.
    The choice is remembered in this browser; the page re-mounts the shelf for it. */
@@ -52,24 +53,47 @@ export function useShelfSpace(): { space: string | null; options: SpaceOption[];
   return { space, options, setSpace, label: options.find((o) => o.value === space)?.label ?? null };
 }
 
-/* The switch at the top of the shelf's sidebar (only when the user is in a lab). */
-export function SpaceSwitch({ space, options, onChange }: { space: string | null; options: SpaceOption[]; onChange(v: string | null): void }): ReactNode {
-  if (!options.length) return null;
+/* The eyebrow over the shelf's title: which shelf this is, and (in a lab)
+   a menu to switch between your own shelf and the lab's. */
+export function SpaceMenu({ space, options, onChange }: { space: string | null; options: SpaceOption[]; onChange(v: string | null): void }): ReactNode {
+  const { lab } = useLab();
+  const m = useMenu();
+  const current = options.find((o) => o.value === space) ?? null;
+  const label = current ? `${current.label} · ${current.guest ? 'shared with you' : 'shared shelf'}` : 'Personal shelf';
+  if (!options.length)
+    return (
+      <span className="sh-space-btn is-static">
+        <Icon name="user" />
+        {label}
+      </span>
+    );
+  const pick = (v: string | null) => {
+    m.close();
+    if (v !== space) onChange(v);
+  };
   return (
-    <div className="sh-side-sec sh-spaces" role="radiogroup" aria-label="Which shelf">
-      <button type="button" role="radio" aria-checked={!space} className={`sh-space${!space ? ' is-on' : ''}`} onClick={() => onChange(null)}>
-        <Icon name="layers" />
-        My shelf
+    <div className="sh-pop-wrap" ref={m.ref}>
+      <button type="button" className="sh-space-btn" aria-haspopup="menu" aria-expanded={m.open} onClick={m.toggle}>
+        <Icon name={current ? 'users' : 'user'} />
+        {label}
+        <Icon name="chevron" className="sh-chev" />
       </button>
-      {options.map((o) => (
-        <button key={o.value} type="button" role="radio" aria-checked={space === o.value} className={`sh-space${space === o.value ? ' is-on' : ''}`} onClick={() => onChange(o.value)}>
-          <Icon name="users" />
-          <span>
-            {o.label}
-            <small>{o.guest ? 'Shared with you' : 'Lab shelf'}</small>
-          </span>
-        </button>
-      ))}
+      {m.open && (
+        <div className="sh-pop sh-space-pop" role="menu" aria-label="Which shelf">
+          <button type="button" role="menuitemradio" aria-checked={!space} className={`sh-mi${!space ? ' is-on' : ''}`} onClick={() => pick(null)}>
+            <Icon name="user" />
+            Personal shelf
+            {!space && <span className="sh-mi-n">✓</span>}
+          </button>
+          {options.map((o) => (
+            <button key={o.value} type="button" role="menuitemradio" aria-checked={space === o.value} className={`sh-mi${space === o.value ? ' is-on' : ''}`} onClick={() => pick(o.value)}>
+              <Icon name="users" />
+              {o.label}
+              <span className="sh-mi-n">{o.guest ? 'guest' : lab?.members?.length ? `${lab.members.length} member${lab.members.length === 1 ? '' : 's'}` : 'lab'}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

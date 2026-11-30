@@ -19,6 +19,9 @@ export type TileInfo = {
   action: 'Read' | 'Continue';
   /* the reader's "Page 6 of 18" */
   where: string | null;
+  /* under the tile: "Matched to a paper" or "Your document", then "40% read" or "Finished" */
+  kind: 'Matched to a paper' | 'Your document';
+  read: string | null;
 };
 
 const DAY = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' });
@@ -46,5 +49,7 @@ export function tileInfo(item: ShelfItem, now = new Date()): TileInfo {
     progress,
     action: page && page > 1 && (!pages || page < pages) ? 'Continue' : 'Read',
     where: page && pages ? `Page ${page} of ${pages}` : null,
+    kind: p.origin === 'provider' ? 'Matched to a paper' : 'Your document',
+    read: progress === 1 ? 'Finished' : progress && page && page > 1 ? `${Math.round(progress * 100)}% read` : null,
   };
 }

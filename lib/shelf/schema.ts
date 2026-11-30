@@ -198,6 +198,11 @@ create table if not exists shelf_notice (
   "readAt"    timestamptz
 );
 create index if not exists shelf_notice_unread on shelf_notice ("userId", "createdAt" desc) where "readAt" is null;
+
+-- Shelf page (v13): when a paper joined a project, so a project shows when it
+-- last changed. Older memberships stay null and fall back to the paper's addedAt.
+alter table shelf_item_project add column if not exists "addedAt" timestamptz;
+alter table shelf_item_project alter column "addedAt" set default now();
 `;
 
 /* Shelf tables from before paper IDs named their provider (shelf_paper had an

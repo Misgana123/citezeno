@@ -42,6 +42,15 @@ export function download(data: BlobPart, name: string, mime: string) {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+/* The papers in view as an APA reference list (alphabetical), copied to the clipboard. */
+export async function copyCitations(query: URLSearchParams, onProgress?: (done: number, total: number) => void): Promise<number> {
+  const items = await fetchItems(query, onProgress);
+  const { referenceText } = await import('../../chat/file/citation');
+  const refs = await Promise.all(items.map((i) => referenceText(i.paper)));
+  await navigator.clipboard.writeText(refs.sort((a, b) => a.localeCompare(b)).join('\n\n'));
+  return items.length;
+}
+
 export async function exportFile(format: ExportFormat, query: URLSearchParams, groups: Groups, baseName: string, onProgress?: (done: number, total: number) => void): Promise<number> {
   const items = await fetchItems(query, onProgress);
   const f = EXPORT_FILES[format];

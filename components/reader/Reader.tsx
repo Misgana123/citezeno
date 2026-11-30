@@ -35,11 +35,14 @@ export function Reader({
   paperId,
   pdfId = null,
   chatId = null,
+  ask = false,
   slots,
   space = null,
 }: {
   paperId: string;
   pdfId?: string | null;
+  /* opened with "Ask about it" (the shelf): start on the assistant's tab */
+  ask?: boolean;
   /* reading from a lab's shelf: "lab:<id>" */
   space?: string | null;
   /* a conversation to continue in the side panel (from the assistant or the sidebar) */
@@ -172,6 +175,15 @@ export function Reader({
     },
     [phone, tablet, setLayout],
   );
+  // "Ask about it": once the paper has loaded, show the assistant (when it can answer about this paper)
+  const asked = useRef(false);
+  const ready = !!data;
+  const canAsk = !!data?.ai;
+  useEffect(() => {
+    if (!ask || asked.current || !ready) return;
+    asked.current = true;
+    if (canAsk) showPanel('chat');
+  }, [ask, ready, canAsk, showPanel]);
   const toChat = useCallback(
     (kind: ChatRequest['kind'], quote: string, page: number) => {
       setChatRequest({ kind, quote, page, key: Date.now() });

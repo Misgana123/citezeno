@@ -6,14 +6,17 @@ import { shelfRoute } from '@/lib/shelf/route';
 import { saveManualPaper } from '@/lib/shelf/service/save-manual';
 import { saveFoundPaper } from '@/lib/shelf/service/save-found';
 import { listItems } from '@/lib/shelf/store/items';
+import { statusCounts } from '@/lib/shelf/store/counts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-/* The user's shelf: filters, sorting and pages from the query string. */
+/* The user's shelf: filters, sorting and pages from the query string. The
+   first page also counts the view's papers by reading status. */
 export const GET = shelfRoute(async ({ req, db, userId }) => {
   const query = parseListRequest(new URL(req.url).searchParams);
-  return json(await listItems(db, userId, query));
+  const [page, counts] = await Promise.all([listItems(db, userId, query), query.page === 1 && !query.ids ? statusCounts(db, userId, query) : null]);
+  return json(counts ? { ...page, statusCounts: counts } : page);
 });
 
 /* Save a paper: from Find Papers, after a DOI / link / title lookup, or typed

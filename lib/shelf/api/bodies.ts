@@ -58,7 +58,7 @@ export const bulkBody = z.discriminatedUnion('action', [
 export type BulkBody = z.infer<typeof bulkBody>;
 
 /* POST /api/shelf/duplicates */
-export const duplicateBody = z.object({ action: z.enum(['merge', 'keep_both']), a: ID, b: ID });
+export const duplicateBody = z.object({ action: z.enum(['merge', 'keep_both']), a: ID, b: ID, keep: ID.optional() });
 
 /* POST /api/shelf/pdfs: about to upload one PDF (optionally onto an item). */
 export const pdfBeginBody = z.object({

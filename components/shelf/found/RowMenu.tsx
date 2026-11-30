@@ -26,31 +26,38 @@ export function RowMenu({ item, onOpen, onStatus, onRemove }: { item: ShelfItem;
     f();
   };
   return (
-    <div className="sh-rowmenu" ref={box}>
+    <div className="sh-pop-wrap sh-rowmenu" ref={box}>
       <button type="button" className="sh-dots" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label={`Actions for “${p.title}”`}>
         <Icon name="dots" />
       </button>
       {open && (
-        <div className="umenu-pop sh-rowmenu-pop" role="menu">
-          <Link role="menuitem" href={readHref(p.id, pdf?.id, shelfSpace())} prefetch={false} onClick={close}>
+        <div className="sh-pop is-right sh-rowmenu-pop" role="menu">
+          <Link role="menuitem" className="sh-mi" href={readHref(p.id, pdf?.id, shelfSpace())} prefetch={false} onClick={close}>
             <Icon name="book" /> {hasPdf ? 'Read' : 'Read abstract'}
           </Link>
-          <button type="button" role="menuitem" onClick={run(() => onOpen(item))}>
+          <button type="button" role="menuitem" className="sh-mi" onClick={run(() => onOpen(item))}>
             <Icon name="pencil" /> Details, tags and notes
           </button>
           {link && (
-            <a role="menuitem" href={link.href} target="_blank" rel="noopener noreferrer" onClick={close}>
-              <Icon name="external" /> <span className="sh-rowmenu-ell">{link.label}</span>
+            <a role="menuitem" className="sh-mi" href={link.href} target="_blank" rel="noopener noreferrer" onClick={close}>
+              <Icon name="external" /> <span className="sh-mi-name">{link.label}</span>
             </a>
           )}
-          <span className="sh-rowmenu-h">Reading status</span>
+          <div className="sh-mh">Reading status</div>
           {READING_STATUSES.map((s) => (
-            <button key={s} type="button" role="menuitemradio" aria-checked={item.readingStatus === s} onClick={run(() => onStatus(item, s))}>
-              <Icon name={item.readingStatus === s ? 'check' : 'minus'} className={item.readingStatus === s ? '' : 'sh-rowmenu-off'} /> {STATUS_LABELS[s]}
+            <button
+              key={s}
+              type="button"
+              role="menuitemradio"
+              aria-checked={item.readingStatus === s}
+              className={`sh-mi${item.readingStatus === s ? ' is-on' : ''}`}
+              onClick={run(() => onStatus(item, s))}
+            >
+              {item.readingStatus === s ? <Icon name="check" /> : <span className="sh-mi-pad" />} {STATUS_LABELS[s]}
             </button>
           ))}
-          <hr />
-          <button type="button" role="menuitem" className="is-danger" onClick={run(() => onRemove(item))}>
+          <div className="sh-msep" />
+          <button type="button" role="menuitem" className="sh-mi is-danger" onClick={run(() => onRemove(item))}>
             <Icon name="trash" /> Remove from shelf
           </button>
         </div>

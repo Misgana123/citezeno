@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Icon } from '../../Icon';
 import { shelfFetch } from '../api';
 import { fileSize } from '../pdf/upload';
 
@@ -23,14 +24,18 @@ export function StorageMeter({ version, onManage }: { version: number; onManage:
   const used = fileSize(u.usedBytes).replace(/ MB$/, '');
   const limit = `${Math.round(u.limitBytes / 1048576)} MB`;
   return (
-    <button type="button" className="sh-storage" onClick={onManage} title="Manage your PDFs">
-      <span>Storage</span>
-      <span className="sh-bar" role="meter" aria-label="PDF storage used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
-        <i style={{ width: `${pct}%` }} className={pct > 90 ? 'is-full' : undefined} />
-      </span>
-      <span>
+    <>
+      <span className="sh-meter" title="PDF storage">
+        <Icon name="database" />
+        <span className="sh-meter-bar" role="meter" aria-label="PDF storage used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
+          <i style={{ width: `${pct}%` }} className={pct > 90 ? 'is-full' : undefined} />
+        </span>
         {used} of {limit}
+        <button type="button" onClick={onManage}>
+          Manage files
+        </button>
       </span>
-    </button>
+      <span className="sh-vr" />
+    </>
   );
 }

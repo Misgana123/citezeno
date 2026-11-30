@@ -6,20 +6,22 @@ import { updatePrivate } from '../store/papers';
 import { movePdfs } from '../store/pdfs';
 import type { ShelfItem } from '../types';
 
-/* Merge two shelf items that are the same paper. The one with the more
-   complete details stays (an OpenAlex record always wins; two private records
-   are combined field by field). Every project, folder, tag, note and PDF from
-   both ends up on the one that stays; the other is removed. */
+/* Merge two shelf items that are the same paper. The one the user picked
+   stays, else the one with the more complete details (an OpenAlex record
+   always wins); two private records are combined field by field. Every
+   project, folder, tag, note and PDF from both ends up on the one that stays;
+   the other is removed. */
 
 export type MergeResult = { item: ShelfItem; removedId: string };
 
-export async function mergeItems(db: Db, userId: string, x: string, y: string): Promise<MergeResult> {
+export async function mergeItems(db: Db, userId: string, x: string, y: string, keepId?: string): Promise<MergeResult> {
   if (x === y) throw new ShelfError('bad_request', 'Pick two different papers to merge.');
+  if (keepId && keepId !== x && keepId !== y) throw new ShelfError('bad_request', 'Keep one of the two papers.');
   return tx(db, async (q) => {
     const a = await getItem(q, userId, x);
     const b = await getItem(q, userId, y);
     if (!a || !b) throw new ShelfError('not_found', 'One of these papers is no longer on your shelf.');
-    const [keep, drop] = completeness(b.paper) > completeness(a.paper) ? [b, a] : [a, b];
+    const [keep, drop] = keepId ? (keepId === b.id ? [b, a] : [a, b]) : completeness(b.paper) > completeness(a.paper) ? [b, a] : [a, b];
 
     if (keep.paper.origin !== 'provider' && drop.paper.origin !== 'provider' && keep.paper.id !== drop.paper.id) {
       const { id: _id, provider: _pr, origin: _o, ...details } = fillDetails(keep.paper, drop.paper);

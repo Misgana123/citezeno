@@ -114,6 +114,22 @@ describe.skipIf(!TEST_DB_URL)('possible duplicates and merging (Postgres)', () =
     expect(r.item.paper).toMatchObject({ doi: '10.4444/rivers', abstract: 'About rivers.' });
   });
 
+  it('keeps the copy the user picked', async () => {
+    const own = await createPrivate(db.pool, user, { ...paper('K'), title: 'Glaciers and the people who measured them', year: 2011, doi: null }, 'manual');
+    const mine = (await addItem(db.pool, user, own.id, 'manual')).item;
+    const other = (
+      await addItem(
+        db.pool,
+        user,
+        (await createPrivate(db.pool, user, { ...paper('L'), title: 'Glaciers and the people who measured them.', year: 2011, doi: '10.4444/glaciers', abstract: 'Ice.' }, 'import')).id,
+        'import',
+      )
+    ).item;
+    await expect(mergeItems(db.pool, user, mine.id, other.id, 'someone-else')).rejects.toMatchObject({ code: 'bad_request' });
+    const r = await mergeItems(db.pool, user, other.id, mine.id, mine.id);
+    expect(r).toMatchObject({ removedId: other.id, item: { id: mine.id, paper: { doi: '10.4444/glaciers' } } });
+  });
+
   it('keeps both when asked, and only for the user’s own items', async () => {
     const a = (await addItem(db.pool, user, (await createPrivate(db.pool, user, { ...paper('C'), title: 'Bridges of the old city and their keepers', year: 2005, doi: null }, 'manual')).id, 'manual')).item;
     const b = (await addItem(db.pool, user, (await createPrivate(db.pool, user, { ...paper('D'), title: 'Bridges of the old city and their keeper', year: 2005, doi: null }, 'manual')).id, 'manual')).item;
