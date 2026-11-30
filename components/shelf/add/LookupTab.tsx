@@ -4,12 +4,12 @@ import { useState } from 'react';
 import type { Paper } from '@/lib/papers/types';
 import type { ShelfItem } from '@/lib/shelf/types';
 import { Icon } from '../../Icon';
-import { authorsShort } from '../../papers/format';
 import { ShelfApiError, shelfFetch, shelfItemHref } from '../api';
 import { savedToast } from '../dup-hint';
 import { markSaved } from '../saved-store';
 import type { DupSummary } from '@/lib/shelf/api/saved-response';
 import type { ManualDraft } from './ManualForm';
+import { MatchCard } from './MatchCard';
 
 type Lookup = { via: 'doi' | 'link' | 'title'; papers: Paper[]; saved: Record<string, string> };
 
@@ -59,75 +59,69 @@ export function LookupTab({ projectId, onAdded, onManual }: { projectId: string 
   const manualDraft = (): Partial<ManualDraft> => (looksLikeDoi ? { doi: input.trim() } : /^https?:\/\//i.test(input.trim()) ? { url: input.trim() } : { title: input.trim() });
 
   return (
-    <div className="sh-lookup">
-      <form className="sh-lookup-form" onSubmit={find}>
-        <input
-          className="input"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="10.7717/peerj.4375, a link, or a title"
-          aria-label="DOI, link or title"
-          maxLength={2000}
-          autoFocus
-        />
-        <button type="submit" className="btn btn-thread btn-sm" disabled={busy || !input.trim()}>
+    <div className="ap-find">
+      <form className="ap-find-row" onSubmit={find}>
+        <label className="ap-find-input">
+          <Icon name="search" />
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Paste a DOI, a link or a title" aria-label="DOI, link or title" maxLength={2000} autoFocus />
+        </label>
+        <button type="submit" className="sh-btn sh-btn-primary ap-find-go" disabled={busy || !input.trim()}>
           {busy ? <span className="spin" aria-hidden="true" /> : <Icon name="search" />} Find
         </button>
       </form>
-      <p className="sh-hint">DOIs and links to doi.org, OpenAlex, arXiv, PubMed and most publisher pages are found instantly. A title search counts toward your daily search limit.</p>
+      {!result && !error && (
+        <p className="ap-hint">DOIs and links to doi.org, OpenAlex, arXiv, PubMed and most publisher pages are found instantly. A title search counts toward your daily search limit.</p>
+      )}
 
       {error && (
-        <div className="fp-error" role="alert">
+        <div className="ap-err" role="alert">
           <Icon name="alert" />
           <p>{error.message}</p>
           {(error.code === 'not_found' || error.code === 'bad_request') && (
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => onManual(manualDraft())}>
+            <button type="button" className="sh-btn sh-btn-ghost sh-btn-sm" onClick={() => onManual(manualDraft())}>
               Enter by hand
             </button>
           )}
         </div>
       )}
 
-      {result && (
-        <div className="sh-matches">
-          {result.via === 'title' && <p className="fp-count">{result.papers.length ? 'Closest matches' : 'No matches'}</p>}
-          {!result.papers.length && (
-            <div className="fp-error">
-              <Icon name="help" />
-              <p>No paper with a title like this was found.</p>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => onManual({ title: input.trim() })}>
-                Enter by hand
-              </button>
-            </div>
-          )}
-          <ul className="sh-match-list">
+      {result && !result.papers.length && (
+        <div className="ap-err">
+          <Icon name="help" />
+          <p>No paper with a title like “{input.trim()}” was found.</p>
+          <button type="button" className="sh-btn sh-btn-ghost sh-btn-sm" onClick={() => onManual({ title: input.trim() })}>
+            Enter by hand
+          </button>
+        </div>
+      )}
+      {result && result.papers.length > 0 && (
+        <>
+          <p className="ap-res-h">{result.via === 'title' ? 'Closest matches' : result.via === 'link' ? 'Found from the link' : 'Found by DOI'}</p>
+          <ul className="ap-matches">
             {result.papers.map((p) => {
               const saved = result.saved[p.id];
               return (
-                <li key={p.id} className="sh-match">
-                  <div>
-                    <b className="sh-match-title">{p.title}</b>
-                    <span className="sh-match-meta">{[authorsShort(p.authors, 2), p.year, p.source].filter(Boolean).join(' · ')}</span>
-                  </div>
+                <MatchCard key={p.id} paper={p} added={!!saved}>
                   {saved ? (
-                    <a className="btn btn-ghost btn-sm sv-saved" href={shelfItemHref(saved)} title="Already on your shelf: open it">
+                    <span className="ap-saved">
                       <Icon name="check" /> On your shelf
-                    </a>
+                      <a href={shelfItemHref(saved)}>Open</a>
+                    </span>
                   ) : (
-                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => add(p)} disabled={!!adding}>
+                    <button type="button" className="sh-btn sh-btn-ghost sh-btn-sm" onClick={() => add(p)} disabled={!!adding}>
                       {adding === p.id ? <span className="spin" aria-hidden="true" /> : <Icon name="plus" />} Add
                     </button>
                   )}
-                </li>
+                </MatchCard>
               );
             })}
           </ul>
-          {result.via === 'title' && result.papers.length > 0 && (
-            <button type="button" className="btn btn-ghost btn-sm sh-not-here" onClick={() => onManual({ title: input.trim() })}>
+          {result.via === 'title' && (
+            <button type="button" className="ap-alt" onClick={() => onManual({ title: input.trim() })}>
               Not here? Enter the details by hand
             </button>
           )}
-        </div>
+        </>
       )}
     </div>
   );

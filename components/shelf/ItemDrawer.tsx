@@ -157,6 +157,8 @@ export function ItemDrawer({
                   doi: p.doi ?? '',
                 })}
                 submitLabel="Save details"
+                adds={false}
+                small
                 onCancel={() => setEditing(false)}
                 onSubmit={async (details) => {
                   try {

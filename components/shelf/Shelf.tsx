@@ -13,7 +13,7 @@ import { ProjectShare } from '../labs/ProjectShare';
 import { useLab } from '../labs/useLab';
 import { ContinueReading } from '../reader/ContinueReading';
 import { ActiveFilters } from './ActiveFilters';
-import { AddPapersDialog } from './add/AddPapersDialog';
+import { AddPapersDialog, type AddWayKey } from './add/AddPapersDialog';
 import { ImportTab } from './add/ImportTab';
 import { shelfFetch, shelfSpace } from './api';
 import { BulkBar, type DistributiveOmit } from './BulkBar';
@@ -28,7 +28,7 @@ import { PdfUploadTab } from './pdf/PdfUploadTab';
 import { RetractionNotices } from './RetractionNotices';
 import { markSaved } from './saved-store';
 import { ScopeBar } from './ScopeBar';
-import { ShelfHead, type AddWay } from './ShelfHead';
+import { ShelfHead } from './ShelfHead';
 import { ShelfTabs } from './ShelfTabs';
 import { CLEAR_SCOPE, COLLECTION_LABELS, filtersFromParams, filtersToParams, isNarrowed, listParams, type ShelfFilters } from './shelf-state';
 import { tagColor } from './tag-color';
@@ -67,7 +67,7 @@ export function Shelf({
   const [open, setOpen] = useState<ShelfItem | null>(null);
   const [busy, setBusy] = useState(false);
   // Add papers, on a given tab; opened by dropping PDFs on the page: the upload tab, with those files
-  const [adding, setAdding] = useState<{ way: AddWay | null; files: File[] | null } | null>(null);
+  const [adding, setAdding] = useState<{ way: AddWayKey | null; files: File[] | null } | null>(null);
   const [filesOpen, setFilesOpen] = useState(false);
   const [tagsOpen, setTagsOpen] = useState(false);
   const [sharing, setSharing] = useState<Project | null>(null);
@@ -88,7 +88,7 @@ export function Shelf({
     list.reload();
     void groups.reload();
   }, [list.reload, groups.reload]);
-  const openAdd = useCallback((files: File[] | null = null, way: AddWay | null = null) => setAdding({ way, files }), []);
+  const openAdd = useCallback((files: File[] | null = null, way: AddWayKey | null = null) => setAdding({ way, files }), []);
   const dragging = useFileDrop(openAdd, !adding);
 
   /* After adding: show the collection it went to (inside the same project or
@@ -272,7 +272,7 @@ export function Shelf({
 
       <section className="sh-main" aria-label="My shelf">
         <div className="sh-wrap">
-          <ShelfHead space={space} filters={filters} onFilters={patchFilters} onAdd={(way) => openAdd(null, way ?? null)} />
+          <ShelfHead space={space} filters={filters} onFilters={patchFilters} onAdd={() => openAdd()} />
           {!shelfEmpty && <ContinueReading variant="strip" limit={3} className="sh-cont" />}
           <ShelfTabs current={filters.dups ? 'dups' : filters.collection} counts={groups.counts} onPick={pickTab} />
           {!filters.dups && !shelfEmpty && <RetractionNotices onOpen={openItem} onRead={() => window.dispatchEvent(new Event('citezeno:shelf-notices'))} />}
@@ -402,17 +402,37 @@ export function Shelf({
         <AddPapersDialog
           groups={groups}
           defaultProjectId={project?.id ?? null}
-          initialTab={adding.way ?? (adding.files || uploads ? 'pdf' : 'find')}
+          initialWay={adding.way}
+          initialFiles={adding.files}
           onClose={closeAdd}
           onAdded={added}
-          extraTabs={[
+          extraWays={[
             {
               key: 'pdf',
-              label: 'Upload PDFs',
+              title: 'Upload PDFs',
               icon: 'upload',
-              render: (c) => <PdfUploadTab projectId={c.projectId} onAdded={c.onAdded} onManageFiles={() => setFilesOpen(true)} initialFiles={adding.files ?? undefined} />,
+              desc: 'Drop one or many. We read each for its DOI or title and you confirm the paper, or keep it as your own document.',
+              eg: ['papers', 'lecture notes', 'reports'],
+              render: (c) => (
+                <PdfUploadTab
+                  projectId={c.projectId}
+                  onAdded={c.onAdded}
+                  onManageFiles={() => setFilesOpen(true)}
+                  files={c.files}
+                  filesKey={c.filesKey}
+                  onReport={c.report}
+                  storage={<StorageMeter version={storageV} onManage={() => setFilesOpen(true)} inline />}
+                />
+              ),
             },
-            { key: 'import', label: 'Import file', icon: 'download', render: (c) => <ImportTab projectId={c.projectId} onProgress={importProgress} /> },
+            {
+              key: 'import',
+              title: 'Import a reference file',
+              icon: 'download',
+              desc: 'A .bib or .ris file from Zotero, Mendeley or EndNote. Hundreds of papers at once.',
+              eg: ['.bib', '.ris'],
+              render: (c) => <ImportTab projectId={c.projectId} projectName={c.projectName} onProgress={importProgress} file={c.files?.[0]} fileKey={c.filesKey} onClosing={c.closing} />,
+            },
           ]}
         />
       )}
@@ -472,7 +492,7 @@ function viewTitle(f: ShelfFilters, g: ReturnType<typeof useShelfGroups>): strin
 }
 
 /* Nothing in the collection yet: the ways in. */
-function EmptyShelf({ collection, onAdd }: { collection: Collection; onAdd: (way: AddWay) => void }) {
+function EmptyShelf({ collection, onAdd }: { collection: Collection; onAdd: (way: AddWayKey) => void }) {
   const art = (
     <div className="sh-empty-art" aria-hidden="true">
       <span />
