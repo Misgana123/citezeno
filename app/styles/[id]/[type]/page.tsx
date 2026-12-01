@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { Footer, Nav } from '@/components/Nav';
 import { CiteQuick } from '@/components/tools/CiteQuick';
 import '@/components/tools/tools.css';
-import { FIELD_LABEL, fieldsOf, pattern, patternRules, type Field } from '@/lib/cite/pattern';
+import { FIELD_LABEL, fieldsOf, pattern, patternRules, type Field, type PatternKind } from '@/lib/cite/pattern';
 import { articleLd, breadcrumbLd, pageMeta, sourceGuideDescription } from '@/lib/seo';
 import { SOURCE_GUIDES, sourceGuide } from '@/lib/source-guides';
 import { STYLE_GUIDES, STYLE_GUIDES_UPDATED } from '@/lib/style-guides';
@@ -40,20 +40,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const COLOR: Record<Field, string> = {
   author: '#2f6f9f', year: '#c58a12', title: '#7a5aa8', container: '#2e7d5b', volume: '#6b7686', issue: '#6b7686', pages: '#6b7686',
-  doi: '#b4472f', publisher: '#2e7d5b', place: '#6b7686', site: '#2e7d5b', url: '#b4472f',
+  doi: '#b4472f', publisher: '#2e7d5b', place: '#6b7686', site: '#2e7d5b', url: '#b4472f', institution: '#2e7d5b', number: '#6b7686', version: '#6b7686',
 };
 
 /* "the author, the year, the article title, …" in the style's own order */
-function partsPhrase(fields: Field[], titleNoun: string) {
+function partsPhrase(fields: Field[], titleNoun: string, type: string) {
   const word: Record<Field, string> = {
-    author: 'the authors', year: 'the year', title: `the ${titleNoun}`, container: 'the journal name', volume: 'the volume', issue: 'the issue', pages: 'the pages',
-    doi: 'the DOI', publisher: 'the publisher', place: 'the city', site: 'the site name', url: 'the link',
+    author: 'the authors', year: 'the year', title: `the ${titleNoun}`, container: CONTAINER_WORD[type] || 'the journal name', volume: 'the volume', issue: 'the issue', pages: 'the pages',
+    doi: 'the DOI', publisher: 'the publisher', place: 'the city', site: 'the site name', url: 'the link', institution: 'the university', number: 'the number', version: 'the version',
   };
   const w = fields.map((f) => word[f]);
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w.at(-1)}` : w[0] || '';
 }
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+/* what the container is called for each type */
+const CONTAINER: Partial<Record<string, string>> = { article: 'Journal', chapter: 'Book title', proceedings: 'Proceedings', preprint: 'Server' };
+const CONTAINER_WORD: Partial<Record<string, string>> = { chapter: 'the book title', proceedings: 'the proceedings', preprint: 'the server' };
 
 export default async function SourceTypePage({ params }: Props) {
   const { id, type } = await params;
@@ -62,17 +66,19 @@ export default async function SourceTypePage({ params }: Props) {
   const sg = sourceGuide(type);
   if (!g || !st || !sg) notFound();
 
-  const parts = pattern(id, sg.type);
+  // a Wikipedia entry and any other web page are both 'web' sources, but follow different patterns
+  const kind: PatternKind = sg.slug === 'website' ? 'webpage' : sg.type;
+  const parts = pattern(id, kind);
   const fields = fieldsOf(parts);
-  const rules = patternRules(id, sg.type, sg.titleNoun);
-  const caseRule = sg.type !== 'web' ? g.rules.find((r) => /sentence case|title case|headline/i.test(r)) : undefined;
+  const rules = patternRules(id, kind, sg.titleNoun);
+  const caseRule = sg.type === 'article' || sg.type === 'book' ? g.rules.find((r) => /sentence case|title case|headline/i.test(r)) : undefined;
   const examples = sg.examples.map((e) => ({ label: e.label, ...specimen(id, e.source) }));
   const path = `/styles/${id}/${type}`;
   const others = ORDER.filter((x) => x !== id && STYLE_GUIDES[x]);
 
   const inTextIntro =
     st.family === 'author-date'
-      ? sg.type === 'web'
+      ? kind === 'web'
         ? `Wikipedia articles have no author, so the in-text citation uses the title instead: ${plain(examples[0].inText)}.`
         : `In your text, ${sg.article} ${sg.noun} looks like this: ${plain(examples[0].inText)}.` +
           (examples[1] ? ` With two authors: ${plain(examples[1].inText)}.` : '') +
@@ -102,8 +108,8 @@ export default async function SourceTypePage({ params }: Props) {
             How to cite {sg.article} {sg.noun} in {g.label}
           </h1>
           <p className="lede">
-            {cap(sg.article)} {sg.noun} reference in {g.label} gives {partsPhrase(fields, sg.titleNoun)}
-            {sg.type === 'web' ? ', plus the dates' : ''}. {sg.tip}
+            {cap(sg.article)} {sg.noun} reference in {g.label} gives {partsPhrase(fields, sg.titleNoun, sg.type)}
+            {kind === 'web' ? ', plus the dates' : ''}. {sg.tip}
           </p>
         </header>
 
@@ -121,11 +127,11 @@ export default async function SourceTypePage({ params }: Props) {
           <div className="tp-legend">
             {fields.map((f) => (
               <span key={f} style={{ '--c': COLOR[f] } as CSSProperties}>
-                {f === 'container' && sg.type !== 'article' ? 'Book title' : FIELD_LABEL[f]}
+                {f === 'container' ? CONTAINER[sg.type] || FIELD_LABEL[f] : f === 'publisher' && sg.type === 'dataset' ? 'Repository' : f === 'number' && sg.type === 'preprint' ? 'Identifier' : FIELD_LABEL[f]}
               </span>
             ))}
           </div>
-          <CiteQuick styleId={id} noun={sg.type === 'web' ? 'article' : sg.noun} placeholder={sg.type === 'book' ? 'Paste an ISBN or a book title' : sg.type === 'web' ? 'Paste a Wikipedia link' : 'Paste a DOI or an article title'} />
+          {kind !== 'webpage' && <CiteQuick styleId={id} noun={kind === 'web' ? 'article' : sg.noun} placeholder={sg.type === 'book' ? 'Paste an ISBN or a book title' : kind === 'web' ? 'Paste a Wikipedia link' : `Paste a DOI or the ${sg.noun}’s title`} />}
         </section>
 
         <section className="sg-sec" style={{ marginTop: 44 }}>

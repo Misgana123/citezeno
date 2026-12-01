@@ -27,6 +27,12 @@ export type Source = {
   url?: string;
   isbn?: string;
   accessed?: string;
+  /* details some source types need (lib/styles.ts, "other source types") */
+  edition?: string; // "2" or "2nd"
+  genre?: string; // a thesis's degree: "Doctoral dissertation", "Master's thesis"
+  institution?: string; // the university of a thesis, the body behind a report
+  number?: string; // report number, or a preprint's identifier ("arXiv:1706.03762")
+  version?: string; // a dataset's version
   citedBy?: number;
   oa?: boolean;
   /* flagged as retracted by OpenAlex; never picked automatically */

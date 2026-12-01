@@ -65,7 +65,7 @@ function initials(given, { dots = true, space = true } = {}) {
   if (!given) return '';
   return given.split(/\s+/).filter(Boolean).map((part) =>
     part.split('-').map((p) => {
-      const ch = p.replace(/[^A-Za-zÀ-ÿ]/g, '')[0];
+      const ch = p.replace(/[^\p{L}]/gu, '')[0];
       return ch ? ch.toUpperCase() + (dots ? '.' : '') : '';
     }).join(dots ? '-' : '')
   ).filter(Boolean).join(dots && space ? ' ' : '');
@@ -373,6 +373,226 @@ STYLES.cse = {
     return `${lead}${dot(esc(s.title))} ${dot(esc(s.container))} ${s.year || ''};${esc(s.volume)}${s.issue ? `(${esc(s.issue)})` : ''}${s.pages ? ':' + esc(s.pages) : ''}.${s.doi ? ` ${link(doiURL(s))}` : ''}`.replace(';.', '.');
   },
 };
+
+/* =================================================================== */
+/* Other source types: book chapters (with their editors), web pages other than
+   Wikipedia, theses, reports, datasets, conference papers and preprints. Each
+   style hands these to its function below; journal articles, books and
+   Wikipedia entries never come here, so their output is unchanged. */
+
+type Extra = 'chapter' | 'webpage' | 'thesis' | 'report' | 'dataset' | 'proceedings' | 'preprint';
+const isWikipedia = (s) => /wikipedia/i.test(s.site || '') || /wikipedia\.org\//i.test(s.url || '');
+export function extraKind(s): Extra | null {
+  if (s.type === 'web') return isWikipedia(s) ? null : 'webpage';
+  if (s.type === 'chapter' || s.type === 'thesis' || s.type === 'report' || s.type === 'dataset' || s.type === 'proceedings' || s.type === 'preprint') return s.type;
+  return null;
+}
+const masters = (s) => /master|m\.?a\.?\b|m\.?s\.?c?\b|mphil/i.test(s.genre || '');
+function ordinal(e) {
+  const v = String(e || '').trim();
+  if (!v || !/^\d+$/.test(v)) return v.replace(/\s*(edition|ed\.?)$/i, '');
+  const n = +v, t = n % 100;
+  return n + (t >= 11 && t <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+}
+const edn = (s, word = 'ed.') => (s.edition && !/^1(st)?$/i.test(String(s.edition).trim()) ? `${ordinal(s.edition)} ${word}` : '');
+const E = (s) => s.editors || [];
+const plural = (s, one, many) => (E(s).length > 1 ? many : one);
+const urlOf = (s) => (s.doi ? doiURL(s) : s.url || '');
+const at = (s) => link(urlOf(s));
+const webDate = (s) => { const d = parseDate(s); return d && d.full ? d : null; };
+const pp = (s) => (s.pages ? (/[–-]/.test(s.pages) ? 'pp. ' : 'p. ') + esc(s.pages) : '');
+const join = (...xs) => xs.filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/\s([,.;:])/g, '$1').replace(/\.\./g, '.').trim();
+
+const EXTRA: Record<string, (s, k: Extra, ctx?) => string> = {};
+const EXTRA_NOTE: Record<string, (s, k: Extra) => string> = {};
+
+EXTRA.apa = function (s, k, ctx) {
+  const st = STYLES.apa, n = st.names!(s), y = Y(s, ctx);
+  const d = webDate(s);
+  const lead = n ? `${dot(n)} (${k === 'webpage' && d ? fmt.apa(d) : y}).` : '';
+  const ital = (t) => (n ? dot(i(t)) : '');
+  // the site name is left out when it's the same as the author
+  const siteName = s.site && !A(s).some((a) => a.family === s.site) ? dot(esc(s.site)) : '';
+  if (k === 'webpage') return n ? join(lead, dot(i(s.title)), siteName, link(s.url)) : join(dot(i(s.title)), `(${d ? fmt.apa(d) : y}).`, s.site ? dot(esc(s.site)) : '', link(s.url));
+  const noAuthor = (t) => (n ? '' : `${t} (${y}).`);
+  if (k === 'chapter' || k === 'proceedings') {
+    const eds = E(s).map(initFirst);
+    const edsTxt = eds.length ? `${eds.length > 2 ? eds.slice(0, -1).join(', ') + ', &amp; ' + eds[eds.length - 1] : eds.join(' &amp; ')} (${plural(s, 'Ed.', 'Eds.')}), ` : '';
+    const inner = [edn(s), s.pages ? `pp. ${esc(s.pages)}` : ''].filter(Boolean).join(', ');
+    return join(lead || noAuthor(dot(esc(s.title))), n ? dot(esc(s.title)) : '', `In ${edsTxt}${i(s.container || 'Edited volume')}${inner ? ` (${inner})` : ''}.`, s.publisher ? dot(esc(s.publisher)) : '', at(s));
+  }
+  if (k === 'thesis') return join(lead || noAuthor(i(s.title)), n ? i(s.title) : '', `[${esc(s.genre || 'Doctoral dissertation')}${s.institution ? ', ' + esc(s.institution) : ''}].`, s.publisher && s.publisher !== s.institution ? dot(esc(s.publisher)) : '', at(s));
+  if (k === 'report') return join(lead || noAuthor(i(s.title)), n ? i(s.title) : '', s.number ? `(Report No. ${esc(s.number)}).` : n ? '' : '', !s.number && n ? '' : '', s.publisher || s.institution ? dot(esc(s.publisher || s.institution)) : '', at(s)).replace(/<\/i> \(Report/, '</i> (Report').replace(/<\/i>\s(?=[A-Z<])/, '</i>. ');
+  if (k === 'dataset') return join(lead || noAuthor(i(s.title)), n ? i(s.title) : '', s.version ? `(Version ${esc(s.version)})` : '', '[Data set].', s.publisher || s.container ? dot(esc(s.publisher || s.container)) : '', at(s));
+  // preprint
+  return join(lead || noAuthor(i(s.title)), n ? i(s.title) : '', s.number ? `(${esc(s.number)}).` : '[Preprint].', s.container || s.publisher ? dot(esc(s.container || s.publisher)) : '', at(s));
+};
+
+EXTRA.mla = function (s, k) {
+  const n = STYLES.mla.names!(s);
+  const lead = n ? dot(n) : '';
+  const loc = s.doi ? doiURL(s) : (s.url || '').replace(/^https?:\/\//, '');
+  const where = loc ? link(urlOf(s), loc) : '';
+  const tail = (...xs) => xs.filter(Boolean).join(', ') + '.';
+  if (k === 'webpage') { const d = webDate(s); return join(lead, qt(s.title, '.'), tail(i(s.site || ''), d ? fmt.mla(d) : '', where), d ? '' : `Accessed ${fmt.mla(accessed(s))}.`); }
+  if (k === 'chapter' || k === 'proceedings') {
+    const eds = E(s).length ? `edited by ${andList(E(s).map(nat))}` : '';
+    return join(lead, qt(s.title, '.'), tail(i(s.container), eds, edn(s), esc(s.publisher || ''), s.year ? String(s.year) : '', pp(s), where));
+  }
+  if (k === 'thesis') return join(lead, dot(i(s.title)), `${s.year || 'n.d.'}.`, tail(esc(s.institution || s.publisher || ''), masters(s) ? 'Master’s thesis' : 'PhD dissertation', where));
+  if (k === 'report') return join(lead, dot(i(s.title)), tail(s.number ? `Report no. ${esc(s.number)}` : '', esc(s.publisher || s.institution || ''), s.year ? String(s.year) : '', where));
+  if (k === 'dataset') return join(lead, dot(i(s.title)), tail(s.version ? `version ${esc(s.version)}` : '', esc(s.publisher || s.container || ''), s.year ? String(s.year) : '', where));
+  return join(lead, qt(s.title, '.'), tail(i(s.container || s.publisher || ''), s.year ? String(s.year) : '', s.number ? esc(s.number) : '', where));
+};
+
+/* Chicago notes-bibliography (and Turabian): bibliography entries and first notes */
+function nbParts(s, k, note) {
+  const doi = at(s);
+  const pub = [s.place ? esc(s.place) + ': ' : '', s.publisher ? esc(s.publisher) : ''].join('');
+  if (k === 'webpage') { const d = webDate(s); return note ? [qt(s.title, ','), s.site ? esc(s.site) + ',' : '', d ? `last modified ${fmt.mdy(d)},` : `accessed ${fmt.mdy(accessed(s))},`, doi + '.'] : [qt(s.title, '.'), s.site ? dot(esc(s.site)) : '', d ? `Last modified ${fmt.mdy(d)}.` : `Accessed ${fmt.mdy(accessed(s))}.`, doi ? doi + '.' : '']; }
+  if (k === 'chapter' || k === 'proceedings') {
+    const eds = E(s).length ? `${note ? 'ed.' : 'edited by'} ${andList(E(s).map(nat))}` : '';
+    return note
+      ? [qt(s.title, ','), `in ${i(s.container)}${eds ? ', ' + eds : ''}${edn(s) ? ', ' + edn(s) : ''} (${[pub, s.year || 'n.d.'].filter(Boolean).join(', ')})${s.pages ? ', ' + esc(s.pages) : ''}${doi ? ', ' + doi : ''}.`]
+      : [qt(s.title, '.'), `In ${i(s.container)}${eds ? ', ' + eds : ''}${s.pages ? ', ' + esc(s.pages) : ''}.`, edn(s) ? cap1(edn(s)) + '.' : '', `${pub ? pub + ', ' : ''}${s.year || 'n.d.'}.`, doi ? doi + '.' : ''];
+  }
+  if (k === 'thesis') return note ? [qt(s.title, ''), `(${masters(s) ? 'master’s thesis' : 'PhD diss.'}, ${esc(s.institution || s.publisher || '')}, ${s.year || 'n.d.'})${doi ? ', ' + doi : ''}.`] : [qt(s.title, '.'), `${masters(s) ? 'Master’s thesis' : 'PhD diss.'}, ${esc(s.institution || s.publisher || '')}, ${s.year || 'n.d.'}.`, doi ? doi + '.' : ''];
+  if (k === 'report') return note ? [`${i(s.title)}${s.number ? `, report no. ${esc(s.number)}` : ''} (${[pub || esc(s.institution || ''), s.year || 'n.d.'].filter(Boolean).join(', ')})${doi ? ', ' + doi : ''}.`] : [dot(i(s.title)), s.number ? `Report no. ${esc(s.number)}.` : '', `${pub || esc(s.institution || '')}${pub || s.institution ? ', ' : ''}${s.year || 'n.d.'}.`, doi ? doi + '.' : ''];
+  if (k === 'dataset') return note ? [`${i(s.title)}${s.version ? `, version ${esc(s.version)}` : ''} (${[esc(s.publisher || s.container || ''), s.year || 'n.d.'].filter(Boolean).join(', ')})${doi ? ', ' + doi : ''}.`] : [dot(i(s.title)), s.version ? `Version ${esc(s.version)}.` : '', `${esc(s.publisher || s.container || '')}${s.publisher || s.container ? ', ' : ''}${s.year || 'n.d.'}.`, doi ? doi + '.' : ''];
+  return note ? [qt(s.title, ','), `${esc(s.container || s.publisher || 'preprint')}${s.number ? ', ' + esc(s.number) : ''} (${s.year || 'n.d.'})${doi ? ', ' + doi : ''}.`] : [qt(s.title, '.'), `${esc(s.container || s.publisher || 'Preprint')}${s.number ? ', ' + esc(s.number) : ''}, ${s.year || 'n.d.'}.`, doi ? doi + '.' : ''];
+}
+const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+EXTRA.chicago = EXTRA.turabian = function (s, k) {
+  const n = chicagoBibNames(s);
+  return join(n ? dot(n) : '', ...nbParts(s, k, false));
+};
+EXTRA_NOTE.chicago = EXTRA_NOTE.turabian = function (s, k) {
+  const n = chicagoNoteNames(s);
+  return join(n ? n + ',' : '', ...nbParts(s, k, true));
+};
+
+EXTRA.chicagoad = function (s, k, ctx) {
+  const n = chicagoBibNames(s), y = Y(s, ctx);
+  const parts = nbParts({ ...s, year: null }, k, false).map((p) => p.replace(/(,\s)?n\.d\.\./, '.').replace(/^\./, ''));
+  if (!n && k === 'webpage') return join(dot(i(s.site || 'Website')), `${y}.`, ...parts.filter((p) => !p.startsWith(esc(s.site || '\u0000'))));
+  return join(n ? `${dot(n)} ${y}.` : `${parts.shift()} ${y}.`, ...parts);
+};
+
+EXTRA.harvard = function (s, k, ctx) {
+  const n = STYLES.harvard.names!(s), y = Y(s, ctx);
+  const avail = s.doi ? `Available at: ${link(doiURL(s))}.` : s.url ? `Available at: ${link(s.url)} (Accessed: ${fmt.dmy(accessed(s))}).` : '';
+  const pub = [s.place ? esc(s.place) + ': ' : '', s.publisher ? esc(s.publisher) : ''].join('');
+  if (k === 'webpage') return join(`${n || esc(s.site || 'Website')} (${y})`, dot(i(s.title)), avail);
+  const lead = `${n || i(s.title)} (${y})`;
+  if (k === 'chapter' || k === 'proceedings') {
+    const eds = E(s).length ? `${andList(E(s).map((x) => invInit(x, { space: false })), 'and', false)} (${plural(s, 'ed.', 'eds')}) ` : '';
+    return join(lead, n ? sq(s.title) + ',' : ',', `in ${eds}${i(s.container)}.`, edn(s, 'edn.') ? edn(s, 'edn.') + '.' : '', pub ? pub + (s.pages ? ',' : '.') : '', s.pages ? `pp. ${esc(s.pages)}.` : '', avail);
+  }
+  if (k === 'thesis') return join(lead, n ? dot(i(s.title)) : '.', `${masters(s) ? 'Master’s thesis' : 'PhD thesis'}.`, s.institution ? dot(esc(s.institution)) : '', avail);
+  if (k === 'report') return join(lead, n ? dot(i(s.title)) : '.', s.number ? `Report no. ${esc(s.number)}.` : '', pub || s.institution ? dot(pub || esc(s.institution)) : '', avail);
+  if (k === 'dataset') return join(lead, n ? i(s.title) : '', s.version ? `(Version ${esc(s.version)})` : '', '[Dataset].', s.publisher || s.container ? dot(esc(s.publisher || s.container)) : '', avail);
+  return join(lead, n ? sq(s.title) + ',' : ',', `${i(s.container || s.publisher || '')} [Preprint].`, avail);
+};
+
+EXTRA.asa = function (s, k, ctx) {
+  const a = A(s), y = Y(s, ctx);
+  const n = a.length ? andList([inv(a[0]), ...a.slice(1).map(nat)]) : '';
+  const doi = s.doi ? `doi:${link(doiURL(s), s.doi)}.` : '';
+  const pub = [s.place ? esc(s.place) + ': ' : '', s.publisher ? esc(s.publisher) : ''].join('');
+  const lead = n ? `${dot(n)} ${y}.` : '';
+  if (k === 'webpage') return join(n ? lead : `${esc(s.site || 'Website')}. ${y}.`, qt(s.title, '.'), n && s.site ? dot(esc(s.site)) : '', `Retrieved ${fmt.mdy(accessed(s))} (${link(s.url)}).`);
+  if (k === 'chapter' || k === 'proceedings') return join(lead || `${qt(s.title, '.')} ${y}.`, n ? qt(s.title, '.') : '', `${s.pages ? `Pp. ${esc(s.pages)} in` : 'In'} ${i(s.container)}${E(s).length ? `, edited by ${andList(E(s).map(nat))}` : ''}.`, pub ? dot(pub) : '', doi);
+  if (k === 'thesis') return join(lead || `${qt(s.title, '.')} ${y}.`, n ? qt(s.title, '.') : '', `${masters(s) ? 'Master’s thesis' : 'PhD dissertation'}, ${esc(s.institution || s.publisher || '')}.`, doi);
+  if (k === 'report') return join(lead || `${dot(i(s.title))} ${y}.`, n ? dot(i(s.title)) : '', s.number ? `Report no. ${esc(s.number)}.` : '', pub || s.institution ? dot(pub || esc(s.institution)) : '', doi);
+  if (k === 'dataset') return join(lead || `${dot(i(s.title))} ${y}.`, n ? dot(i(s.title)) : '', s.version ? `Version ${esc(s.version)}.` : '', s.publisher || s.container ? dot(esc(s.publisher || s.container)) : '', doi);
+  return join(lead || `${qt(s.title, '.')} ${y}.`, n ? qt(s.title, '.') : '', s.container || s.publisher ? dot(i(s.container || s.publisher)) : '', doi);
+};
+
+EXTRA.ieee = function (s, k) {
+  const a = A(s);
+  const n = !a.length ? '' : a.length > 6 ? `${initFirst(a[0])} <i>et al.</i>` : andList(a.map(initFirst), 'and', a.length > 2);
+  const lead = n ? n + ',' : '';
+  const doi = s.doi ? `doi: ${link(doiURL(s), s.doi)}.` : '';
+  const pub = [s.place ? esc(s.place) + ': ' : '', s.publisher ? esc(s.publisher) : ''].join('');
+  const yr = s.year || 'n.d.';
+  if (k === 'webpage') return join(lead, qt(s.title, ','), s.site ? i(s.site) + '.' : '', `Accessed: ${MON_IEEE[accessed(s).m - 1]} ${accessed(s).d}, ${accessed(s).y}. [Online]. Available: ${link(s.url)}`);
+  if (k === 'chapter') {
+    const eds = E(s).length ? `, ${andList(E(s).map(initFirst), 'and', E(s).length > 2)}, ${plural(s, 'Ed.', 'Eds.')}` : '';
+    return join(lead, qt(s.title, ','), `in ${i(s.container)}${edn(s) ? ', ' + edn(s) : ''}${eds}.`, `${pub ? pub + ', ' : ''}${yr}${s.pages ? ', ' + pp(s) : ''}${doi ? ', ' + doi : '.'}`);
+  }
+  if (k === 'proceedings') return join(lead, qt(s.title, ','), `in ${i(s.container)}, ${yr}${s.pages ? ', ' + pp(s) : ''}${doi ? ', ' + doi : '.'}`);
+  if (k === 'thesis') return join(lead, qt(s.title, ','), `${masters(s) ? 'M.S. thesis' : 'Ph.D. dissertation'}, ${esc(s.institution || s.publisher || '')}${s.place ? ', ' + esc(s.place) : ''}, ${yr}.`, doi);
+  if (k === 'report') return join(lead, qt(s.title, ','), `${esc(s.publisher || s.institution || '')}${s.place ? ', ' + esc(s.place) : ''},${s.number ? ` Rep. ${esc(s.number)},` : ''} ${yr}.`, doi);
+  if (k === 'dataset') return join(lead, `${i(s.title)},`, s.version ? `ver. ${esc(s.version)},` : '', `${esc(s.publisher || s.container || '')}${s.publisher || s.container ? ', ' : ''}${yr}.`, doi);
+  return join(lead, qt(s.title, ','), `${s.number ? i(esc(s.number)) + ', ' : esc(s.container || s.publisher || '') + ', '}${yr}.`, doi);
+};
+
+/* Vancouver and CSE share their shapes; AMA italicises titles of whole works */
+function vancouverExtra(names, cse) {
+  return function (s, k) {
+    const n = names(s);
+    const lead = n ? dot(n) : '';
+    const doi = s.doi ? (cse ? link(doiURL(s)) : `doi:${link(doiURL(s), s.doi)}`) : '';
+    const pub = `${s.place ? esc(s.place) + ': ' : ''}${esc(s.publisher || s.institution || '[publisher unknown]')}; ${s.year || ''}.`;
+    if (k === 'webpage') { const d = webDate(s); return join(lead, `${esc(s.title)} [Internet].`, `${esc(s.site || 'Website')}; ${s.year || ''} [${d ? (cse ? 'modified ' : 'updated ') + fmt.ymd(d) + '; ' : ''}${cse ? 'accessed' : 'cited'} ${fmt.ymd(accessed(s))}].`, `${cse ? '' : 'Available from: '}${link(s.url)}`); }
+    if (k === 'chapter' || k === 'proceedings') {
+      const eds = E(s).length ? `${E(s).map(vanc).join(', ')}, ${plural(s, 'editor', 'editors')}.` : '';
+      return join(lead, dot(esc(s.title)), `In: ${eds}`, dot(esc(s.container)), edn(s) ? edn(s) + '.' : '', pub, s.pages ? `p. ${esc(s.pages)}.` : '', doi);
+    }
+    if (k === 'thesis') return join(lead, `${esc(s.title)} [${masters(s) ? 'master’s thesis' : 'dissertation'}].`, `${s.place ? esc(s.place) + ': ' : ''}${esc(s.institution || s.publisher || '')}; ${s.year || ''}.`, doi);
+    if (k === 'report') return join(lead, dot(esc(s.title)), pub, s.number ? `Report No.: ${esc(s.number)}.` : '', doi);
+    if (k === 'dataset') return join(lead, `${esc(s.title)} [dataset].`, s.version ? `Version ${esc(s.version)}.` : '', `${esc(s.publisher || s.container || '')}; ${s.year || ''}.`, doi);
+    return join(lead, `${esc(s.title)} [Preprint].`, `${esc(s.container || s.publisher || '')}; ${s.year || ''}.`, doi);
+  };
+}
+EXTRA.vancouver = vancouverExtra(vancouverish(6, 6), false);
+EXTRA.cse = vancouverExtra(vancouverish(10, 10), true);
+EXTRA.ama = function (s, k) {
+  const n = vancouverish(6, 3)(s);
+  const lead = n ? dot(n) : '';
+  const doi = s.doi ? `doi:${link(doiURL(s), s.doi)}` : s.url ? link(s.url) : '';
+  if (k === 'webpage') { const d = webDate(s); return join(lead, dot(esc(s.title)), s.site ? dot(esc(s.site)) : '', d ? `Updated ${fmt.mdy(d)}.` : '', `Accessed ${fmt.mdy(accessed(s))}.`, link(s.url)); }
+  if (k === 'chapter' || k === 'proceedings') {
+    const eds = E(s).length ? `${E(s).map(vanc).join(', ')}, ${plural(s, 'ed', 'eds')}.` : '';
+    return join(lead, dot(esc(s.title)), `In: ${eds}`, dot(i(s.container)), edn(s) ? edn(s) + '.' : '', `${s.publisher ? esc(s.publisher) + '; ' : ''}${s.year || ''}${s.pages ? ':' + esc(s.pages) : ''}.`, doi);
+  }
+  if (k === 'thesis') return join(lead, dot(i(s.title)), `${masters(s) ? 'Master’s thesis' : 'Dissertation'}.`, `${esc(s.institution || s.publisher || '')}; ${s.year || ''}.`, doi);
+  if (k === 'report') return join(lead, dot(i(s.title)), `${esc(s.publisher || s.institution || '')}; ${s.year || ''}.`, s.number ? `Report ${esc(s.number)}.` : '', doi);
+  if (k === 'dataset') return join(lead, dot(i(s.title)), s.version ? `Version ${esc(s.version)}.` : '', `${esc(s.publisher || s.container || '')}; ${s.year || ''}.`, doi);
+  return join(lead, dot(esc(s.title)), dot(i(s.container || s.publisher || '')), `Preprint posted online ${s.year || ''}.`, doi);
+};
+
+EXTRA.acs = function (s, k) {
+  const a = A(s).map((x) => invInit(x));
+  const n = a.length ? dot(a.join('; ')) : '';
+  const doi = s.doi ? `DOI: ${link(doiURL(s), s.doi)}.` : '';
+  const pub = `${s.publisher ? esc(s.publisher) : ''}${s.place ? ': ' + esc(s.place) : ''}`;
+  if (k === 'webpage') return join(n, dot(esc(s.title)), s.site ? dot(esc(s.site)) : '', `${link(s.url)} (accessed ${fmt.iso(accessed(s))}).`);
+  if (k === 'chapter' || k === 'proceedings') {
+    const eds = E(s).length ? `; ${E(s).map((x) => invInit(x)).join('; ')}, ${plural(s, 'Ed.', 'Eds.')}` : '';
+    return join(n, dot(esc(s.title)), `In ${i(s.container)}${edn(s) ? ', ' + edn(s) : ''}${eds}; ${pub}${pub ? ', ' : ''}${s.year || 'n.d.'}${s.pages ? `; pp ${esc(s.pages)}` : ''}.`, doi);
+  }
+  if (k === 'thesis') return join(n, dot(esc(s.title)), `${masters(s) ? 'M.S. Thesis' : 'Ph.D. Dissertation'}, ${esc(s.institution || s.publisher || '')}${s.place ? ', ' + esc(s.place) : ''}, ${s.year || 'n.d.'}.`, doi);
+  if (k === 'report') return join(n, `${i(s.title)};`, s.number ? `Report ${esc(s.number)};` : '', `${pub || esc(s.institution || '')}${pub || s.institution ? ', ' : ''}${s.year || 'n.d.'}.`, doi);
+  if (k === 'dataset') return join(n, dot(esc(s.title)), `${i(s.publisher || s.container || '')}${s.publisher || s.container ? ', ' : ''}${s.year || 'n.d.'}.`, s.version ? `Version ${esc(s.version)}.` : '', doi);
+  return join(n, dot(esc(s.title)), `${i(s.container || s.publisher || '')} <b>${s.year || 'n.d.'}</b>${s.number ? ', ' + esc(s.number) : ''}.`, doi);
+};
+
+/* hand the other source types to the functions above */
+Object.entries(STYLES).forEach(([id, st]) => {
+  const base = st.entry;
+  st.entry = function (s, ctx) {
+    const k = extraKind(s);
+    return k && EXTRA[id] ? EXTRA[id].call(this, s, k, ctx) : base.call(this, s, ctx);
+  };
+  const note = st.note;
+  if (note && EXTRA_NOTE[id]) {
+    st.note = function (s, first, ctx) {
+      const k = extraKind(s);
+      return k && first ? EXTRA_NOTE[id](s, k) : note.call(this, s, first, ctx);
+    };
+  }
+});
 
 /* Note/short forms for styles that don't define them (used for footnote/endnote output) */
 Object.values(STYLES).forEach((st) => {
