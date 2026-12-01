@@ -54,11 +54,15 @@ export const PAGE_UPDATED = {
   contact: '2026-12-01',
   privacy: '2026-12-01',
   terms: '2026-12-01',
+  tools: '2026-12-01',
 };
 
 /* The description of a citation style's page (/styles/[id]). */
 export const styleDescription = (label: string) =>
-  `${label} citation guide: reference and in-text examples for articles, books and websites, the key rules, and real sources for your claims.`;
+  `Free ${label} citation generator: paste a DOI, ISBN or title for the reference and in-text citation. With examples and the key rules.`;
+
+/* The description of a source-type page (/styles/[id]/[type]). */
+export const sourceGuideDescription = (label: string, noun: string, a: string) => `How to cite ${a} ${noun} in ${label}: the pattern, real examples, in-text citations and the rules, with a free generator.`;
 
 /* Metadata for one page: canonical URL plus matching Open Graph and Twitter tags. */
 export function pageMeta(o: { title?: string; description?: string; path: string; noindex?: boolean; ogType?: 'website' | 'article'; image?: string }): Metadata {
@@ -176,3 +180,17 @@ export const articleLd = (o: { title: string; description: string; path: string;
     publisher: org,
   };
 };
+
+/* A free tool (generator, checker, converter): a web app with a price of 0. */
+export const toolLd = (o: { name: string; description: string; path: string }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: o.name,
+  url: abs(o.path),
+  description: o.description,
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: SITE.name, url: abs('/') },
+});

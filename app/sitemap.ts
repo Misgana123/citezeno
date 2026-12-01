@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { siteURL } from '@/lib/site';
 import { DOC_ARTICLES } from '@/lib/docs';
 import { PAGE_UPDATED } from '@/lib/seo';
+import { SOURCE_GUIDES } from '@/lib/source-guides';
 import { STYLE_GUIDES, STYLE_GUIDES_UPDATED } from '@/lib/style-guides';
 
 /* Public, indexable pages only. Private pages (studio, account, library, history,
@@ -20,6 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('', PAGE_UPDATED.home, 1, 'weekly'),
     page('/styles', PAGE_UPDATED.styles, 0.9, 'monthly'),
     ...Object.keys(STYLE_GUIDES).map((id) => page(`/styles/${id}`, STYLE_GUIDES_UPDATED, 0.8, 'monthly')),
+    ...Object.keys(STYLE_GUIDES).flatMap((id) => SOURCE_GUIDES.map((sg) => page(`/styles/${id}/${sg.slug}`, STYLE_GUIDES_UPDATED, 0.7, 'monthly'))),
+    page('/tools', PAGE_UPDATED.tools, 0.8, 'monthly'),
+    ...['citation-checker', 'doi-to-citation', 'bibtex-converter', 'ris-converter'].map((t) => page(`/tools/${t}`, PAGE_UPDATED.tools, 0.8, 'monthly')),
     page('/pricing', PAGE_UPDATED.pricing, 0.7, 'monthly'),
     page('/docs', docsUpdated, 0.6, 'monthly'),
     ...DOC_ARTICLES.map((d) => page(`/docs/${d.slug}`, d.updated, 0.5, 'monthly')),

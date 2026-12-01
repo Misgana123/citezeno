@@ -29,8 +29,10 @@ describe('search metadata', () => {
     expect(long).toEqual([]);
   });
 
-  it('never promises a free plan on the style pages', () => {
-    for (const g of Object.values(STYLE_GUIDES)) expect(seo.styleDescription(g.label)).not.toMatch(/\bfree\b/i);
+  it('says free only where the tool is free', () => {
+    // the style pages carry the free generator; the account itself needs a plan to do anything
+    for (const g of Object.values(STYLE_GUIDES)) expect(seo.styleDescription(g.label)).toMatch(/^Free /);
+    expect(readFileSync('app/(auth)/sign-up/page.tsx', 'utf8')).not.toMatch(/\bfree\b/i);
   });
 
   it('does not repeat the brand in titles that already name it', () => {

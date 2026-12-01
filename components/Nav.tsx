@@ -106,7 +106,7 @@ export function Nav({ onBlue = false }: { onBlue?: boolean }) {
 }
 
 const FOOT_COLS: [string, [string, string][]][] = [
-  ['Product', [['/app/chat', 'Research assistant'], ['/#deep', 'Deep research'], ['/app/papers', 'Find papers'], ['/app/read', 'Reader'], ['/app/shelf', 'Shelf'], ['/app/citation', 'Citation studio'], ['/pricing', 'Pricing']]],
+  ['Product', [['/app/chat', 'Research assistant'], ['/#deep', 'Deep research'], ['/app/papers', 'Find papers'], ['/app/read', 'Reader'], ['/app/shelf', 'Shelf'], ['/app/citation', 'Citation studio'], ['/tools', 'Free citation tools'], ['/pricing', 'Pricing']]],
   [
     'Citation guides',
     [

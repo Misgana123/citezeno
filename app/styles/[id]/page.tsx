@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { Footer, Nav } from '@/components/Nav';
+import { CiteBox } from '@/components/tools/CiteBox';
+import '@/components/tools/tools.css';
+import { SOURCE_GUIDES } from '@/lib/source-guides';
 import { STYLE_GUIDES } from '@/lib/style-guides';
 import { SPECIMENS, STYLES, STYLE_GROUPS, specimen } from '@/lib/styles';
 import { breadcrumbLd, faqLd, pageMeta, styleDescription } from '@/lib/seo';
@@ -23,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = STYLE_GUIDES[id];
   if (!g) return {};
   return pageMeta({
-    title: `${g.label} citation generator, with examples`,
+    title: `Free ${g.label} citation generator, with examples`,
     description: styleDescription(g.label),
     path: `/styles/${id}`,
     ogType: 'article',
@@ -34,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const KINDS: [keyof typeof SPECIMENS, string][] = [
   ['article', 'Journal article'],
   ['book', 'Book'],
-  ['web', 'Web page'],
+  ['web', 'Wikipedia article'],
 ];
 
 export default async function StylePage({ params }: Props) {
@@ -72,24 +75,15 @@ export default async function StylePage({ params }: Props) {
         <header className="sg-head">
           <h1 className="h2">{g.label} citation generator</h1>
           <p className="lede">
-            {g.summary} Citexiv finds real, verifiable sources for your claims and formats them in {g.label} automatically.
-          </p>
-          <div className="hero-cta" style={{ marginTop: 26 }}>
-            <Link className="btn btn-thread" href="/sign-up">
-              Cite my draft in {st.name}
-            </Link>
-            <Link className="btn btn-ghost" href="/styles">
-              Compare all 12 styles
-            </Link>
-          </div>
-          <p className="small" style={{ marginTop: 14 }}>
-            {g.full}. Used in {g.usedIn}.
+            Paste a DOI, an ISBN, a Wikipedia link or a title and get the reference and in-text citation in {g.label}. Free, no account. {g.summary}
           </p>
         </header>
 
-        <section className="sg-sec">
+        <CiteBox initialStyle={id} />
+
+        <section className="sg-sec" style={{ marginTop: 56 }}>
           <h2 className="h3">{g.label} examples</h2>
-          <p className="sg-p">How a journal article, a book and a web page look in {g.label}, both in the reference list and in your text.</p>
+          <p className="sg-p">How a journal article, a book and a Wikipedia article look in {g.label}, both in the reference list and in your text.</p>
           <div className="sg-examples">
             {examples.map((ex) => (
               <article key={ex.label} className="gcard">
@@ -108,6 +102,14 @@ export default async function StylePage({ params }: Props) {
               </article>
             ))}
           </div>
+          <p className="sg-p" style={{ marginTop: 22 }}>More {g.label} examples, with the pattern and the rules:</p>
+          <div className="tp-types">
+            {SOURCE_GUIDES.map((sg) => (
+              <Link key={sg.slug} href={`/styles/${id}/${sg.slug}`}>
+                {sg.plural[0].toUpperCase() + sg.plural.slice(1)}
+              </Link>
+            ))}
+          </div>
         </section>
 
         <section className="sg-grid">
@@ -124,6 +126,9 @@ export default async function StylePage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            <p className="small" style={{ marginTop: 14 }}>
+              {g.full}. Used in {g.usedIn}.
+            </p>
           </div>
           <aside className="sg-cta">
             <h2 className="h3">Stop checking whether citations are real</h2>

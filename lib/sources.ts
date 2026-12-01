@@ -333,6 +333,29 @@ export async function openlibraryISBN(isbn: string) {
   return s;
 }
 
+/* One edition's details by ISBN: the publisher, place and date of that very
+   edition. (The search index behind openlibraryISBN mixes every edition of the
+   work, so its first publisher can be a translation's.) */
+export async function openlibraryEdition(isbn: string): Promise<Source | null> {
+  isbn = isbn.replace(/[^0-9Xx]/g, '');
+  const data = await getJSON(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);
+  const e = data && data[`ISBN:${isbn}`];
+  if (!e) return null;
+  return {
+    provider: 'Open Library',
+    providerId: e.key,
+    type: 'book',
+    title: e.title + (e.subtitle ? `: ${e.subtitle}` : ''),
+    authors: (e.authors || []).slice(0, 12).map((a: any) => parseName(a.name)).filter(Boolean),
+    year: Number((String(e.publish_date || '').match(/\d{4}/) || [])[0]) || null,
+    publisher: (e.publishers || [])[0]?.name || '',
+    place: (e.publish_places || [])[0]?.name || '',
+    isbn,
+    url: e.url || `https://openlibrary.org${e.key}`,
+    oa: false,
+  };
+}
+
 /* ---------- Wikipedia ---------- */
 async function wikipedia(query: string, opts: SearchOpts): Promise<Source[]> {
   const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=${Math.min(opts.limit || 3, 4)}&srprop=snippet|timestamp&format=json&origin=*`;
