@@ -55,6 +55,8 @@ export const PAGE_UPDATED = {
   privacy: '2026-12-01',
   terms: '2026-12-01',
   tools: '2026-12-01',
+  features: '2026-12-01',
+  about: '2026-12-01',
 };
 
 /* The description of a citation style's page (/styles/[id]). */

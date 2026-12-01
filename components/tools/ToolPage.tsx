@@ -42,7 +42,7 @@ export function MoreBand() {
         <b>Need sources for a whole draft?</b>
         <p>The research assistant finds real papers for every claim and writes the citations for you.</p>
       </div>
-      <Link className="btn btn-thread" href="/">
+      <Link className="btn btn-thread" href="/research-assistant">
         See the assistant <Icon name="arrow" />
       </Link>
     </div>

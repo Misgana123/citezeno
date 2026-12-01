@@ -7,10 +7,13 @@
 .t-lab { font: 600 10.5px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 .t-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; background: var(--ground-2); color: var(--ink-2); white-space: nowrap; }
 .t-chip svg { width: 13px; height: 13px; }
-.t-chip.ok { background: var(--verify-soft); color: var(--verify); }
+/* darker text than the tokens so small chips read at 4.5:1 or more on light cards */
+.t-chip.ok { background: var(--verify-soft); color: #256b4c; }
+[data-theme='dark'] .t-chip.ok { color: var(--verify); }
 .t-chip.part { background: var(--thread-soft); color: #8a5d06; }
 [data-theme='dark'] .t-chip.part { color: var(--thread); }
-.t-chip.bad { background: var(--warn-soft); color: var(--warn); }
+.t-chip.bad { background: var(--warn-soft); color: #9a3a24; }
+[data-theme='dark'] .t-chip.bad { color: var(--warn); }
 .t-chip.ret { background: var(--warn); color: #fff; }
 .t-free { display: inline-flex; align-items: center; gap: 7px; font: 600 12px var(--f-ui); color: var(--verify); }
 .t-free i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }

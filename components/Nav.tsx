@@ -7,7 +7,7 @@ import { Icon, LogoMark } from './Icon';
 import { useSession } from '@/lib/auth-client';
 
 const LINKS = [
-  { href: '/#deep', label: 'Deep research' },
+  { href: '/deep-research', label: 'Deep research' },
   { href: '/#method', label: 'How it works' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/docs', label: 'Docs' },
@@ -106,7 +106,7 @@ export function Nav({ onBlue = false }: { onBlue?: boolean }) {
 }
 
 const FOOT_COLS: [string, [string, string][]][] = [
-  ['Product', [['/app/chat', 'Research assistant'], ['/#deep', 'Deep research'], ['/app/papers', 'Find papers'], ['/app/read', 'Reader'], ['/app/shelf', 'Shelf'], ['/app/citation', 'Citation studio'], ['/tools', 'Free citation tools'], ['/pricing', 'Pricing']]],
+  ['Product', [['/research-assistant', 'Research assistant'], ['/deep-research', 'Deep research'], ['/paper-search', 'Paper search'], ['/chat-with-pdf', 'Chat with PDF'], ['/literature-review', 'Literature review'], ['/tools', 'Free citation tools'], ['/pricing', 'Pricing']]],
   [
     'Citation guides',
     [
@@ -114,7 +114,7 @@ const FOOT_COLS: [string, [string, string][]][] = [
       ['/styles/ama', 'AMA'], ['/styles/asa', 'ASA'], ['/styles/acs', 'ACS'], ['/styles/cse', 'CSE'], ['/styles/turabian', 'Turabian'], ['/styles', 'All 12 styles'],
     ],
   ],
-  ['Company', [['/docs', 'Docs'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']]],
+  ['Company', [['/about', 'About'], ['/docs', 'Docs'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']]],
 ];
 
 /* "Signature": a short promise, three link columns, the data credit and a
