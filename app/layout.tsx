@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { JetBrains_Mono, Newsreader, Schibsted_Grotesk } from 'next/font/google';
 import { CommandPalette } from '@/components/CommandPalette';
 import { ConfirmHost } from '@/components/confirm';
@@ -42,8 +44,11 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
   formatDetection: { telephone: false, email: false, address: false },
-  // Google Search Console → Settings → Ownership verification → HTML tag → paste the content value
-  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
+  // Search Console / Bing Webmaster → ownership verification → HTML meta tag → paste the content value
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = {
@@ -67,6 +72,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandPalette />
         <Toaster />
         <ConfirmHost />
+        {/* visits and real-user page speed (Vercel Web Analytics and Speed Insights; no cookies) */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

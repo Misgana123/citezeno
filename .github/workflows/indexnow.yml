@@ -1,0 +1,23 @@
+name: IndexNow
+
+# After each successful production deploy on Vercel, tell IndexNow search engines
+# (Bing and others) which pages changed in the last 2 days. Needs the INDEXNOW_KEY
+# repository secret (the same value as on Vercel); without it the step does nothing.
+on:
+  deployment_status:
+
+jobs:
+  submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    env:
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+      BETTER_AUTH_URL: ${{ vars.SITE_URL || 'https://citexiv.com' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run seo:indexnow -- --days 2

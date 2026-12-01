@@ -4,6 +4,7 @@ import { nextCookies } from 'better-auth/next-js';
 import { logActivity } from './activity';
 import { twoFactor } from 'better-auth/plugins';
 import { pool } from './db';
+import { trackEvent } from './analytics';
 import { deleteEmail, emailEnabled, resetEmail, sendEmail, verifyEmail, welcomeEmail } from './email';
 import { billing as plans } from './credits/server';
 import { isPackProduct, isPlanProduct, polarPlugin } from './polar';
@@ -125,6 +126,8 @@ export const authOptions = {
         // Google/GitHub accounts arrive already confirmed; email accounts get it after confirming.
         // Without email set up nobody confirms, so welcome them straight away.
         after: async (user) => {
+          // Google/GitHub sign-ups arrive confirmed; email ones don't yet
+          await trackEvent('Sign up', { method: user.emailVerified ? 'social' : 'email' });
           if (user.emailVerified || !emailEnabled) await welcome(user);
         },
       },

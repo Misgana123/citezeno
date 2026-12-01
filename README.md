@@ -13,6 +13,7 @@ npm install
 cp .env.example .env.local   # then fill in DATABASE_URL and BETTER_AUTH_SECRET
 npm run db:migrate           # creates the tables; safe to run again
 npm run dev                  # http://localhost:3000
+npm run seo:indexnow         # after a deploy: tell Bing & co. which pages changed (needs INDEXNOW_KEY)
 ```
 
 Without `RESEND_API_KEY`, emails (confirmation, password reset, contact messages) are printed in the terminal instead of sent, and email confirmation is not required. That's handy for local testing.
