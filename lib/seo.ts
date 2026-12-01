@@ -57,6 +57,7 @@ export const PAGE_UPDATED = {
   tools: '2026-12-01',
   features: '2026-12-01',
   about: '2026-12-01',
+  guides: '2026-12-01',
 };
 
 /* The description of a citation style's page (/styles/[id]). */

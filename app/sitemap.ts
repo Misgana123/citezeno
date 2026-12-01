@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { siteURL } from '@/lib/site';
 import { DOC_ARTICLES } from '@/lib/docs';
 import { FEATURES } from '@/lib/features';
+import { COMPARISONS } from '@/lib/compare';
+import { GUIDES } from '@/lib/guides';
 import { PAGE_UPDATED } from '@/lib/seo';
 import { SOURCE_GUIDES } from '@/lib/source-guides';
 import { STYLE_GUIDES, STYLE_GUIDES_UPDATED } from '@/lib/style-guides';
@@ -30,6 +32,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/docs', docsUpdated, 0.6, 'monthly'),
     ...DOC_ARTICLES.map((d) => page(`/docs/${d.slug}`, d.updated, 0.5, 'monthly')),
     page('/sign-up', PAGE_UPDATED.signUp, 0.6, 'yearly'),
+    page('/guides', GUIDES.reduce((m, g) => (g.updated > m ? g.updated : m), PAGE_UPDATED.guides), 0.7, 'weekly'),
+    ...GUIDES.map((g) => page(`/guides/${g.slug}`, g.updated, 0.7, 'monthly')),
+    page('/compare', PAGE_UPDATED.guides, 0.6, 'monthly'),
+    ...COMPARISONS.map((x) => page(`/compare/${x.slug}`, PAGE_UPDATED.guides, 0.6, 'monthly')),
     page('/about', PAGE_UPDATED.about, 0.5, 'yearly'),
     page('/contact', PAGE_UPDATED.contact, 0.4, 'yearly'),
     page('/privacy', PAGE_UPDATED.privacy, 0.2, 'yearly'),

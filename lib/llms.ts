@@ -1,4 +1,6 @@
+import { COMPARISONS } from './compare';
 import { DOC_ARTICLES, docHref } from './docs';
+import { GUIDES } from './guides';
 import { FEATURES } from './features';
 import { previewPlanViews } from './plans';
 import { SITE } from './seo';
@@ -38,6 +40,12 @@ ${FEATURES.map((f) => `- [${f.name}](${u(`/${f.slug}`)}): ${f.description}`).joi
 ${Object.entries(STYLE_GUIDES)
   .map(([id, g]) => `- [${g.label} citation generator](${u(`/styles/${id}`)}), with guides for ${SOURCE_GUIDES.map((sg) => `[${sg.plural}](${u(`/styles/${id}/${sg.slug}`)})`).join(', ')}`)
   .join('\n')}
+
+## Guides
+${GUIDES.map((g) => `- [${g.title}](${u(`/guides/${g.slug}`)}): ${g.summary}`).join('\n')}
+
+## Compare
+${COMPARISONS.map((x) => `- [${x.title}](${u(`/compare/${x.slug}`)}): ${x.description}`).join('\n')}
 
 ## Docs
 ${DOC_ARTICLES.map((d) => `- [${d.title}](${u(docHref(d.slug))}): ${d.summary}`).join('\n')}

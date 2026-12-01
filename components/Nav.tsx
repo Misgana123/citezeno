@@ -114,7 +114,7 @@ const FOOT_COLS: [string, [string, string][]][] = [
       ['/styles/ama', 'AMA'], ['/styles/asa', 'ASA'], ['/styles/acs', 'ACS'], ['/styles/cse', 'CSE'], ['/styles/turabian', 'Turabian'], ['/styles', 'All 12 styles'],
     ],
   ],
-  ['Company', [['/about', 'About'], ['/docs', 'Docs'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']]],
+  ['Company', [['/about', 'About'], ['/guides', 'Guides'], ['/compare', 'Compare'], ['/docs', 'Docs'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']]],
 ];
 
 /* "Signature": a short promise, three link columns, the data credit and a
