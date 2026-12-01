@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { JetBrains_Mono, Newsreader, Schibsted_Grotesk } from 'next/font/google';
-import { CommandPalette } from '@/components/CommandPalette';
+import { LazyPalette } from '@/components/LazyPalette';
 import { ConfirmHost } from '@/components/confirm';
 import { Toaster } from '@/components/toast';
 import { SITE } from '@/lib/seo';
@@ -10,13 +10,14 @@ import { siteURL } from '@/lib/site';
 import './globals.css';
 import './studio.css';
 import './site.css';
-import './share.css';
-import './atelier.css';
-import './settings.css';
+/* the app's own stylesheets load only in the app: app/app-styles.ts */
 
+/* Only the UI face is preloaded: it sets most text above the fold. The serif and mono
+   (headline accents, labels) load as they're used and swap in, so they don't compete
+   with the page's own files on a slow connection. */
 const ui = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-ui', display: 'swap' });
-const read = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-read', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
+const read = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-read', display: 'swap', preload: false });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteURL),
@@ -67,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <CommandPalette />
+        <LazyPalette />
         <Toaster />
         <ConfirmHost />
         {/* visits and real-user page speed (Vercel Web Analytics and Speed Insights; no cookies) */}

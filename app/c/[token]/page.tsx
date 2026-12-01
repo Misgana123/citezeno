@@ -5,6 +5,7 @@ import { SharedChat } from '@/components/chat/SharedChat';
 import { Footer, Nav } from '@/components/Nav';
 import { pool } from '@/lib/db';
 import { countShareView, openSharedChat } from '@/lib/agent/share';
+import '@/app/app-styles';
 import '../../app/chat/chat.css';
 
 export const dynamic = 'force-dynamic';

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import '@/app/app-styles';
 import { AppShell } from '@/components/app/AppShell';
 import { PurchaseWatcher } from '@/components/billing/PurchaseWatcher';
 import { wallet } from '@/lib/credits/server';

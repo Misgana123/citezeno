@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import '@/app/app-styles';
 import Link from 'next/link';
 import { ColumnChart } from '@/components/admin/ColumnChart';
 import { GrantCredits, HandledToggle, RefundAction } from '@/components/admin/AdminActions';

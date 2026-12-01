@@ -3,8 +3,9 @@ import { CreditArt, type CreditArtName } from './CreditArt';
 import './credit-tiles.css';
 
 /* the tiles' own type, loaded only where the tiles are: a script for titles, a wide grotesque for the rest */
-const script = Dancing_Script({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-script', display: 'swap' });
-const wide = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-wide', display: 'swap' });
+/* not preloaded: the tiles sit below the fold, so their fonts mustn't compete with the page's first paint */
+const script = Dancing_Script({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-script', display: 'swap', preload: false });
+const wide = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-wide', display: 'swap', preload: false });
 
 /* what credits pay for, in plain words; the app shows what an action will cost right before it runs */
 const BUYS: [CreditArtName, string, string, string, string][] = [

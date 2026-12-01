@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import '@/app/app-styles';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
