@@ -5,7 +5,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
   title: 'Contact us',
-  description: 'Questions, bug reports, a wrong citation or an idea for Citezeno? Send us a message and a person will reply by email, usually within two working days.',
+  description: 'Questions, bug reports, a wrong citation or an idea for Citexiv? Send us a message and a person will reply by email, usually within two working days.',
   path: '/contact',
 });
 
@@ -20,7 +20,7 @@ export default async function ContactPage({ searchParams }: Props) {
         <header className="letter-head">
           <span className="letter-k">Contact</span>
           <h1>
-            Dear Citezeno, <em>a note…</em>
+            Dear Citexiv, <em>a note…</em>
           </h1>
           <p>Write to us the way you’d write to a colleague. A person reads every letter and replies by email, usually within two working days.</p>
         </header>

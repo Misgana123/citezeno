@@ -76,7 +76,7 @@ async function addEntry(q: Queryable, job: ClaimedImport, e: ImportEntry, match:
     return { status: match ? 'matched' : 'added', itemId };
   } catch (err) {
     if ((err as ShelfError).code === 'duplicate') return { status: 'duplicate', itemId: (err as ShelfError).details.itemId };
-    console.warn('[citezeno] shelf: import entry failed', (err as Error).message);
+    console.warn('[citexiv] shelf: import entry failed', (err as Error).message);
     return { status: 'failed', reason: 'Could not be added' };
   }
 }

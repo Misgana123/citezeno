@@ -5,10 +5,10 @@ import { siteURL } from './site';
    Open Graph / Twitter cards and schema.org structured data (JSON-LD). */
 
 export const SITE = {
-  name: 'Citezeno',
+  name: 'Citexiv',
   tagline: 'AI research with real sources',
   description:
-    'Citezeno is an AI research platform. Ask a question and get an answer where every claim links to a real paper or page, run deep research reports, search 250M+ scholarly works, ask questions of any PDF, keep a shelf of papers and cite them in APA, MLA, Chicago and 9 more styles.',
+    'Citexiv is an AI research platform. Ask a question and get an answer where every claim links to a real paper or page, run deep research reports, search 250M+ scholarly works, ask questions of any PDF, keep a shelf of papers and cite them in APA, MLA, Chicago and 9 more styles.',
   keywords: [
     'AI research assistant',
     'AI for academic research',

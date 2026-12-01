@@ -11,12 +11,12 @@ import { toast } from '../../toast';
 
 type Detail = { type: 'skill'; id: string } | { type: 'builtin'; slug: string } | { type: 'new-skill' };
 
-/* One skill: a Citezeno skill (add, switch on or off, remove) or one of your
+/* One skill: a Citexiv skill (add, switch on or off, remove) or one of your
    own (write it, change it, delete it). */
 export function SkillDetail({ detail, catalog, onBack, onOpen }: { detail: Detail; catalog: SkillCatalog | null; onBack(): void; onOpen(id: string): void }) {
   const mine = detail.type === 'skill' ? catalog?.mine.find((s) => s.id === detail.id) : undefined;
   const listing = detail.type === 'builtin' ? catalog?.discover.find((l) => l.slug === detail.slug) : undefined;
-  const added = listing ? catalog?.mine.find((s) => s.by === 'citezeno' && s.name === listing.slug) : undefined;
+  const added = listing ? catalog?.mine.find((s) => s.by === 'citexiv' && s.name === listing.slug) : undefined;
   const own = detail.type === 'new-skill' || mine?.by === 'you' || (mine?.by === 'lab' && !!mine.canEdit);
   const { lab } = useLab();
   const canShare = detail.type === 'new-skill' && (lab?.role === 'owner' || lab?.role === 'admin');
@@ -140,7 +140,7 @@ export function SkillDetail({ detail, catalog, onBack, onOpen }: { detail: Detai
     <section>
       {header(
         slug,
-        `by Citezeno${category ? ` · ${category}` : ''}`,
+        `by Citexiv${category ? ` · ${category}` : ''}`,
         skill ? (
           <button type="button" className="st-btn" disabled={busy} onClick={() => remove(skill.id, slug, false)}>
             Remove

@@ -33,7 +33,7 @@ export async function keepOnShelf(deps: ReaderDeps, userId: string, loaded: Load
     return { itemId: item.id };
   } catch (e) {
     // already there (another tab saved it), or the paper source is down: the note is kept either way
-    if ((e as { code?: string })?.code !== 'duplicate') console.warn('[citezeno] reader: could not save the paper to the shelf', (e as Error)?.message);
+    if ((e as { code?: string })?.code !== 'duplicate') console.warn('[citexiv] reader: could not save the paper to the shelf', (e as Error)?.message);
     return null;
   }
 }

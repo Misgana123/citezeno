@@ -127,7 +127,7 @@ export const refreshStep: CopyStep = async (deps): Promise<Record<string, number
         if (p) fresh.push({ key: recordKey(r.paper), paper: p });
       }
     } catch (e) {
-      console.warn(`[citezeno] papers: refreshing the copy from ${provider} failed`, (e as Error)?.message ?? e);
+      console.warn(`[citexiv] papers: refreshing the copy from ${provider} failed`, (e as Error)?.message ?? e);
     }
   }
   await saveRefreshed(
@@ -157,7 +157,7 @@ export async function runCopyJobs(deps: CopyJobDeps, budgetMs: number, steps = D
     try {
       Object.assign(report, await step.run(deps, deadline));
     } catch (e) {
-      console.error(`[citezeno] papers: copy job "${step.name}" failed`, e);
+      console.error(`[citexiv] papers: copy job "${step.name}" failed`, e);
       report[`${step.name}Error`] = (e as Error).message;
     }
   }

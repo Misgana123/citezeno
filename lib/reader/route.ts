@@ -50,7 +50,7 @@ export function readerErrorResponse(e: unknown): Response {
     if (e.code === 'busy') return json({ error: 'The service is busy. Please try again in a moment.', code: 'unavailable' }, 503);
     return json({ error: 'A service the reader needs is unavailable right now.', code: 'unavailable' }, 503);
   }
-  console.error('[citezeno] reader: unexpected error', e);
+  console.error('[citexiv] reader: unexpected error', e);
   return json({ error: 'Something went wrong. Please try again.', code: 'unavailable' }, 500);
 }
 
@@ -103,7 +103,7 @@ export async function metered(ctx: ReaderContext, kind: string, meta: Record<str
     deps: { ...ctx.deps, meter },
     meter,
     finish: async (ok) => {
-      const bill = await meter.finish({ outcome: ok ? 'finished' : 'failed', useful: ok }).catch((e) => console.error('[citezeno] reader: settling credits failed', e));
+      const bill = await meter.finish({ outcome: ok ? 'finished' : 'failed', useful: ok }).catch((e) => console.error('[citexiv] reader: settling credits failed', e));
       return bill ? bill.charged : null;
     },
   };

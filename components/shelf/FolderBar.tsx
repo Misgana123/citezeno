@@ -115,7 +115,7 @@ function ProjectMenu({
   const exp = useExport(groups);
   // the whole project in this collection, whatever else the view narrows
   const query = filtersToParams({ ...EMPTY_FILTERS, collection, project: project.id }, { c: collection });
-  const baseName = `citezeno-${
+  const baseName = `citexiv-${
     project.name
       .toLowerCase()
       .normalize('NFKD')

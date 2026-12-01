@@ -6,7 +6,7 @@
 export const SHELF_SQL = `
 -- Shelf (v8). One record per paper. Papers from a paper provider ("ownerId"
 -- null, origin 'provider') are shared by everyone who saves them, under their
--- Citezeno ID ("openalex:W123"); manual and unmatched imported papers belong to
+-- Citexiv ID ("openalex:W123"); manual and unmatched imported papers belong to
 -- one user ("p_…" IDs).
 create table if not exists shelf_paper (
   id              text        primary key,

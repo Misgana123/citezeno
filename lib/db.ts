@@ -19,7 +19,7 @@ function create() {
   // pg treats sslmode=require as verify-full (and warns about it on every
   // start). Say verify-full explicitly: same behaviour, no warning.
   const url = (process.env.DATABASE_URL || '').replace(/([?&]sslmode=)(require|prefer|verify-ca)(?=&|$)/, '$1verify-full');
-  if (!url && process.env.NODE_ENV !== 'test') console.warn('[citezeno] DATABASE_URL is not set. Accounts and the contact form will not work.');
+  if (!url && process.env.NODE_ENV !== 'test') console.warn('[citexiv] DATABASE_URL is not set. Accounts and the contact form will not work.');
   const local = !url || /localhost|127\.0\.0\.1/.test(url);
   return new Pool({
     connectionString: url,

@@ -7,7 +7,7 @@ export type ImportEntry = {
   source: string | null;
   doi: string | null;
   url: string | null;
-  type: string | null; // the Citezeno work type (article, book, ...)
+  type: string | null; // the Citexiv work type (article, book, ...)
   abstract: string | null;
 };
 

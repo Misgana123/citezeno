@@ -66,7 +66,7 @@ export function agentRoute<P = Record<string, never>>(handler: (req: Request, us
       if (e instanceof AgentHttpError) return json({ error: e.message, code: e.code }, e.status);
       const err = e as { name?: string; message?: string; code?: string };
       if (err?.name === 'ZodError' || err?.code === 'bad_request') return json({ error: err.message || 'Check the request.', code: 'bad_request' }, 400);
-      console.error('[citezeno] agent: unexpected error', e);
+      console.error('[citexiv] agent: unexpected error', e);
       return json({ error: 'Something went wrong. Please try again.', code: 'unavailable' }, 500);
     }
   };
@@ -208,7 +208,7 @@ async function streamReply(userId: string, req: Request, start: () => Promise<St
       const history = repairHistory((await loadMessages(pool, conversation.id)).map((m) => m.message));
       await run(deps, history);
     } catch (e) {
-      console.error('[citezeno] agent: reply failed', e);
+      console.error('[citexiv] agent: reply failed', e);
       emit({ type: 'error', message: 'Something went wrong. Please try again.' });
     } finally {
       try {
@@ -218,9 +218,9 @@ async function streamReply(userId: string, req: Request, start: () => Promise<St
           await noteCredits(pool, conversation.id, { credits: bill.charged, actionId: reply.meter.actionId });
         }
       } catch (e) {
-        console.error('[citezeno] agent: settling credits failed', e);
+        console.error('[citexiv] agent: settling credits failed', e);
       }
-      await searches.settle(meter.searches).catch((e) => console.warn('[citezeno] agent: settling searches failed', e));
+      await searches.settle(meter.searches).catch((e) => console.warn('[citexiv] agent: settling searches failed', e));
       await releaseRun(pool, conversation.id).catch(() => {});
       open = false;
       await writer.close().catch(() => {});

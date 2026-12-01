@@ -1,4 +1,4 @@
-/* Identifier helpers: Citezeno paper IDs, DOIs and ORCIDs. No imports: safe for
+/* Identifier helpers: Citexiv paper IDs, DOIs and ORCIDs. No imports: safe for
    client components. Each provider's own ID format lives in its adapter. */
 
 /* Provider names: lowercase letters, digits and dashes. */

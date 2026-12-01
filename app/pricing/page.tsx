@@ -14,7 +14,7 @@ import { appLd, faqLd, pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
   title: 'Pricing: Starter, Scholar, Pro and Lab plans',
-  description: 'Citezeno plans from $7 a month. One credit finds real sources for one claim, and powers the research assistant and the paper reader. Billed monthly or annually, 20% less a year.',
+  description: 'Citexiv plans from $7 a month. One credit finds real sources for one claim, and powers the research assistant and the paper reader. Billed monthly or annually, 20% less a year.',
   path: '/pricing',
 });
 
@@ -25,7 +25,7 @@ export const revalidate = 300;
 const pricing = unstable_cache(listPricing, ['polar-pricing'], { revalidate: 300 });
 
 const FAQ = [
-  ['What counts as one claim?', `Each sentence Citezeno searches sources for. A full trace uses one credit per claim it picks (the button shows the cost before you start), and “Cite this claim” uses ${CREDITS_PER_CLAIM}.`],
+  ['What counts as one claim?', `Each sentence Citexiv searches sources for. A full trace uses one credit per claim it picks (the button shows the cost before you start), and “Cite this claim” uses ${CREDITS_PER_CLAIM}.`],
   ['How are AI actions charged?', 'By what they really cost. Before an answer, a summary or a research report starts, its credits are set aside; when it finishes you pay what it actually used and the rest comes straight back. Every answer shows what it cost.'],
   ['What if something fails or I stop it?', 'If an action fails without giving you anything, it costs nothing. If you stop it, you pay only for the steps that already ran.'],
   ['Do credits expire?', 'Yes. Each month’s plan credits end with that month, and the next month’s arrive with your renewal. Top-ups last 12 months. The credits that end soonest are always used first, and we email you a week before a top-up ends.'],

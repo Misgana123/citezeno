@@ -308,8 +308,8 @@ export function Chat({ initialId, initialAsk = null }: { initialId: string | nul
       const d = (e as CustomEvent<{ id: string; title: string }>).detail;
       if (d.id === activeId) setTitle(d.title);
     };
-    window.addEventListener('citezeno:chat-renamed', renamed);
-    return () => window.removeEventListener('citezeno:chat-renamed', renamed);
+    window.addEventListener('citexiv:chat-renamed', renamed);
+    return () => window.removeEventListener('citexiv:chat-renamed', renamed);
   }, [activeId]);
 
   useEffect(() => {

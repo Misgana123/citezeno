@@ -15,7 +15,7 @@ export type ConfirmOptions = {
 };
 
 type Req = ConfirmOptions & { id: number; resolve: (ok: boolean) => void };
-const EVT = 'citezeno:confirm';
+const EVT = 'citexiv:confirm';
 let seq = 0;
 let mounted = false;
 

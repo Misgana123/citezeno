@@ -24,7 +24,7 @@ async function welcome(user: { email: string; name: string }) {
   try {
     await sendEmail({ to: user.email, ...welcomeEmail(user.name, `${siteURL}/app/citation`, `${siteURL}/pricing`) });
   } catch (e) {
-    console.warn('[citezeno] welcome email failed', e);
+    console.warn('[citexiv] welcome email failed', e);
   }
 }
 
@@ -47,7 +47,7 @@ function origins() {
 }
 
 export const authOptions = {
-  appName: 'Citezeno',
+  appName: 'Citexiv',
   baseURL,
   secret: process.env.BETTER_AUTH_SECRET,
   database: pool,
@@ -181,7 +181,7 @@ export const authOptions = {
   // nextCookies must stay last
   plugins: [
     // authenticator-app codes with backup codes; trusted devices skip the prompt for 30 days
-    twoFactor({ issuer: 'Citezeno', backupCodeOptions: { amount: 10 } }),
+    twoFactor({ issuer: 'Citexiv', backupCodeOptions: { amount: 10 } }),
     ...(billing ? [billing] : []),
     nextCookies(),
   ],

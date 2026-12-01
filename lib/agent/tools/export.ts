@@ -40,7 +40,7 @@ export const exportLibrary = defineTool({
     }
     const kept = items.slice(0, EXPORT_MAX);
     const file = EXPORT_FILES[format];
-    const name = `citezeno-${new Date().toISOString().slice(0, 10)}.${file.ext}`;
+    const name = `citexiv-${new Date().toISOString().slice(0, 10)}.${file.ext}`;
     return {
       result: { exported: kept.length, ...(total > kept.length ? { leftOut: total - kept.length } : {}), fileName: name },
       display: { file: { name, mime: file.mime, text: writeFormat(format, toRows(kept, await loadGroups(ctx))) }, summary: `${tally(kept.length, 'paper')} exported` },

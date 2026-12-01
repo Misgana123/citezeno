@@ -275,7 +275,7 @@ export function Shelf({
           <ShelfHead space={space} filters={filters} onFilters={patchFilters} onAdd={() => openAdd()} />
           {!shelfEmpty && <ContinueReading variant="strip" limit={3} className="sh-cont" />}
           <ShelfTabs current={filters.dups ? 'dups' : filters.collection} counts={groups.counts} onPick={pickTab} />
-          {!filters.dups && !shelfEmpty && <RetractionNotices onOpen={openItem} onRead={() => window.dispatchEvent(new Event('citezeno:shelf-notices'))} />}
+          {!filters.dups && !shelfEmpty && <RetractionNotices onOpen={openItem} onRead={() => window.dispatchEvent(new Event('citexiv:shelf-notices'))} />}
 
           {filters.dups ? (
             <>
@@ -391,7 +391,7 @@ export function Shelf({
           onSelectAll={uploads && selected.size < list.items.length ? () => selectAll(true) : undefined}
           extra={
             <>
-              <ExportMenu groups={groups} query={new URLSearchParams({ ids: [...selected].join(',') })} baseName="citezeno-selected" variant="bulk" everything={false} />
+              <ExportMenu groups={groups} query={new URLSearchParams({ ids: [...selected].join(',') })} baseName="citexiv-selected" variant="bulk" everything={false} />
               {!shelfSpace() && <CopyToLab itemIds={[...selected]} onDone={() => setSelected(new Set())} />}
             </>
           }
@@ -470,9 +470,9 @@ const switchTo = (collection: Collection): Partial<ShelfFilters> => ({
   wip: false,
 });
 
-/* "citezeno-thesis" for a project called Thesis. */
+/* "citexiv-thesis" for a project called Thesis. */
 const exportName = (title: string) =>
-  `citezeno-${
+  `citexiv-${
     title
       .toLowerCase()
       .normalize('NFKD')

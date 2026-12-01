@@ -40,7 +40,7 @@ describe('openAlexConfig', () => {
       cacheStaleS: 259_200,
       ratePerS: 10,
       maxWaitMs: 10_000,
-      userAgent: 'Citezeno/1.0 (+https://citezeno.com)',
+      userAgent: 'Citexiv/1.0 (+https://citexiv.com)',
     });
   });
 
@@ -94,8 +94,8 @@ describe('OpenAlex client', () => {
     const { userAgent } = sharedProviderConfig({ PROVIDER_CONTACT_EMAIL: 'team@example.org' });
     await createOpenAlexClient({ config: { ...CONFIG, userAgent }, fetch }).get('/works');
     const [, init] = fetch.mock.calls[0] as unknown as [URL, RequestInit];
-    expect((init.headers as Record<string, string>)['user-agent']).toBe('Citezeno/1.0 (+https://citezeno.com; mailto:team@example.org)');
-    expect(sharedProviderConfig({ PROVIDER_CONTACT_EMAIL: 'not an email' }).userAgent).toBe('Citezeno/1.0 (+https://citezeno.com)');
+    expect((init.headers as Record<string, string>)['user-agent']).toBe('Citexiv/1.0 (+https://citexiv.com; mailto:team@example.org)');
+    expect(sharedProviderConfig({ PROVIDER_CONTACT_EMAIL: 'not an email' }).userAgent).toBe('Citexiv/1.0 (+https://citexiv.com)');
   });
 
   it('reads cost from meta, then from the header', () => {

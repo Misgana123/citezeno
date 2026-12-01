@@ -4,7 +4,7 @@ import { SPECIMENS, plain, specimen } from '@/lib/styles';
 
 export const size = ogSize;
 export const contentType = 'image/png';
-export const alt = 'Citation style example from Citezeno';
+export const alt = 'Citation style example from Citexiv';
 
 export function generateStaticParams() {
   return Object.keys(STYLE_GUIDES).map((id) => ({ id }));

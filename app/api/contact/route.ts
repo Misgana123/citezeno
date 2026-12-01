@@ -53,7 +53,7 @@ export async function POST(req: Request) {
 
     const to = process.env.CONTACT_TO;
     if (!to) {
-      console.warn('[citezeno] CONTACT_TO is not set; contact message stored but not emailed.');
+      console.warn('[citexiv] CONTACT_TO is not set; contact message stored but not emailed.');
     } else {
       await sendEmail({ to, replyTo: email, ...contactNotice({ name, email, topic, message }) });
       await pool.query(`update contact_message set delivered = true where id = $1`, [ins.rows[0].id]);
@@ -61,7 +61,7 @@ export async function POST(req: Request) {
     if (session) await logActivity(session.user.id, 'contact.sent', { title: topic });
     return json({ ok: true });
   } catch (e) {
-    console.error('[citezeno] contact failed', e);
+    console.error('[citexiv] contact failed', e);
     return json({ error: 'We couldn’t send your message just now. Please try again in a few minutes.' }, 500);
   }
 }

@@ -18,7 +18,7 @@ export type LocalCopyOptions = { freshMs: number; now?: () => number; searchFirs
 
 function quietly<T>(what: string, p: Promise<T>, fallback: T): Promise<T> {
   return p.catch((e) => {
-    console.warn(`[citezeno] papers: local copy ${what} failed`, (e as Error)?.message ?? e);
+    console.warn(`[citexiv] papers: local copy ${what} failed`, (e as Error)?.message ?? e);
     return fallback;
   });
 }

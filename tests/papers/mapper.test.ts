@@ -56,7 +56,7 @@ describe('ids', () => {
     expect(toWorkId('')).toBeNull();
   });
 
-  it('builds and splits Citezeno paper IDs', () => {
+  it('builds and splits Citexiv paper IDs', () => {
     expect(paperId('openalex', 'W1')).toBe('openalex:W1');
     expect(splitPaperId('openalex:W1')).toEqual({ provider: 'openalex', providerId: 'W1' });
     expect(splitPaperId('semantic-scholar:abc123')).toEqual({ provider: 'semantic-scholar', providerId: 'abc123' });

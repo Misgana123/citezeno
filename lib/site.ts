@@ -1,4 +1,4 @@
-/* The site's public address, e.g. https://citezeno.com. From BETTER_AUTH_URL,
+/* The site's public address, e.g. https://citexiv.com. From BETTER_AUTH_URL,
    falling back to the Vercel deployment URL, then localhost. Public sites are
    always https; only localhost keeps plain http. No trailing slash. */
 function resolve() {

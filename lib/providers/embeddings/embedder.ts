@@ -29,7 +29,7 @@ export function normalize(v: number[]): number[] {
 export function embeddingSettings(env: Env, catalog: readonly EmbeddingModel[] = EMBEDDING_MODELS): { model: EmbeddingModel; dimensions: number } {
   const wanted = env.READER_EMBEDDING_MODEL?.trim();
   let model = catalog.find((m) => m.id === wanted);
-  if (wanted && !model) console.warn(`[citezeno] embeddings: unknown READER_EMBEDDING_MODEL "${wanted}", using ${DEFAULT_EMBEDDING_MODEL}`);
+  if (wanted && !model) console.warn(`[citexiv] embeddings: unknown READER_EMBEDDING_MODEL "${wanted}", using ${DEFAULT_EMBEDDING_MODEL}`);
   model ??= catalog.find((m) => m.id === DEFAULT_EMBEDDING_MODEL) ?? catalog[0];
   const n = Math.floor(Number(env.READER_EMBEDDING_DIMENSIONS));
   const dimensions = Number.isFinite(n) && n >= 128 && n <= 2000 ? n : DEFAULT_EMBEDDING_DIMENSIONS;
@@ -54,7 +54,7 @@ export function embedder(
         return await primary.embed({ ...req, model });
       } catch (e) {
         if (!backup || !providerDown(e)) throw e;
-        console.warn(`[citezeno] embeddings: ${model.provider} failed (${(e as Error).message}); using ${backupModel!.provider}`);
+        console.warn(`[citexiv] embeddings: ${model.provider} failed (${(e as Error).message}); using ${backupModel!.provider}`);
       }
     }
     return backup!.embed({ ...req, model: backupModel! });

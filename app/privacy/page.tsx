@@ -8,7 +8,7 @@ import '../legal.css';
 
 export const metadata: Metadata = pageMeta({
   title: 'Privacy policy',
-  description: 'What Citezeno stores about you, why, and how to delete it. No advertising or tracking cookies, and we never sell your data.',
+  description: 'What Citexiv stores about you, why, and how to delete it. No advertising or tracking cookies, and we never sell your data.',
   path: '/privacy',
 });
 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
           <h1>
             Your data, <em>in plain words.</em>
           </h1>
-          <p>What Citezeno stores about you, why, and what you can do about it. No advertising, no tracking cookies, and we never sell your data.</p>
+          <p>What Citexiv stores about you, why, and what you can do about it. No advertising, no tracking cookies, and we never sell your data.</p>
           <div className="lg-meta">
             <span className="lg-stamp">
               <i aria-hidden="true" /> Last updated {UPDATED}
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
         <div className="lg-body wrap">
           <LegalToc items={SECTIONS} />
           <article className="lg-doc">
-            <p className="lg-intro">This page explains what Citezeno stores about you, why, and what you can do about it.</p>
+            <p className="lg-intro">This page explains what Citexiv stores about you, why, and what you can do about it.</p>
 
             <Sec n={1} id="searching" title="How searching works">
               <p>

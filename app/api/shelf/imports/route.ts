@@ -18,6 +18,6 @@ export const POST = shelfRoute(async (ctx) => {
   const body = await ctx.body(importBody);
   const id = await startImport(ctx.db, ctx.config, ctx.userId, body);
   const papers = ctx.sources().primary;
-  after(() => runImportSlice({ db: ctx.db, papers }, { id, budgetMs: 45_000 }).catch((e) => console.error('[citezeno] shelf: import run failed', e)));
+  after(() => runImportSlice({ db: ctx.db, papers }, { id, budgetMs: 45_000 }).catch((e) => console.error('[citexiv] shelf: import run failed', e)));
   return json(await getImport(ctx.db, ctx.userId, id), 201);
 });

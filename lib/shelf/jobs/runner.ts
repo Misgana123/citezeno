@@ -55,7 +55,7 @@ export async function runShelfJobs(deps: RunnerDeps, budgetMs: number, steps: { 
     try {
       Object.assign(report, await step.run(deps, deadline));
     } catch (e) {
-      console.error(`[citezeno] shelf job "${step.name}" failed`, e);
+      console.error(`[citexiv] shelf job "${step.name}" failed`, e);
       report[`${step.name}Error`] = (e as Error).message;
     }
   }

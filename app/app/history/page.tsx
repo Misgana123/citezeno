@@ -40,7 +40,7 @@ export default async function HistoryPage({ searchParams }: Props) {
           </>
         }
       >
-        Everything you’ve done in Citezeno: traces, credits, sharing and sign-ins, newest first.
+        Everything you’ve done in Citexiv: traces, credits, sharing and sign-ins, newest first.
       </PageHead>
 
       <nav className="hist-filters" aria-label="Filter history">

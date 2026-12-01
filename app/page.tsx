@@ -12,14 +12,14 @@ import '@/components/landing/band.css';
 import './landing.css';
 
 export const metadata = pageMeta({
-  title: 'Citezeno: the AI research assistant that cites real sources',
+  title: 'Citexiv: the AI research assistant that cites real sources',
   description: SITE.description,
   path: '/',
 });
 
 const FAQ: [string, string][] = [
   [
-    'What is Citezeno?',
+    'What is Citexiv?',
     'An AI research platform. A research assistant that answers with real sources, deep research reports, a search across 250 million scholarly works, a reader that lets you ask questions of any PDF, a shelf for the papers you keep, and a citation studio for 12 styles.',
   ],
   [
@@ -43,7 +43,7 @@ const FAQ: [string, string][] = [
     'Twelve: APA 7, MLA 9, Chicago 17 (notes and author–date), Turabian 9, Harvard, ASA 7, IEEE, Vancouver, AMA 11, ACS and CSE 9, with Word, PDF, BibTeX, RIS and CSL-JSON exports.',
   ],
   [
-    'How much does Citezeno cost?',
+    'How much does Citexiv cost?',
     'Plans start at $7 a month (20% less billed yearly). One credit balance pays for the assistant, deep research, the reader and the citation studio. Exports, share links and reading never cost credits.',
   ],
 ];
@@ -160,7 +160,7 @@ export default function Home() {
               <sup aria-hidden="true">[1]</sup>
             </h1>
             <p className="lede rise">
-              Ask a question. Citezeno’s research assistant searches 250 million scholarly works and the open web, reads your PDFs, and answers with every claim linked to a
+              Ask a question. Citexiv’s research assistant searches 250 million scholarly works and the open web, reads your PDFs, and answers with every claim linked to a
               source you can open. Then save it, read it and cite it, in one place.
             </p>
             <div className="hero-cta rise">
@@ -184,7 +184,7 @@ export default function Home() {
               <div className="hero-window">
                 <div className="hero-bar">
                   <i /><i /><i />
-                  <span>citezeno.com/app/chat</span>
+                  <span>citexiv.com/app/chat</span>
                 </div>
                 <div className="lp-hero-chat">
                   <div className="lp-hero-main">

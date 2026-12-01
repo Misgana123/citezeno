@@ -1,6 +1,6 @@
 /* Pricing rules shared by the browser and the server. */
 
-/* Each claim Citezeno searches for costs this many credits: every claim in a
+/* Each claim Citexiv searches for costs this many credits: every claim in a
    full trace, or the one passage in "Cite this claim". A fixed product price,
    not one worked out from cost. */
 export const CREDITS_PER_CLAIM = 1;

@@ -60,9 +60,9 @@ export function Nav({ onBlue = false }: { onBlue?: boolean }) {
   return (
     <header className={`nav${onBlue ? ' on-blue' : ''}${dark ? ' is-glass' : ''}${scrolled ? ' scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="nav-pill">
-        <Link className="brand" href="/" aria-label="Citezeno home">
+        <Link className="brand" href="/" aria-label="Citexiv home">
           <LogoMark />
-          Citezeno
+          Citexiv
         </Link>
         <nav className="nav-links" aria-label="Main">
           {LINKS.map((l) => (
@@ -148,11 +148,11 @@ export function Footer() {
             <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a> and the open web. Check every source
             before you rely on it.
           </p>
-          <span>© {new Date().getFullYear()} Citezeno</span>
+          <span>© {new Date().getFullYear()} Citexiv</span>
         </div>
       </div>
       <div className="foot-word" aria-hidden="true">
-        Citezeno<span>.</span>
+        Citexiv<span>.</span>
       </div>
     </footer>
   );

@@ -190,7 +190,7 @@ export async function research(d: LoopDeps, question: string): Promise<void> {
       if (d.naming && title) {
         const naming = d.naming;
         d.naming = undefined;
-        await naming.onTitle(title).catch((e) => console.warn('[citezeno] agent: naming the chat failed', e));
+        await naming.onTitle(title).catch((e) => console.warn('[citexiv] agent: naming the chat failed', e));
       }
       const value = qs.length ? qs : [question];
       const n = `${value.length} question${value.length === 1 ? '' : 's'}`;

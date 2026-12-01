@@ -50,8 +50,8 @@ export default async function StylePage({ params }: Props) {
   const faq: [string, string][] = [
     ...g.faq,
     [
-      `Can Citezeno find real sources and format them in ${g.label}?`,
-      `Yes. Paste your draft, choose ${st.name}, and Citezeno searches OpenAlex, Crossref, Open Library and Wikipedia for published works behind each claim, then formats every reference in ${g.label}. Plans start at $7 a month.`,
+      `Can Citexiv find real sources and format them in ${g.label}?`,
+      `Yes. Paste your draft, choose ${st.name}, and Citexiv searches OpenAlex, Crossref, Open Library and Wikipedia for published works behind each claim, then formats every reference in ${g.label}. Plans start at $7 a month.`,
     ],
   ];
 
@@ -61,12 +61,12 @@ export default async function StylePage({ params }: Props) {
       <JsonLd data={faqLd(faq)} />
       <JsonLd
         data={howToLd({
-          name: `How to cite sources in ${g.label} with Citezeno`,
+          name: `How to cite sources in ${g.label} with Citexiv`,
           description: `Find real sources for the claims in a draft and format them in ${g.label}.`,
           steps: [
-            ['Paste your draft', 'Paste text you wrote or got from an AI model into the Citezeno studio.'],
+            ['Paste your draft', 'Paste text you wrote or got from an AI model into the Citexiv studio.'],
             [`Choose ${st.name}`, `Pick ${g.label} from the list of citation styles.`],
-            ['Trace the claims', 'Citezeno finds real published works for each factual claim in OpenAlex, Crossref, Open Library and Wikipedia.'],
+            ['Trace the claims', 'Citexiv finds real published works for each factual claim in OpenAlex, Crossref, Open Library and Wikipedia.'],
             ['Check and export', 'Open each source to confirm it supports your sentence, then download Word, PDF or BibTeX.'],
           ],
         })}
@@ -84,7 +84,7 @@ export default async function StylePage({ params }: Props) {
         <header className="sg-head">
           <h1 className="h2">{g.label} citation generator</h1>
           <p className="lede">
-            {g.summary} Citezeno finds real, verifiable sources for your claims and formats them in {g.label} automatically.
+            {g.summary} Citexiv finds real, verifiable sources for your claims and formats them in {g.label} automatically.
           </p>
           <div className="hero-cta" style={{ marginTop: 26 }}>
             <Link className="btn btn-thread" href="/sign-up">
@@ -140,7 +140,7 @@ export default async function StylePage({ params }: Props) {
           <aside className="sg-cta">
             <h2 className="h3">Stop checking whether citations are real</h2>
             <p>
-              AI chatbots often invent references that look right but don’t exist. Citezeno only formats records returned by
+              AI chatbots often invent references that look right but don’t exist. Citexiv only formats records returned by
               real databases, so every {st.name} reference links to a work you can open.
             </p>
             <ol>

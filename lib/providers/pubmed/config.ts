@@ -7,7 +7,7 @@ import type { Env } from '../types';
      PUBMED_RATE_PER_S    calls per second, shared by every server instance
                           (default 2.5 without a key, 8 with one)
 
-   NCBI asks callers to name their tool and a contact email: we send "citezeno"
+   NCBI asks callers to name their tool and a contact email: we send "citexiv"
    and PROVIDER_CONTACT_EMAIL. */
 
 export type PubmedConfig = ScholarlyBasics & { baseUrl: string; apiKey: string | null; ratePerS: number };

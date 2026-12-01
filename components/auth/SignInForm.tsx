@@ -59,7 +59,7 @@ export function SignInForm({ providers, next, error }: { providers: ('google' | 
         </button>
       </form>
       <p className="auth-alt">
-        New to Citezeno? <Link href={`/sign-up${q}`}>Create an account</Link>
+        New to Citexiv? <Link href={`/sign-up${q}`}>Create an account</Link>
       </p>
     </>
   );

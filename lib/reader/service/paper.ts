@@ -9,7 +9,7 @@ import { shelfOwner, type ReaderDeps } from '../deps';
 
 /* The paper the reader opens: the user's shelf copy when it is there (it may
    be a paper only the shelf knows, added by hand or imported), otherwise from
-   the paper source (OpenAlex today), in the Citezeno Paper format. */
+   the paper source (OpenAlex today), in the Citexiv Paper format. */
 
 export type ReaderPaper = Omit<Paper, 'provider' | 'referenceIds' | 'topics'> & { provider: string | null };
 

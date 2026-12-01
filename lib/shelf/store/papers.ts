@@ -4,7 +4,7 @@ import type { Queryable } from '../db';
 import type { PaperOrigin, ShelfPaper } from '../types';
 
 /* Paper records (shelf_paper). Papers from a paper provider are shared: their
-   ID is the Citezeno paper ID ("openalex:W123") and anyone saving the same
+   ID is the Citexiv paper ID ("openalex:W123") and anyone saving the same
    paper reuses the record. Manual and unmatched imported papers are private:
    a "p_" ID and an owner. */
 

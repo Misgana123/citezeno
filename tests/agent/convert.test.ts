@@ -102,7 +102,7 @@ describe('convert_file', () => {
   });
 
   it('says what can’t be done', async () => {
-    const missing = ctx(() => ({ stdout: 'CITEZENO_MISSING_TOOL' })).c;
+    const missing = ctx(() => ({ stdout: 'CITEXIV_MISSING_TOOL' })).c;
     expect((await runTool(missing, 'convert_file', { fileId: 'af_deck', to: 'pdf' })).outcome).toMatchObject({ status: 'error', message: expect.stringContaining('LibreOffice') });
     const none = ctx().c;
     expect((await runTool(none, 'convert_file', { fileId: 'af_deck', to: 'pdf' })).outcome).toMatchObject({ status: 'error', message: 'Converting this kind of file isn’t set up yet.' });

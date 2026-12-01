@@ -2,7 +2,7 @@ import { splitPaperId, toDoi } from '@/lib/papers/ids';
 import type { Queryable } from '../db';
 
 /* Exact duplicates: the user already has the same paper record (the same
-   Citezeno paper ID), or a paper with the same DOI (compared without case or
+   Citexiv paper ID), or a paper with the same DOI (compared without case or
    the https://doi.org/ prefix), whichever provider it came from. Returns the
    existing item's ID, or null. */
 export async function findExactDuplicate(q: Queryable, userId: string, keys: { paperId?: string | null; doi?: string | null }): Promise<string | null> {

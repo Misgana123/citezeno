@@ -19,7 +19,7 @@ describe('parsePaperId', () => {
     return `${t.source.name}/${t.id}`;
   };
 
-  it('accepts Citezeno paper IDs, and IDs and links an enabled source recognises', () => {
+  it('accepts Citexiv paper IDs, and IDs and links an enabled source recognises', () => {
     expect(parse('openalex:W123')).toBe('openalex/W123');
     expect(parse(encodeURIComponent('openalex:W123'))).toBe('openalex/W123');
     expect(parse('W123')).toBe('openalex/W123');

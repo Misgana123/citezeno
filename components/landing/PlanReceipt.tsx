@@ -36,7 +36,7 @@ export function PlanReceipt({ plans, intro, more }: { plans: ReceiptPlan[]; intr
         <div className="lp-rcp-in" key={p.key}>
           <div className="lp-rcp-h">
             <LogoMark />
-            <b>CITEZENO</b>
+            <b>CITEXIV</b>
             <small>RESEARCH RECEIPT · MONTHLY</small>
           </div>
           <div className="lp-rcp-plan">

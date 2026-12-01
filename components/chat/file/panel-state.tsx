@@ -30,7 +30,7 @@ export const useFilePanel = () => useContext(Ctx);
 
 /* Asks the app shell to fold the sidebar to its icons while a file is open
    (not remembered: it opens out again when the last file closes). */
-export const RAIL_EVENT = 'citezeno:rail';
+export const RAIL_EVENT = 'citexiv:rail';
 const rail = (on: boolean) => {
   window.dispatchEvent(new CustomEvent<boolean>(RAIL_EVENT, { detail: on }));
 };

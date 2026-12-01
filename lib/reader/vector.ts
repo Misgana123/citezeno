@@ -24,7 +24,7 @@ export async function enableVectors(q: Queryable, dims: number): Promise<boolean
     try {
       await q.query('create extension if not exists vector');
     } catch (e) {
-      console.warn('[citezeno] reader: pgvector is not available; questions will use keyword search only.', (e as Error).message);
+      console.warn('[citexiv] reader: pgvector is not available; questions will use keyword search only.', (e as Error).message);
       return false;
     }
     ns = await vectorSchema(q);

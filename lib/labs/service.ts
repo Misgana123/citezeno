@@ -102,7 +102,7 @@ export async function invite(d: LabDeps, userId: string, i: { email: string; rol
   if (already.length) throw new LabError('conflict', 'That person is already in the lab.');
   const expiresAt = new Date(nowOf(d).getTime() + INVITE_DAYS * 86_400_000);
   const { invite: made, token } = await s.insertInvite(d.db, { labId: m.lab.id, email, role: i.role, projectId: i.role === 'guest' ? i.projectId : null, access: i.role === 'guest' ? (i.access ?? 'view') : null, createdBy: userId, expiresAt, keepToken: false });
-  await d.sendInvite(email, { inviter: i.inviterName, lab: m.lab.name, role: i.role, url: inviteUrl(d.siteURL, token) }).catch((e) => console.warn('[citezeno] labs: invitation email failed', (e as Error).message));
+  await d.sendInvite(email, { inviter: i.inviterName, lab: m.lab.name, role: i.role, url: inviteUrl(d.siteURL, token) }).catch((e) => console.warn('[citexiv] labs: invitation email failed', (e as Error).message));
   return made;
 }
 

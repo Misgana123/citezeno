@@ -58,7 +58,7 @@ async function vectorIds(deps: ReaderDeps, text: TextRow, question: string, who:
     return rows.map((r) => r.id);
   } catch (e) {
     // embeddings down or capped: keyword search still answers
-    console.warn('[citezeno] reader: search by meaning failed, using keywords', (e as Error)?.message);
+    console.warn('[citexiv] reader: search by meaning failed, using keywords', (e as Error)?.message);
     return null;
   }
 }

@@ -13,7 +13,7 @@ export type ListQuery = {
   q?: string;
   /* only these items (for exporting a selection) */
   ids?: string[];
-  /* only the user's uploads, or only what Citezeno found (see COLLECTIONS) */
+  /* only the user's uploads, or only what Citexiv found (see COLLECTIONS) */
   collection?: Collection;
   /* a project ID, or "unsorted" for items in no project */
   project?: string;

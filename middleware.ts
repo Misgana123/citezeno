@@ -1,7 +1,7 @@
 import { getSessionCookie } from 'better-auth/cookies';
 import { NextResponse, type NextRequest } from 'next/server';
 
-/* The one address the site lives at, from BETTER_AUTH_URL (e.g. citezeno.com).
+/* The one address the site lives at, from BETTER_AUTH_URL (e.g. citexiv.com).
    Sign-in cookies and the Google callback only work on that exact host, so
    visitors arriving on its www / non-www twin are sent there first. */
 function canonicalHost() {
@@ -22,7 +22,7 @@ export function middleware(req: NextRequest) {
   const canon = canonicalHost();
   const path = req.nextUrl.pathname;
 
-  // www.citezeno.com → citezeno.com (or the other way round, whichever BETTER_AUTH_URL uses).
+  // www.citexiv.com → citexiv.com (or the other way round, whichever BETTER_AUTH_URL uses).
   // API calls are left alone so webhooks configured on either host keep working.
   // Search engine verification files (public/google*.html) are served on both hosts, unredirected.
   const verification = /^\/google[\w-]+\.html$/.test(path);

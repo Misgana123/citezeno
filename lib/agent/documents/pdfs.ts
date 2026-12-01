@@ -47,7 +47,7 @@ export async function mergePdfs(inputs: { name: string; bytes: Uint8Array }[], t
     for (const page of await out.copyPages(doc, doc.getPageIndices())) out.addPage(page);
   }
   if (title) out.setTitle(title);
-  out.setProducer('Citezeno');
+  out.setProducer('Citexiv');
   return { bytes: await out.save(), pageCount: out.getPageCount() };
 }
 
@@ -62,7 +62,7 @@ export async function pickPages(input: { name: string; bytes: Uint8Array }, page
     chosen.map((p) => p - 1),
   ))
     out.addPage(page);
-  out.setProducer('Citezeno');
+  out.setProducer('Citexiv');
   return { bytes: await out.save(), pageCount: out.getPageCount(), pages: chosen };
 }
 

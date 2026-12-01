@@ -96,12 +96,12 @@ export function ContactForm({ initialTopic }: { initialTopic?: string }) {
           <div className="letter-top">
             <span className="brand">
               <LogoMark />
-              Citezeno
+              Citexiv
             </span>
             <div className="letter-meta">
               <span>{date}</span>
               <br />
-              To: the Citezeno team
+              To: the Citexiv team
               <br />
               Re: {topic}
             </div>

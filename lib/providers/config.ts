@@ -20,7 +20,7 @@ export function chooseProviders<D>(registry: Readonly<Record<string, D>>, raw: s
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
   const unknown = names.filter((n) => !Object.hasOwn(registry, n));
-  if (unknown.length) console.warn(`[citezeno] providers: unknown ${job} provider(s) ignored: ${unknown.join(', ')}`);
+  if (unknown.length) console.warn(`[citexiv] providers: unknown ${job} provider(s) ignored: ${unknown.join(', ')}`);
   const known = [...new Set(names.filter((n) => Object.hasOwn(registry, n)))];
   return (known.length ? known : defaults).map((n) => registry[n]);
 }

@@ -77,8 +77,8 @@ export function TwoFactorPanel({ enabled: initial, hasPassword }: { enabled: boo
 
   const downloadCodes = () => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([`Citezeno backup codes\nEach code works once.\n\n${codes.join('\n')}\n`], { type: 'text/plain' }));
-    a.download = 'citezeno-backup-codes.txt';
+    a.href = URL.createObjectURL(new Blob([`Citexiv backup codes\nEach code works once.\n\n${codes.join('\n')}\n`], { type: 'text/plain' }));
+    a.download = 'citexiv-backup-codes.txt';
     a.click();
     URL.revokeObjectURL(a.href);
   };

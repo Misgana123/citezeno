@@ -85,7 +85,7 @@ export async function exportEverything(groups: Groups, onProgress: (label: strin
   files.push({
     name: 'README.txt',
     data: [
-      `Your Citezeno shelf, exported ${today()}.`,
+      `Your Citexiv shelf, exported ${today()}.`,
       '',
       `${items.length} papers. library.bib (BibTeX) and library.ris (RIS) open in Zotero, Mendeley, EndNote and most reference managers;`,
       'library.csv opens in any spreadsheet; notes.md holds every note you wrote.',
@@ -95,6 +95,6 @@ export async function exportEverything(groups: Groups, onProgress: (label: strin
     ].join('\r\n'),
   });
   onProgress('Making the ZIP file');
-  download(zip(files) as Uint8Array<ArrayBuffer>, `citezeno-shelf-${today()}.zip`, 'application/zip');
+  download(zip(files) as Uint8Array<ArrayBuffer>, `citexiv-shelf-${today()}.zip`, 'application/zip');
   return { papers: items.length, pdfs: pdfs.length - missing.length, missing };
 }

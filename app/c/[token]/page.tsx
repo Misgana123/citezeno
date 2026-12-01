@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const chat = await load((await params).token);
   return {
     title: chat ? chat.title : 'Shared chat',
-    description: chat ? 'A research conversation with cited, real papers, shared from Citezeno.' : undefined,
+    description: chat ? 'A research conversation with cited, real papers, shared from Citexiv.' : undefined,
     robots: { index: false, follow: false },
   };
 }

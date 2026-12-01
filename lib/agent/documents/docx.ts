@@ -99,7 +99,7 @@ export async function buildDocx(input: DocxInput): Promise<Uint8Array> {
   for (const b of input.blocks) children.push(...blockParts(b, input.pictures, list));
 
   const doc = new Document({
-    creator: input.author || 'Citezeno',
+    creator: input.author || 'Citexiv',
     title: input.title,
     styles: { default: { document: { run: { font: 'Calibri', size: 22 } } } },
     numbering: {

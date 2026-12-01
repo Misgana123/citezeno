@@ -23,7 +23,7 @@ export async function runReaderJobs(deps: ReaderDeps, budgetMs: number, opts: { 
         await forgetStoredCopy(deps.db, c.id);
         report.copiesRemoved++;
       } catch (e) {
-        console.warn('[citezeno] reader: could not remove an old shared copy', e);
+        console.warn('[citexiv] reader: could not remove an old shared copy', e);
       }
     }
   }

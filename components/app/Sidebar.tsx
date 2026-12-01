@@ -21,7 +21,7 @@ import { APP_SECTIONS, type AppSection } from './sections';
 
 const RECENT = 12;
 
-export const openPalette = () => window.dispatchEvent(new Event('citezeno:palette'));
+export const openPalette = () => window.dispatchEvent(new Event('citexiv:palette'));
 
 function ChatRow({ chat, active, onDone }: { chat: ConversationSummary; active: boolean; onDone(): void }) {
   const [menu, setMenu] = useState(false);
@@ -62,7 +62,7 @@ function ChatRow({ chat, active, onDone }: { chat: ConversationSummary; active: 
           onSave={async (t) => {
             await act(() => renameChat(chat.id, t));
             setRenaming(false);
-            window.dispatchEvent(new CustomEvent('citezeno:chat-renamed', { detail: { id: chat.id, title: t } }));
+            window.dispatchEvent(new CustomEvent('citexiv:chat-renamed', { detail: { id: chat.id, title: t } }));
           }}
         />
       </li>
@@ -157,11 +157,11 @@ export function Sidebar({ current, compact, onToggle, onNavigate = () => {} }: {
   const tools = APP_SECTIONS.filter((s) => s.id !== 'chat');
 
   return (
-    <nav className={`cz-side${compact ? ' is-compact' : ''}`} aria-label="Citezeno">
+    <nav className={`cz-side${compact ? ' is-compact' : ''}`} aria-label="Citexiv">
       <div className="cz-side-top">
         {!compact && (
-          <Link className="cz-brand" href="/" aria-label="Citezeno home">
-            <LogoMark className="cz-mark" /> Citezeno
+          <Link className="cz-brand" href="/" aria-label="Citexiv home">
+            <LogoMark className="cz-mark" /> Citexiv
           </Link>
         )}
         {compact ? (

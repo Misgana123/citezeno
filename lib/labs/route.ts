@@ -35,7 +35,7 @@ export function labRoute<P = Record<string, never>>(handler: (ctx: LabContext, p
     } catch (e) {
       if (isLabError(e)) return json({ error: e.message, code: e.code }, LAB_STATUS[e.code]);
       if ((e as { code?: string })?.code === '23505') return json({ error: 'That’s already done.', code: 'conflict' }, 409);
-      console.error('[citezeno] labs: unexpected error', e);
+      console.error('[citexiv] labs: unexpected error', e);
       return json({ error: 'Something went wrong. Please try again.', code: 'unavailable' }, 500);
     }
   };

@@ -24,7 +24,7 @@ export async function GET(req: Request) {
   return new Response(lines.join('\n') + '\n', {
     headers: {
       'content-type': 'text/csv; charset=utf-8',
-      'content-disposition': `attachment; filename="citezeno-history-${new Date().toISOString().slice(0, 10)}.csv"`,
+      'content-disposition': `attachment; filename="citexiv-history-${new Date().toISOString().slice(0, 10)}.csv"`,
       'cache-control': 'no-store',
     },
   });

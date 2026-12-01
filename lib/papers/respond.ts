@@ -7,8 +7,8 @@ import { userMessage } from './messages';
    Unknown errors are logged and shown as "temporarily unavailable". */
 export function errorResponse(e: unknown): Response {
   const err = isPapersError(e) ? e : new PapersError('unavailable', 'Unexpected error.');
-  if (!isPapersError(e)) console.error('[citezeno] papers: unexpected error', e);
-  else if (err.code === 'unavailable' || err.code === 'budget') console.warn(`[citezeno] papers: ${err.code}: ${err.message}`, err.details);
+  if (!isPapersError(e)) console.error('[citexiv] papers: unexpected error', e);
+  else if (err.code === 'unavailable' || err.code === 'budget') console.warn(`[citexiv] papers: ${err.code}: ${err.message}`, err.details);
   const res = json(
     {
       error: userMessage(err),

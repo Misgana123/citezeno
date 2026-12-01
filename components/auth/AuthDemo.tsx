@@ -388,7 +388,7 @@ export function AuthDemo() {
               <span className="ad-switch" data-k="switch" />
             </div>
             <div className="ad-link" data-k="link">
-              <span>citezeno.com/c/q8Hn2kLx0pR4</span>
+              <span>citexiv.com/c/q8Hn2kLx0pR4</span>
               <span className="ad-copy" data-k="copy">
                 Copy
               </span>

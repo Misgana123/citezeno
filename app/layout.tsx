@@ -18,7 +18,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteURL),
-  title: { default: 'Citezeno: real, verifiable citations for AI-generated text', template: '%s · Citezeno' },
+  title: { default: 'Citexiv: real, verifiable citations for AI-generated text', template: '%s · Citexiv' },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: SITE.keywords,

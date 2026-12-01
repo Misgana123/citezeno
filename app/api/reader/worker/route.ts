@@ -17,7 +17,7 @@ export async function GET() {
       headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' },
     });
   } catch (e) {
-    console.error('[citezeno] reader: the PDF.js worker file is missing', e);
+    console.error('[citexiv] reader: the PDF.js worker file is missing', e);
     cached = null;
     return new Response('Not found', { status: 404 });
   }

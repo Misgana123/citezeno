@@ -6,7 +6,7 @@ import { billing } from './credits/server';
 import { allPackProductIds, allPlanProductIds, packDefs, planDefs, planViews, type PlanView } from './plans';
 import { siteURL } from './site';
 
-/* Polar handles payments; Citezeno keeps plans and credits itself
+/* Polar handles payments; Citexiv keeps plans and credits itself
    (lib/credits/billing.ts). Which product is which plan or top-up comes from
    the environment (lib/plans.ts). Leave POLAR_ACCESS_TOKEN unset and billing
    is switched off: the pricing page shows the plans as "coming soon". */
@@ -25,7 +25,7 @@ const hook = (name: string, fn: (data: never) => Promise<unknown>) => async (p: 
   try {
     await fn(p.data as never);
   } catch (e) {
-    console.error(`[citezeno] Polar ${name} webhook failed`, e);
+    console.error(`[citexiv] Polar ${name} webhook failed`, e);
     throw e;
   }
 };
@@ -100,7 +100,7 @@ export async function listPricing(): Promise<{ plans: PlanView[]; packs: CreditP
     });
     return { plans: planViews(planDefs(), prices), packs };
   } catch (e) {
-    console.error('[citezeno] could not load Polar products', e);
+    console.error('[citexiv] could not load Polar products', e);
     return { plans: [], packs: [] };
   }
 }

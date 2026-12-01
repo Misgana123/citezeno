@@ -106,7 +106,7 @@ export async function buildPdf(input: PdfInput): Promise<Uint8Array> {
   const doc = {
     pageSize: 'A4',
     pageMargins: [MARGIN, MARGIN, MARGIN, MARGIN],
-    info: { title: input.title ?? '', author: input.author ?? '', creator: 'Citezeno' },
+    info: { title: input.title ?? '', author: input.author ?? '', creator: 'Citexiv' },
     defaultStyle: { font: 'Roboto', fontSize: 11, lineHeight: 1.3 },
     styles: {
       title: { fontSize: 22, bold: true, margin: [0, 0, 0, 6] },

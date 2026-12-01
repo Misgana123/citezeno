@@ -1,4 +1,4 @@
-/* Skills made by Citezeno. A skill is a set of instructions the assistant
+/* Skills made by Citexiv. A skill is a set of instructions the assistant
    follows for one message: how to do one kind of research work well, with the
    tools it already has. Users add the ones they want (Settings → Customize →
    Skills) and pick one in the chat's + menu. New built-in skills go here. */

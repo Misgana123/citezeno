@@ -8,7 +8,7 @@ export async function getSession() {
     return await auth.api.getSession({ headers: await headers() });
   } catch (e) {
     unstable_rethrow(e); // let Next.js see its own control-flow errors
-    console.error('[citezeno] session lookup failed', e);
+    console.error('[citexiv] session lookup failed', e);
     return null;
   }
 }

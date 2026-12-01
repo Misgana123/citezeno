@@ -20,7 +20,7 @@ export function createRedis(url: string): Redis {
     retryStrategy: (times) => Math.min(5000, 200 * times),
   });
   // without a listener, ioredis logs every failed reconnect as an unhandled error
-  client.on('error', (e) => console.warn('[citezeno] redis:', (e as Error).message));
+  client.on('error', (e) => console.warn('[citexiv] redis:', (e as Error).message));
   return client;
 }
 

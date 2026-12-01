@@ -18,7 +18,7 @@ export const pubmedProvider: PaperProviderDefinition = {
       baseUrl: c.baseUrl,
       timeoutMs: c.timeoutMs,
       userAgent: c.userAgent,
-      params: { tool: 'citezeno', email: c.contactEmail ?? undefined, api_key: c.apiKey ?? undefined },
+      params: { tool: 'citexiv', email: c.contactEmail ?? undefined, api_key: c.apiKey ?? undefined },
     };
     const policy = scholarlyPolicy({ provider: PROVIDER, label: 'PubMed', basics: c, ratePerS: c.ratePerS, concurrency: 4, isRecord: (r) => r.path === '/efetch.fcgi' });
     return pubmedSource(gate(scholarlyTransport({ ...http, format: 'json' }), policy), gate(scholarlyTransport({ ...http, format: 'xml' }), policy));

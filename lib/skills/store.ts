@@ -19,7 +19,7 @@ function view(r: Row, lab?: SkillLab | null): Skill | null {
     const b = builtinSkill(r.builtin);
     // a built-in skill we no longer ship is left out
     if (!b) return null;
-    return { id: r.id, name: b.slug, description: b.description, by: 'citezeno', category: b.category, enabled: r.enabled, uses: r.uses, updatedAt: iso(r.updatedAt)! };
+    return { id: r.id, name: b.slug, description: b.description, by: 'citexiv', category: b.category, enabled: r.enabled, uses: r.uses, updatedAt: iso(r.updatedAt)! };
   }
   if (r.labId) return { id: r.id, name: r.name, description: r.description, by: 'lab', category: null, enabled: r.enabled, uses: r.uses, updatedAt: iso(r.updatedAt)!, instructions: r.instructions, canEdit: !!lab?.manage };
   return { id: r.id, name: r.name, description: r.description, by: 'you', category: null, enabled: r.enabled, uses: r.uses, updatedAt: iso(r.updatedAt)!, instructions: r.instructions };
@@ -36,7 +36,7 @@ export async function listSkills(q: Queryable, userId: string, lab?: SkillLab | 
 
 export async function skillCatalog(q: Queryable, userId: string, lab?: SkillLab | null): Promise<SkillCatalog> {
   const mine = await listSkills(q, userId, lab);
-  const added = new Set(mine.filter((s) => s.by === 'citezeno').map((s) => s.name));
+  const added = new Set(mine.filter((s) => s.by === 'citexiv').map((s) => s.name));
   return { mine, discover: BUILTIN_SKILLS.map((b) => ({ slug: b.slug, description: b.description, category: b.category, added: added.has(b.slug) })) };
 }
 
@@ -63,7 +63,7 @@ type OwnInput = { name: string; description?: string; instructions: string };
 function checkOwn(i: OwnInput): OwnInput {
   const name = skillName(i.name);
   if (name.length < 2) throw new SkillError('bad_request', 'Give the skill a name (letters or numbers).');
-  if (BUILTIN_SKILLS.some((b) => b.slug === name)) throw new SkillError('conflict', `“${name}” is a Citezeno skill. Choose another name.`);
+  if (BUILTIN_SKILLS.some((b) => b.slug === name)) throw new SkillError('conflict', `“${name}” is a Citexiv skill. Choose another name.`);
   const instructions = i.instructions.trim();
   if (!instructions) throw new SkillError('bad_request', 'Write the instructions the assistant should follow.');
   if (instructions.length > SKILL_LIMITS.instructionsMax) throw new SkillError('bad_request', `Instructions can be at most ${SKILL_LIMITS.instructionsMax.toLocaleString('en-US')} characters.`);
@@ -92,7 +92,7 @@ export async function updateSkill(q: Queryable, userId: string, id: string, patc
   if (cur.labId && !lab?.manage) throw new SkillError('forbidden', 'Only the lab’s owner and admins can change lab skills.');
   const ownerId = cur.userId;
   const editing = patch.name !== undefined || patch.description !== undefined || patch.instructions !== undefined;
-  if (editing && cur.builtin) throw new SkillError('bad_request', 'Citezeno’s skills can’t be edited. Write your own instead.');
+  if (editing && cur.builtin) throw new SkillError('bad_request', 'Citexiv’s skills can’t be edited. Write your own instead.');
   const own = editing ? checkOwn({ name: patch.name ?? cur.name, description: patch.description ?? cur.description, instructions: patch.instructions ?? cur.instructions }) : null;
   const { rows } = await q
     .query<Row>(

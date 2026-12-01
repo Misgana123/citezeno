@@ -39,7 +39,7 @@ export function skillRoute<P = Record<string, never>>(handler: (ctx: SkillContex
       );
     } catch (e) {
       if (isSkillError(e)) return json({ error: e.message, code: e.code }, SKILL_STATUS[e.code]);
-      console.error('[citezeno] skills: unexpected error', e);
+      console.error('[citexiv] skills: unexpected error', e);
       return json({ error: 'Something went wrong. Please try again.', code: 'unavailable' }, 500);
     }
   };

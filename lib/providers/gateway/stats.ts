@@ -51,7 +51,7 @@ export function statsCollector(store: StatsStore, opts: { now?: () => number; fl
     try {
       await store.add(batch);
     } catch (e) {
-      console.warn('[citezeno] provider stats: write failed', (e as Error)?.message ?? e);
+      console.warn('[citexiv] provider stats: write failed', (e as Error)?.message ?? e);
     }
   }
 

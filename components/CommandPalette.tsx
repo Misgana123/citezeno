@@ -125,10 +125,10 @@ export function CommandPalette() {
     };
     const onOpen = () => setOpen(true);
     window.addEventListener('keydown', onKey);
-    window.addEventListener('citezeno:palette', onOpen);
+    window.addEventListener('citexiv:palette', onOpen);
     return () => {
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('citezeno:palette', onOpen);
+      window.removeEventListener('citexiv:palette', onOpen);
     };
   }, []);
 

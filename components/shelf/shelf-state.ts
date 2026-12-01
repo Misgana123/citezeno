@@ -4,7 +4,7 @@ import { COLLECTIONS, READING_STATUSES, type Collection, type ReadingStatus } fr
 /* The shelf view's filters, kept in the address bar so back, reload and links work. */
 
 export type ShelfFilters = {
-  /* Library (found by Citezeno) or My uploads; every view is inside one */
+  /* Library (found by Citexiv) or My uploads; every view is inside one */
   collection: Collection;
   q: string;
   project: string; // a project ID, "unsorted", or "" for everything
@@ -82,7 +82,7 @@ export function filtersToParams(f: ShelfFilters, extra: Record<string, string | 
 export const listParams = (f: ShelfFilters) => filtersToParams(f, { c: f.collection });
 
 export const COLLECTION_LABELS: Record<Collection, { name: string; hint: string }> = {
-  library: { name: 'Library', hint: 'found by Citezeno' },
+  library: { name: 'Library', hint: 'found by Citexiv' },
   uploads: { name: 'My uploads', hint: 'your own files' },
 };
 

@@ -10,7 +10,7 @@ import { DOC_CATEGORIES, type DocSearchItem } from '@/lib/docs';
 
 export function SearchTrigger({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <button type="button" className={className} onClick={() => dispatchEvent(new Event('citezeno:palette'))}>
+    <button type="button" className={className} onClick={() => dispatchEvent(new Event('citexiv:palette'))}>
       {children}
     </button>
   );
