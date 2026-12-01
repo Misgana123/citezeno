@@ -1,28 +1,31 @@
 import type { MetadataRoute } from 'next';
 import { siteURL } from '@/lib/site';
 import { DOC_ARTICLES } from '@/lib/docs';
-import { STYLE_GUIDES } from '@/lib/style-guides';
+import { PAGE_UPDATED } from '@/lib/seo';
+import { STYLE_GUIDES, STYLE_GUIDES_UPDATED } from '@/lib/style-guides';
 
 /* Public, indexable pages only. Private pages (studio, account, library, history,
-   admin, shared traces) are left out and blocked in robots.txt. */
+   admin, shared traces) are left out and blocked in robots.txt. Each page carries
+   the date its content last changed, never the build time: search engines only
+   use lastmod when it's accurate. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const page = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']) => ({
+  const page = (path: string, updated: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']) => ({
     url: `${siteURL}${path}`,
-    lastModified: now,
+    lastModified: updated,
     changeFrequency,
     priority,
   });
+  const docsUpdated = DOC_ARTICLES.reduce((max, d) => (d.updated > max ? d.updated : max), PAGE_UPDATED.docs);
   return [
-    page('', 1, 'weekly'),
-    page('/styles', 0.9, 'monthly'),
-    ...Object.keys(STYLE_GUIDES).map((id) => page(`/styles/${id}`, 0.8, 'monthly')),
-    page('/pricing', 0.7, 'monthly'),
-    page('/docs', 0.6, 'monthly'),
-    ...DOC_ARTICLES.map((d) => page(`/docs/${d.slug}`, 0.5, 'monthly')),
-    page('/sign-up', 0.6, 'yearly'),
-    page('/contact', 0.4, 'yearly'),
-    page('/privacy', 0.2, 'yearly'),
-    page('/terms', 0.2, 'yearly'),
+    page('', PAGE_UPDATED.home, 1, 'weekly'),
+    page('/styles', PAGE_UPDATED.styles, 0.9, 'monthly'),
+    ...Object.keys(STYLE_GUIDES).map((id) => page(`/styles/${id}`, STYLE_GUIDES_UPDATED, 0.8, 'monthly')),
+    page('/pricing', PAGE_UPDATED.pricing, 0.7, 'monthly'),
+    page('/docs', docsUpdated, 0.6, 'monthly'),
+    ...DOC_ARTICLES.map((d) => page(`/docs/${d.slug}`, d.updated, 0.5, 'monthly')),
+    page('/sign-up', PAGE_UPDATED.signUp, 0.6, 'yearly'),
+    page('/contact', PAGE_UPDATED.contact, 0.4, 'yearly'),
+    page('/privacy', PAGE_UPDATED.privacy, 0.2, 'yearly'),
+    page('/terms', PAGE_UPDATED.terms, 0.2, 'yearly'),
   ];
 }

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${SITE.name}: ${SITE.tagline}`,
     short_name: SITE.name,
-    description: SITE.description,
+    description: SITE.summary,
     start_url: '/app/chat',
     display: 'standalone',
     background_color: '#e8ece9',

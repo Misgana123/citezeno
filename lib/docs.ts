@@ -51,7 +51,7 @@ export const DOC_CATEGORIES: DocCategory[] = [
   { key: 'account', title: 'Account & plans', icon: 'user', blurb: 'Your account, security and what each plan includes.' },
 ];
 
-const UPDATED = '2026-11-27';
+const UPDATED = '2026-12-01';
 const a = (slug: string, category: string, title: string, summary: string, minutes: number, blocks: DocBlock[], extra: Partial<DocArticle> = {}): DocArticle => ({
   slug,
   category,

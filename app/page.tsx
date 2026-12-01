@@ -74,6 +74,8 @@ const RECORDS = [
   { db: 'OpenAlex', title: 'Attention is all you need', id: '10.48550/arXiv.1706.03762' },
 ];
 const DB_COLOR: Record<string, string> = { OpenAlex: 'var(--c-openalex)', Crossref: 'var(--c-crossref)', 'Open Library': 'var(--c-openlibrary)', Web: 'var(--c-web)', 'Your PDF': 'var(--c-uploads)' };
+/* white text is too faint on Crossref's amber (3:1); dark ink reads at 5.4:1 */
+const DB_INK: Record<string, string> = { Crossref: '#13213a' };
 
 const STEPS = [
   {
@@ -271,7 +273,7 @@ export default function Home() {
               <ul className="marquee-track" key={copy}>
                 {RECORDS.map((r) => (
                   <li className="river-rec" key={r.id}>
-                    <span className="river-db" style={{ background: DB_COLOR[r.db] }}>{r.db}</span>
+                    <span className="river-db" style={{ background: DB_COLOR[r.db], color: DB_INK[r.db] }}>{r.db}</span>
                     <em>{r.title}</em>
                     <code>{r.id}</code>
                   </li>

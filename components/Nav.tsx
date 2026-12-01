@@ -82,7 +82,7 @@ export function Nav({ onBlue = false }: { onBlue?: boolean }) {
           {!isPending && (
             <Link className="btn btn-thread nav-cta" href={signedIn ? '/app/chat' : '/sign-up'}>
               <span className="nav-cta-long">{signedIn ? 'Open the app' : 'Get started'}</span>
-              <span className="nav-cta-short">{signedIn ? 'Open app' : 'Start'}</span>
+              <span className="nav-cta-short">{signedIn ? 'Open app' : 'Sign up'}</span>
               <Icon name="arrow" />
             </Link>
           )}

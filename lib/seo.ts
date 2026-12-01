@@ -7,7 +7,10 @@ import { siteURL } from './site';
 export const SITE = {
   name: 'Citexiv',
   tagline: 'AI research with real sources',
-  description:
+  /* for search results: Google shows about 155 characters */
+  description: 'Citexiv is an AI research assistant that cites real sources: answers linked to papers, deep research reports, chat with PDFs and citations in 12 styles.',
+  /* the longer version, for structured data and the app manifest */
+  summary:
     'Citexiv is an AI research platform. Ask a question and get an answer where every claim links to a real paper or page, run deep research reports, search 250M+ scholarly works, ask questions of any PDF, keep a shelf of papers and cite them in APA, MLA, Chicago and 9 more styles.',
   keywords: [
     'AI research assistant',
@@ -35,17 +38,40 @@ export const SITE = {
 
 export const abs = (path = '/') => `${siteURL}${path === '/' ? '' : path}`;
 
+/* The brand's public profiles (X, LinkedIn, GitHub…), listed as sameAs in the
+   Organization data so search engines connect them to the site. */
+export const SOCIAL_PROFILES: string[] = [];
+
+/* When each page's content last changed (YYYY-MM-DD), for the sitemap. Change the
+   date when you change what a page says; search engines trust lastmod only when it's honest.
+   Docs use their own dates (lib/docs.ts), style guides STYLE_GUIDES_UPDATED. */
+export const PAGE_UPDATED = {
+  home: '2026-12-01',
+  pricing: '2026-12-01',
+  styles: '2026-12-01',
+  docs: '2026-12-01',
+  signUp: '2026-12-01',
+  contact: '2026-12-01',
+  privacy: '2026-12-01',
+  terms: '2026-12-01',
+};
+
+/* The description of a citation style's page (/styles/[id]). */
+export const styleDescription = (label: string) =>
+  `${label} citation guide: reference and in-text examples for articles, books and websites, the key rules, and real sources for your claims.`;
+
 /* Metadata for one page: canonical URL plus matching Open Graph and Twitter tags. */
 export function pageMeta(o: { title?: string; description?: string; path: string; noindex?: boolean; ogType?: 'website' | 'article'; image?: string }): Metadata {
   const description = o.description ?? SITE.description;
   const title = o.title;
-  // titles that already start with the brand aren't suffixed again
-  const social = title ? (title.startsWith(SITE.name) ? title : `${title} · ${SITE.name}`) : `${SITE.name}: ${SITE.tagline}`;
+  // titles that already name the brand aren't suffixed with it again
+  const named = !!title && title.includes(SITE.name);
+  const social = title ? (named ? title : `${title} · ${SITE.name}`) : `${SITE.name}: ${SITE.tagline}`;
   // pages that define their own Open Graph tags would otherwise lose the site-wide card;
   // a route's own opengraph-image file still takes precedence over this
   const images = [{ url: o.image ?? '/opengraph-image', width: 1200, height: 630, alt: `${SITE.name}: ${SITE.tagline}` }];
   return {
-    ...(title ? { title } : {}),
+    ...(title ? { title: named ? { absolute: title } : title } : {}),
     description,
     alternates: { canonical: o.path },
     openGraph: {
@@ -75,7 +101,8 @@ export const organizationLd = () => ({
   '@id': abs('/#organization'),
   name: SITE.name,
   url: abs('/'),
-  logo: abs('/icon.svg'),
+  logo: { '@type': 'ImageObject', url: abs('/brand/citexiv-mark-512.png'), width: 512, height: 512 },
+  ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES } : {}),
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: abs('/contact') },
 });
 
@@ -85,7 +112,7 @@ export const websiteLd = () => ({
   '@id': abs('/#website'),
   name: SITE.name,
   url: abs('/'),
-  description: SITE.description,
+  description: SITE.summary,
   publisher: { '@id': abs('/#organization') },
   inLanguage: 'en',
 });
@@ -95,8 +122,8 @@ export const appLd = (o: { lowPrice?: number; highPrice?: number; currency?: str
   '@type': 'WebApplication',
   '@id': abs('/#app'),
   name: SITE.name,
-  url: abs('/app/chat'),
-  description: SITE.description,
+  url: abs('/'),
+  description: SITE.summary,
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Any (web browser)',
   browserRequirements: 'Requires JavaScript',
@@ -130,10 +157,22 @@ export const breadcrumbLd = (trail: [string, string][]) => ({
   itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })),
 });
 
-export const howToLd = (o: { name: string; description: string; steps: [string, string][] }) => ({
-  '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: o.name,
-  description: o.description,
-  step: o.steps.map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name, text })),
-});
+/* A docs guide (Article data). The organisation is repeated in full because docs
+   pages don't carry the Organization node that the home page does. */
+export const articleLd = (o: { title: string; description: string; path: string; updated: string; section?: string }) => {
+  const org = { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/brand/citexiv-mark-512.png') } };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: o.title,
+    description: o.description,
+    url: abs(o.path),
+    mainEntityOfPage: abs(o.path),
+    dateModified: o.updated,
+    ...(o.section ? { articleSection: o.section } : {}),
+    image: abs('/opengraph-image'),
+    inLanguage: 'en',
+    author: org,
+    publisher: org,
+  };
+};

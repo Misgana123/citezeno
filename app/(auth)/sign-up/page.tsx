@@ -7,8 +7,8 @@ import { getSession } from '@/lib/session';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Create a free account',
-  description: 'Sign up free and get monthly credits to find real, verifiable sources for your writing in 12 citation styles.',
+  title: 'Create your account',
+  description: 'Create your Citexiv account: answers that cite real sources, deep research reports, chat with PDFs and citations in 12 styles. Plans from $7 a month.',
   path: '/sign-up',
 });
 
@@ -20,7 +20,7 @@ export default async function SignUpPage({ searchParams }: Props) {
   return (
     <div className="auth-card">
       <h1>Create your account</h1>
-      <p className="sub">Answers come only from real papers. Choose a plan when you’re ready to trace.</p>
+      <p className="sub">Every answer links to real sources. Choose a plan when you’re ready to start researching.</p>
       <SignUpForm providers={enabledProviders} next={next} />
     </div>
   );

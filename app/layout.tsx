@@ -20,7 +20,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteURL),
-  title: { default: 'Citexiv: real, verifiable citations for AI-generated text', template: '%s · Citexiv' },
+  title: { default: 'Citexiv: the AI research assistant that cites real sources', template: '%s · Citexiv' },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: SITE.keywords,
@@ -28,11 +28,9 @@ export const metadata: Metadata = {
   creator: SITE.name,
   publisher: SITE.name,
   category: 'education',
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: SITE.name,
-    url: '/',
     title: `${SITE.name}: ${SITE.tagline}`,
     description: SITE.description,
     locale: 'en_US',

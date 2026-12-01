@@ -12,7 +12,7 @@
   --ink: #13213a;
   --mark: #14273e;
   --ink-2: #44526a;
-  --ink-3: #75819a;
+  --ink-3: #5f6a81; /* 4.5:1 or more on ground, sheet and card */
   --rule: #cbd3d5;
   --rule-2: #dbe1e1;
   --prussian: #133a63;
@@ -51,7 +51,7 @@
   --ink: #e4ecf2;
   --mark: #e9f1f6;
   --ink-2: #a9b8c8;
-  --ink-3: #7489a0;
+  --ink-3: #7b8fa5; /* 4.5:1 or more on ground, sheet and card */
   --rule: #213b57;
   --rule-2: #1a3149;
   --prussian: #0f3156;

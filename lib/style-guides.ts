@@ -13,6 +13,9 @@ export type StyleGuide = {
   faq: [string, string][];
 };
 
+/* when the guides' text last changed (YYYY-MM-DD), for the sitemap */
+export const STYLE_GUIDES_UPDATED = '2026-12-01';
+
 export const STYLE_GUIDES: Record<string, StyleGuide> = {
   apa: {
     label: 'APA 7th edition',

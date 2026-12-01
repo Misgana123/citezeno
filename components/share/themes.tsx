@@ -96,7 +96,7 @@ function Cta({ wide = false }: { wide?: boolean }) {
         <p>Paste any AI-written text. Citexiv finds the claims, searches real databases and formats the citations in 12 styles.</p>
       </div>
       <a className="btn btn-thread" href="/sign-up">
-        Try Citexiv free
+        Try Citexiv
       </a>
     </aside>
   );
@@ -251,7 +251,7 @@ export function Dossier({ v, tools }: ThemeProps) {
             </div>
           </div>
           <a className="btn btn-thread ds-cta" href="/sign-up">
-            Trace your own draft · free
+            Trace your own draft
           </a>
         </aside>
       </div>

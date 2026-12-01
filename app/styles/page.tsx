@@ -6,7 +6,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Citation styles: APA, MLA, Chicago, Harvard, IEEE and more',
   description:
-    'Examples of all 12 citation styles Citexiv supports (APA 7, MLA 9, Chicago 17, Turabian, Harvard, ASA, IEEE, Vancouver, AMA, ACS and CSE) for journal articles, books and web pages.',
+    'Examples of all 12 citation styles Citexiv supports, from APA 7, MLA 9 and Chicago 17 to Harvard, IEEE and Vancouver, for articles, books and websites.',
   path: '/styles',
 });
 

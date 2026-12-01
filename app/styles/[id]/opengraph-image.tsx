@@ -15,5 +15,5 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const { id } = await params;
   const g = STYLE_GUIDES[id];
   const sample = plain(specimen(id, SPECIMENS.article).entry);
-  return ogCard({ kicker: 'Free citation generator', title: `${g ? g.label : 'Citation'} citations, from real sources`, sample });
+  return ogCard({ kicker: 'Citation guide', title: `${g ? g.label : 'Citation'} citations, from real sources`, sample });
 }

@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { Footer, Nav } from '@/components/Nav';
 import { STYLE_GUIDES } from '@/lib/style-guides';
 import { SPECIMENS, STYLES, STYLE_GROUPS, specimen } from '@/lib/styles';
-import { breadcrumbLd, faqLd, howToLd, pageMeta } from '@/lib/seo';
+import { breadcrumbLd, faqLd, pageMeta, styleDescription } from '@/lib/seo';
 
 /* One landing page per citation style, built at deploy time. The examples come
    from the same engine the studio uses, so they are always in sync. */
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!g) return {};
   return pageMeta({
     title: `${g.label} citation generator, with examples`,
-    description: `Free ${g.label} citation generator that finds real sources for your claims. ${g.label} reference and in-text examples for journal articles, books and websites, plus the key rules.`,
+    description: styleDescription(g.label),
     path: `/styles/${id}`,
     ogType: 'article',
     image: `/styles/${id}/opengraph-image`,
@@ -59,18 +59,6 @@ export default async function StylePage({ params }: Props) {
     <>
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Citation styles', '/styles'], [g.label, `/styles/${id}`]])} />
       <JsonLd data={faqLd(faq)} />
-      <JsonLd
-        data={howToLd({
-          name: `How to cite sources in ${g.label} with Citexiv`,
-          description: `Find real sources for the claims in a draft and format them in ${g.label}.`,
-          steps: [
-            ['Paste your draft', 'Paste text you wrote or got from an AI model into the Citexiv studio.'],
-            [`Choose ${st.name}`, `Pick ${g.label} from the list of citation styles.`],
-            ['Trace the claims', 'Citexiv finds real published works for each factual claim in OpenAlex, Crossref, Open Library and Wikipedia.'],
-            ['Check and export', 'Open each source to confirm it supports your sentence, then download Word, PDF or BibTeX.'],
-          ],
-        })}
-      />
       <Nav />
       <main className="wrap page sg">
         <nav className="crumbs" aria-label="Breadcrumb">
@@ -88,7 +76,7 @@ export default async function StylePage({ params }: Props) {
           </p>
           <div className="hero-cta" style={{ marginTop: 26 }}>
             <Link className="btn btn-thread" href="/sign-up">
-              Cite my draft in {st.name}, free
+              Cite my draft in {st.name}
             </Link>
             <Link className="btn btn-ghost" href="/styles">
               Compare all 12 styles
@@ -150,7 +138,7 @@ export default async function StylePage({ params }: Props) {
               <li>Download Word, PDF or BibTeX</li>
             </ol>
             <Link className="btn btn-thread" href="/sign-up" style={{ width: '100%' }}>
-              Try it free
+              Get started
             </Link>
           </aside>
         </section>
