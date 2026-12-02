@@ -44,7 +44,7 @@ export async function shelfFetch<T>(url: string, init: { method?: string; body?:
     });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
-    throw new ShelfApiError('network', 'Could not reach Citezeno. Check your connection and try again.');
+    throw new ShelfApiError('network', 'Could not reach Citexiv. Check your connection and try again.');
   }
   const body = (await res.json().catch(() => null)) as { error?: string; code?: ShelfApiCode; itemId?: string } | null;
   if (!res.ok) throw new ShelfApiError(body?.code ?? 'unavailable', body?.error ?? 'Something went wrong. Please try again.', body?.itemId);

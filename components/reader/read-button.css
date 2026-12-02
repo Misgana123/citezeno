@@ -22,3 +22,11 @@ a.sh-pdf-tag:hover { border-color: var(--thread); color: var(--ink); }
 .rd-cont-bar { height: 3px; border-radius: 999px; background: var(--ground-2); overflow: hidden; }
 .rd-cont-bar i { display: block; height: 100%; background: var(--thread); border-radius: inherit; }
 .ch-home .rd-cont { margin-top: 6px; }
+/* the shelf's one-line version */
+.rd-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; font-size: 12.5px; color: var(--ink-3); }
+.rd-strip-item { display: inline-flex; align-items: center; gap: 8px; max-width: 300px; height: 28px; padding: 0 10px 0 8px; border-radius: 8px; background: var(--card); color: var(--ink); font-size: 12.5px; font-weight: 550; text-decoration: none; transition: background 0.15s; }
+.rd-strip-item:hover { background: var(--ground-2); }
+.rd-strip-item svg { flex: none; width: 16px; height: 16px; color: var(--prussian); }
+.rd-strip-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-strip-item small { flex: none; font: 500 11px var(--f-mono); color: var(--ink-3); }
+[data-theme='dark'] .rd-strip-item svg { color: var(--wash); }

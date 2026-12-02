@@ -59,6 +59,8 @@
 .lp-run-top b { display: block; font: 400 19px var(--f-read); color: #fff; }
 .lp-live { display: inline-flex; flex: none; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: rgba(226, 160, 27, 0.14); color: var(--thread); font: 600 11px var(--f-mono); }
 .lp-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--thread); animation: lp-pulse 1.4s infinite; }
+/* off screen the pulse stops (it repaints every frame) */
+.lp-run[data-paused] .lp-live i { animation-play-state: paused; }
 .lp-tl { position: relative; list-style: none; margin: 0; padding: 18px 0 4px; }
 .lp-tl::before { content: ''; position: absolute; left: 13px; top: 30px; bottom: 26px; width: 1.5px; background: rgba(255, 255, 255, 0.12); }
 .lp-tl li { position: relative; display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; padding: 9px 0; opacity: 0.35; transition: opacity 0.5s; }

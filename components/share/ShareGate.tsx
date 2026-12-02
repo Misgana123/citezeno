@@ -15,7 +15,7 @@ export function ShareExpired() {
       <p>The person who shared this trace set the link to stop working after a while. Ask them for a new link if you still need it.</p>
       <div className="shg-row">
         <Link className="btn btn-thread" href="/">
-          What is Citezeno?
+          What is Citexiv?
         </Link>
       </div>
     </div>

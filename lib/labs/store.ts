@@ -44,7 +44,7 @@ export async function guestLabs(q: Queryable, userId: string): Promise<{ id: str
 export async function insertLab(q: Queryable, ownerId: string, name: string): Promise<Lab> {
   const id = `lab_${randomUUID()}`;
   const shelfUserId = `labshelf_${randomUUID()}`;
-  await q.query(`insert into "user" (id, name, email, "emailVerified", "createdAt", "updatedAt") values ($1, $2, $3, false, now(), now())`, [shelfUserId, `${name} (lab shelf)`, `${shelfUserId}@labs.citezeno.invalid`]);
+  await q.query(`insert into "user" (id, name, email, "emailVerified", "createdAt", "updatedAt") values ($1, $2, $3, false, now(), now())`, [shelfUserId, `${name} (lab shelf)`, `${shelfUserId}@labs.citexiv.invalid`]);
   const { rows } = await q.query<LabRow>(`insert into lab (id, name, "ownerId", "shelfUserId") values ($1, $2, $3, $4) returning id, name, "ownerId", "shelfUserId", "createdAt"`, [id, name, ownerId, shelfUserId]);
   await q.query(`insert into lab_member ("labId", "userId", role) values ($1, $2, 'owner')`, [id, ownerId]);
   return toLab(rows[0]);

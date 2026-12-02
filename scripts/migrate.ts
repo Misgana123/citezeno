@@ -1,4 +1,4 @@
-/* Creates or updates every table Citezeno needs.
+/* Creates or updates every table Citexiv needs.
    Run with `npm run db:migrate` after setting DATABASE_URL (it reads .env.local).
    Safe to run again: it only adds what is missing. */
 import { getMigrations } from 'better-auth/db/migration';

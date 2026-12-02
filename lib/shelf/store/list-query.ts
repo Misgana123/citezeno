@@ -13,12 +13,13 @@ export type ListQuery = {
   q?: string;
   /* only these items (for exporting a selection) */
   ids?: string[];
-  /* only the user's uploads, or only what Citezeno found (see COLLECTIONS) */
+  /* only the user's uploads, or only what Citexiv found (see COLLECTIONS) */
   collection?: Collection;
   /* a project ID, or "unsorted" for items in no project */
   project?: string;
   folder?: string;
-  tag?: string;
+  /* items with any of these tags */
+  tags?: string[];
   status?: ReadingStatus;
   yearFrom?: number;
   yearTo?: number;
@@ -83,7 +84,7 @@ export function buildListQuery(userId: string, query: ListQuery): BuiltQuery {
     where.push(`exists (select 1 from shelf_item_project ip where ip."itemId" = i.id and ip."projectId" = ${param(query.project)})`);
   }
   if (query.folder) where.push(`exists (select 1 from shelf_item_folder f where f."itemId" = i.id and f."folderId" = ${param(query.folder)})`);
-  if (query.tag) where.push(`exists (select 1 from shelf_item_tag t where t."itemId" = i.id and t."tagId" = ${param(query.tag)})`);
+  if (query.tags?.length) where.push(`exists (select 1 from shelf_item_tag t where t."itemId" = i.id and t."tagId" = any(${param(query.tags)}))`);
   if (query.status) where.push(`i."readingStatus" = ${param(query.status)}`);
   if (query.yearFrom != null) where.push(`p.year >= ${param(query.yearFrom)}`);
   if (query.yearTo != null) where.push(`p.year <= ${param(query.yearTo)}`);

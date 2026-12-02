@@ -55,7 +55,7 @@ async function pdfBytes(deps: ReaderDeps, t: TextRow): Promise<Uint8Array> {
       await deps.store.write(key, bytes, 'application/pdf');
       await setStored(deps.db, t.id, key);
     } catch (e) {
-      console.warn('[citezeno] reader: could not store a shared copy', e);
+      console.warn('[citexiv] reader: could not store a shared copy', e);
     }
   }
   return bytes;
@@ -128,7 +128,7 @@ async function embed(deps: ReaderDeps, t: TextRow, deadline: number): Promise<Wo
       await logAiCall(deps.db, { userId: t.ownerId, paperId: t.paperId, action: 'embed', model: embedder.model.id, inputTokens: res.tokens, outputTokens: 0, costUsd: res.costUsd });
       await meter?.record({ kind: 'embed', provider: embedder.model.provider, label: embedder.model.id, units: { tokens: res.tokens, passages: batch.length }, costUsd: res.costUsd, reservedUsd: reserved });
     } catch (e) {
-      console.warn('[citezeno] reader: embedding failed, will retry later', (e as Error)?.message);
+      console.warn('[citexiv] reader: embedding failed, will retry later', (e as Error)?.message);
       await deps.db.query(`update reader_text set "lockedUntil" = now() + make_interval(mins => $2), attempts = 0 where id = $1`, [t.id, EMBED_RETRY_MIN]);
       return 'partial';
     }
@@ -151,7 +151,7 @@ export async function processNext(deps: ReaderDeps, opts: { id?: string; deadlin
     }
     return await embed(deps, t, opts.deadline);
   } catch (e) {
-    console.error('[citezeno] reader: processing failed', e);
+    console.error('[citexiv] reader: processing failed', e);
     await markFailed(deps.db, t.id, 'error', false).catch(() => {});
     return 'failed';
   }

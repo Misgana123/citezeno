@@ -24,7 +24,7 @@ export async function apiFetch<T>(url: string, init: { method?: string; body?: u
     });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
-    throw new ApiError('network', 'Could not reach Citezeno. Check your connection and try again.');
+    throw new ApiError('network', 'Could not reach Citexiv. Check your connection and try again.');
   }
   const body = (await res.json().catch(() => null)) as { error?: string; code?: string } | null;
   if (!res.ok) throw new ApiError(body?.code ?? 'unavailable', body?.error ?? 'Something went wrong. Please try again.');

@@ -4,9 +4,12 @@ import { notFound } from 'next/navigation';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { Footer, Nav } from '@/components/Nav';
+import { CiteBox } from '@/components/tools/CiteBox';
+import '@/components/tools/tools.css';
+import { SOURCE_GUIDES } from '@/lib/source-guides';
 import { STYLE_GUIDES } from '@/lib/style-guides';
 import { SPECIMENS, STYLES, STYLE_GROUPS, specimen } from '@/lib/styles';
-import { breadcrumbLd, faqLd, howToLd, pageMeta } from '@/lib/seo';
+import { breadcrumbLd, faqLd, pageMeta, styleDescription } from '@/lib/seo';
 
 /* One landing page per citation style, built at deploy time. The examples come
    from the same engine the studio uses, so they are always in sync. */
@@ -23,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = STYLE_GUIDES[id];
   if (!g) return {};
   return pageMeta({
-    title: `${g.label} citation generator, with examples`,
-    description: `Free ${g.label} citation generator that finds real sources for your claims. ${g.label} reference and in-text examples for journal articles, books and websites, plus the key rules.`,
+    title: `Free ${g.label} citation generator, with examples`,
+    description: styleDescription(g.label),
     path: `/styles/${id}`,
     ogType: 'article',
     image: `/styles/${id}/opengraph-image`,
@@ -34,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const KINDS: [keyof typeof SPECIMENS, string][] = [
   ['article', 'Journal article'],
   ['book', 'Book'],
-  ['web', 'Web page'],
+  ['web', 'Wikipedia article'],
 ];
 
 export default async function StylePage({ params }: Props) {
@@ -50,8 +53,8 @@ export default async function StylePage({ params }: Props) {
   const faq: [string, string][] = [
     ...g.faq,
     [
-      `Can Citezeno find real sources and format them in ${g.label}?`,
-      `Yes. Paste your draft, choose ${st.name}, and Citezeno searches OpenAlex, Crossref, Open Library and Wikipedia for published works behind each claim, then formats every reference in ${g.label}. Plans start at $7 a month.`,
+      `Can Citexiv find real sources and format them in ${g.label}?`,
+      `Yes. Paste your draft, choose ${st.name}, and Citexiv searches OpenAlex, Crossref, Open Library and Wikipedia for published works behind each claim, then formats every reference in ${g.label}. Plans start at $7 a month.`,
     ],
   ];
 
@@ -59,18 +62,6 @@ export default async function StylePage({ params }: Props) {
     <>
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Citation styles', '/styles'], [g.label, `/styles/${id}`]])} />
       <JsonLd data={faqLd(faq)} />
-      <JsonLd
-        data={howToLd({
-          name: `How to cite sources in ${g.label} with Citezeno`,
-          description: `Find real sources for the claims in a draft and format them in ${g.label}.`,
-          steps: [
-            ['Paste your draft', 'Paste text you wrote or got from an AI model into the Citezeno studio.'],
-            [`Choose ${st.name}`, `Pick ${g.label} from the list of citation styles.`],
-            ['Trace the claims', 'Citezeno finds real published works for each factual claim in OpenAlex, Crossref, Open Library and Wikipedia.'],
-            ['Check and export', 'Open each source to confirm it supports your sentence, then download Word, PDF or BibTeX.'],
-          ],
-        })}
-      />
       <Nav />
       <main className="wrap page sg">
         <nav className="crumbs" aria-label="Breadcrumb">
@@ -84,24 +75,15 @@ export default async function StylePage({ params }: Props) {
         <header className="sg-head">
           <h1 className="h2">{g.label} citation generator</h1>
           <p className="lede">
-            {g.summary} Citezeno finds real, verifiable sources for your claims and formats them in {g.label} automatically.
-          </p>
-          <div className="hero-cta" style={{ marginTop: 26 }}>
-            <Link className="btn btn-thread" href="/sign-up">
-              Cite my draft in {st.name}, free
-            </Link>
-            <Link className="btn btn-ghost" href="/styles">
-              Compare all 12 styles
-            </Link>
-          </div>
-          <p className="small" style={{ marginTop: 14 }}>
-            {g.full}. Used in {g.usedIn}.
+            Paste a DOI, an ISBN, a Wikipedia link or a title and get the reference and in-text citation in {g.label}. Free, no account. {g.summary}
           </p>
         </header>
 
-        <section className="sg-sec">
+        <CiteBox initialStyle={id} />
+
+        <section className="sg-sec" style={{ marginTop: 56 }}>
           <h2 className="h3">{g.label} examples</h2>
-          <p className="sg-p">How a journal article, a book and a web page look in {g.label}, both in the reference list and in your text.</p>
+          <p className="sg-p">How a journal article, a book and a Wikipedia article look in {g.label}, both in the reference list and in your text.</p>
           <div className="sg-examples">
             {examples.map((ex) => (
               <article key={ex.label} className="gcard">
@@ -120,6 +102,14 @@ export default async function StylePage({ params }: Props) {
               </article>
             ))}
           </div>
+          <p className="sg-p" style={{ marginTop: 22 }}>More {g.label} examples, with the pattern and the rules:</p>
+          <div className="tp-types">
+            {SOURCE_GUIDES.map((sg) => (
+              <Link key={sg.slug} href={`/styles/${id}/${sg.slug}`}>
+                {sg.plural[0].toUpperCase() + sg.plural.slice(1)}
+              </Link>
+            ))}
+          </div>
         </section>
 
         <section className="sg-grid">
@@ -136,11 +126,21 @@ export default async function StylePage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            <p className="small" style={{ marginTop: 14 }}>
+              {g.full}. Used in {g.usedIn}.
+            </p>
+            <a className="sg-sheet" href={`/styles/${id}/cheat-sheet.pdf`} target="_blank" rel="noopener">
+              <Icon name="download" />
+              <span>
+                <b>{g.label} cheat sheet</b>
+                <small>One printable page: an example for every source type and the key rules (PDF)</small>
+              </span>
+            </a>
           </div>
           <aside className="sg-cta">
             <h2 className="h3">Stop checking whether citations are real</h2>
             <p>
-              AI chatbots often invent references that look right but don’t exist. Citezeno only formats records returned by
+              AI chatbots often invent references that look right but don’t exist. Citexiv only formats records returned by
               real databases, so every {st.name} reference links to a work you can open.
             </p>
             <ol>
@@ -150,7 +150,7 @@ export default async function StylePage({ params }: Props) {
               <li>Download Word, PDF or BibTeX</li>
             </ol>
             <Link className="btn btn-thread" href="/sign-up" style={{ width: '100%' }}>
-              Try it free
+              Get started
             </Link>
           </aside>
         </section>

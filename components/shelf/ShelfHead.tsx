@@ -1,37 +1,22 @@
 'use client';
 
-import type { Collection } from '@/lib/shelf/types';
+import type { ReactNode } from 'react';
 import { Icon } from '../Icon';
 import { SearchPill } from './SearchPill';
-import { COLLECTION_LABELS, type ShelfFilters } from './shelf-state';
+import type { ShelfFilters } from './shelf-state';
 
-/* The shelf's heading: "Collection · Library", the view's title (the
-   collection, or a project, folder or tag inside it), what the collection
-   holds, and on the right the search and Add papers. */
-export function ShelfHead({
-  collection,
-  view,
-  filters,
-  onFilters,
-  onAdd,
-}: {
-  collection: Collection | null;
-  view: string | null;
-  filters: ShelfFilters;
-  onFilters: (p: Partial<ShelfFilters>) => void;
-  onAdd: () => void;
-}) {
-  const c = collection ? COLLECTION_LABELS[collection] : null;
+/* The shelf's heading: which shelf (the eyebrow), "My shelf", and on the
+   right the search and Add papers (its dialog offers the ways in). */
+export function ShelfHead({ space, filters, onFilters, onAdd }: { space: ReactNode; filters: ShelfFilters; onFilters: (p: Partial<ShelfFilters>) => void; onAdd: () => void }) {
   return (
     <header className="sh-head">
       <div className="sh-head-text">
-        <span className="sh-eyebrow">{c ? (view ? c.name : `Collection · ${c.name}`) : 'Shelf'}</span>
-        <h1 className="sh-h1">{view ?? c?.name}</h1>
-        {c && !view && <p className="sh-lede">{c.lede}</p>}
+        {space}
+        <h1 className="sh-h1">My shelf</h1>
       </div>
       <div className="sh-head-acts">
-        {c && <SearchPill filters={filters} placeholder={collection === 'uploads' ? 'Search your files' : 'Search the library'} onChange={onFilters} />}
-        <button type="button" className="btn btn-thread sh-add-btn" onClick={onAdd}>
+        <SearchPill filters={filters} placeholder="Search titles, authors, notes, PDFs" onChange={onFilters} />
+        <button type="button" className="sh-btn sh-btn-primary" onClick={onAdd}>
           <Icon name="plus" /> Add papers
         </button>
       </div>

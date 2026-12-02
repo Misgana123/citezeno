@@ -80,7 +80,7 @@ export async function fromCopy(sources: PaperSources, q: KeywordQuery): Promise<
     const page = await sources.local.search(q);
     return page.total >= sources.local.minResults ? page : null;
   } catch (e) {
-    console.warn('[citezeno] papers: searching the local copy failed', (e as Error)?.message ?? e);
+    console.warn('[citexiv] papers: searching the local copy failed', (e as Error)?.message ?? e);
     return null;
   }
 }

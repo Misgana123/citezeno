@@ -51,7 +51,7 @@ export function selectModels(catalog: readonly ChatModel[], raw: string | undefi
     const prefix = w.endsWith('*') ? w.slice(0, -1) : null;
     for (const m of catalog) if (prefix != null ? m.id.startsWith(prefix) : m.id === w) out.set(m.id, m);
   }
-  if (!out.size) console.warn(`[citezeno] chat: AGENT_MODELS matches no model on offer (${raw}); offering every model`);
+  if (!out.size) console.warn(`[citexiv] chat: AGENT_MODELS matches no model on offer (${raw}); offering every model`);
   return out.size ? [...out.values()] : [...catalog];
 }
 
@@ -73,7 +73,7 @@ export function popularRank(models: readonly ChatModel[], raw: string | undefine
   if (!raw?.trim()) return rank(POPULAR_MODELS);
   const mine = rank(raw.split(','));
   if (mine.size || !models.length) return mine;
-  console.warn(`[citezeno] chat: AGENT_POPULAR_MODELS names no model on offer (${raw}); using the default list`);
+  console.warn(`[citexiv] chat: AGENT_POPULAR_MODELS names no model on offer (${raw}); using the default list`);
   return rank(POPULAR_MODELS);
 }
 
@@ -138,7 +138,7 @@ export async function loadChatModels(
       try {
         return await p.models();
       } catch (e) {
-        console.warn(`[citezeno] chat: ${d.name} model list unavailable (${(e as Error)?.message}); offering the fixed models`);
+        console.warn(`[citexiv] chat: ${d.name} model list unavailable (${(e as Error)?.message}); offering the fixed models`);
         return [];
       }
     }),

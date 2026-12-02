@@ -16,7 +16,7 @@ async function dailyChecks(db: Db, now: Date, alert: (f: CheckFindings) => Promi
   if (!claimed.rowCount) return null;
   const findings = await creditChecks(db);
   await db.query(`update credit_check set findings = $2 where day = $1`, [day, JSON.stringify(findings)]);
-  if (hasFindings(findings)) await alert(findings).catch((e) => console.error('[citezeno] credits: check alert failed', e));
+  if (hasFindings(findings)) await alert(findings).catch((e) => console.error('[citexiv] credits: check alert failed', e));
   return findings;
 }
 
@@ -28,10 +28,10 @@ export async function emailFindings(f: CheckFindings) {
     ...f.lowMargin.map((m) => `${m.kind}: margin ${Math.round(m.margin * 100)}% yesterday over ${m.actions} actions (under 60%)`),
     ...f.spikes.map((s) => `${s.email ?? s.userId}: ${s.today} credits today, usually about ${s.usual} a day`),
   ].filter(Boolean);
-  console.warn(`[citezeno] credits: daily checks found\n${lines.join('\n')}`);
+  console.warn(`[citexiv] credits: daily checks found\n${lines.join('\n')}`);
   const to = (process.env.ADMIN_EMAILS || '').split(',').map((x) => x.trim()).filter(Boolean);
   if (!to.length) return;
-  await sendEmail({ to, subject: 'Citezeno: credit checks need a look', text: lines.join('\n'), html: `<ul>${lines.map((l) => `<li>${l.replace(/</g, '&lt;')}</li>`).join('')}</ul>` });
+  await sendEmail({ to, subject: 'Citexiv: credit checks need a look', text: lines.join('\n'), html: `<ul>${lines.map((l) => `<li>${l.replace(/</g, '&lt;')}</li>`).join('')}</ul>` });
 }
 
 const WARN_MS = 7 * 86_400_000;
@@ -58,7 +58,7 @@ export async function runCreditJobs(d: { db: Db; wallet: Wallet; billing: Billin
       await sendEmail({ to: r.email, ...creditsExpiringEmail(r.name, r.left, endsOn, `${d.siteURL}/app/chat?settings=usage`) });
       warned++;
     } catch (e) {
-      console.warn('[citezeno] credits: expiry warning email failed', e);
+      console.warn('[citexiv] credits: expiry warning email failed', e);
     }
   }
   const checks = await dailyChecks(d.db, now, d.alert ?? emailFindings);

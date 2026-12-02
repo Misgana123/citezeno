@@ -32,7 +32,7 @@ export function paperSources(list: PaperSource[], local: LocalPaperSearch | null
 }
 
 /* Which source a paper ID belongs to, and that source's own ID for it.
-   Takes a Citezeno ID ("openalex:W123"), or anything one of the enabled
+   Takes a Citexiv ID ("openalex:W123"), or anything one of the enabled
    sources recognises (primary first): "W123", a link to its record… */
 export function resolvePaperId(sources: PaperSources, raw: string): { source: PaperSource; id: string } | null {
   const qualified = splitPaperId(raw);

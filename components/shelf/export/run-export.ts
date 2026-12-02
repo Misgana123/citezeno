@@ -42,6 +42,15 @@ export function download(data: BlobPart, name: string, mime: string) {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+/* The papers in view as an APA reference list (alphabetical), copied to the clipboard. */
+export async function copyCitations(query: URLSearchParams, onProgress?: (done: number, total: number) => void): Promise<number> {
+  const items = await fetchItems(query, onProgress);
+  const { referenceText } = await import('../../chat/file/citation');
+  const refs = await Promise.all(items.map((i) => referenceText(i.paper)));
+  await navigator.clipboard.writeText(refs.sort((a, b) => a.localeCompare(b)).join('\n\n'));
+  return items.length;
+}
+
 export async function exportFile(format: ExportFormat, query: URLSearchParams, groups: Groups, baseName: string, onProgress?: (done: number, total: number) => void): Promise<number> {
   const items = await fetchItems(query, onProgress);
   const f = EXPORT_FILES[format];
@@ -76,7 +85,7 @@ export async function exportEverything(groups: Groups, onProgress: (label: strin
   files.push({
     name: 'README.txt',
     data: [
-      `Your Citezeno shelf, exported ${today()}.`,
+      `Your Citexiv shelf, exported ${today()}.`,
       '',
       `${items.length} papers. library.bib (BibTeX) and library.ris (RIS) open in Zotero, Mendeley, EndNote and most reference managers;`,
       'library.csv opens in any spreadsheet; notes.md holds every note you wrote.',
@@ -86,6 +95,6 @@ export async function exportEverything(groups: Groups, onProgress: (label: strin
     ].join('\r\n'),
   });
   onProgress('Making the ZIP file');
-  download(zip(files) as Uint8Array<ArrayBuffer>, `citezeno-shelf-${today()}.zip`, 'application/zip');
+  download(zip(files) as Uint8Array<ArrayBuffer>, `citexiv-shelf-${today()}.zip`, 'application/zip');
   return { papers: items.length, pdfs: pdfs.length - missing.length, missing };
 }

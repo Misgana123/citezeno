@@ -124,7 +124,7 @@ export function createBilling(db: Db, wallet: Wallet, env: Env = process.env, cl
       const userId = userOf(s);
       const hit = planForProduct(productOf(s), env);
       if (!userId || !hit) {
-        if (userId && !hit) console.warn('[citezeno] Polar subscription ignored: its product is not a configured plan', s.id);
+        if (userId && !hit) console.warn('[citexiv] Polar subscription ignored: its product is not a configured plan', s.id);
         return;
       }
       const now = clock();
@@ -147,7 +147,7 @@ export function createBilling(db: Db, wallet: Wallet, env: Env = process.env, cl
     async onOrderPaid(o: OrderLike) {
       const userId = userOf(o);
       const productId = productOf(o);
-      if (!userId) return console.warn('[citezeno] Polar order ignored: no user', o.id);
+      if (!userId) return console.warn('[citexiv] Polar order ignored: no user', o.id);
       const now = clock();
       const meta = { orderId: o.id, product: o.product?.name ?? undefined, amount: o.total_amount, currency: o.currency, billingReason: o.billing_reason ?? undefined };
 
@@ -157,7 +157,7 @@ export function createBilling(db: Db, wallet: Wallet, env: Env = process.env, cl
         return;
       }
       const hit = planForProduct(productId, env);
-      if (!hit) return console.warn('[citezeno] Polar order ignored: its product is neither a plan nor a top-up', o.id);
+      if (!hit) return console.warn('[citexiv] Polar order ignored: its product is neither a plan nor a top-up', o.id);
       // a mid-period plan change is paid as a prorated order; its credits come from the subscription update
       if (o.billing_reason === 'subscription_update') return;
       const sub: SubscriptionLike = o.subscription ?? { id: o.subscription_id || `order:${o.id}` };

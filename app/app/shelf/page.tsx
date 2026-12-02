@@ -10,8 +10,8 @@ export const dynamic = 'force-dynamic';
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-/* My shelf: the app's menu folds to its icons, the shelf's own sidebar
-   (collections, projects, tags) beside the papers, filling the window. */
+/* My shelf: the app's sidebar, and the shelf filling the rest of the window
+   (collections as tabs, projects and tags in the bar above the papers). */
 export default async function ShelfPage({ searchParams }: Props) {
   await requireSession('/app/shelf');
   const sp = await searchParams;
@@ -20,7 +20,7 @@ export default async function ShelfPage({ searchParams }: Props) {
   const focus = typeof sp.item === 'string' ? sp.item : null;
 
   return (
-    <AppShell current="shelf" title="My shelf" variant="panel" rail>
+    <AppShell current="shelf" title="My shelf" variant="panel">
       <ShelfSpaces initialQuery={query.toString()} focusItem={focus} />
     </AppShell>
   );

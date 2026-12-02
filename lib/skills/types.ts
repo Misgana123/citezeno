@@ -5,8 +5,8 @@ export type Skill = {
   /* the name the user sees and picks ("literature-review") */
   name: string;
   description: string;
-  /* made by Citezeno (its text is ours, not editable), by the user, or shared by their lab */
-  by: 'citezeno' | 'you' | 'lab';
+  /* made by Citexiv (its text is ours, not editable), by the user, or shared by their lab */
+  by: 'citexiv' | 'you' | 'lab';
   category: string | null;
   enabled: boolean;
   /* messages it was used for */

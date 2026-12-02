@@ -25,10 +25,10 @@ export const withDailyCalls =
         try {
           await store.add(policy.provider, day, 0, policy.describe(req).search);
           if ((await store.calls(policy.provider, day)) >= cap.cap && (await store.claimAlert(policy.provider, day, 'cap'))) {
-            console.warn(`[citezeno] ${policy.provider}: ${policy.label} reached its daily call cap (${cap.cap}); calls pause until midnight UTC. Change it with ${cap.configHint}.`);
+            console.warn(`[citexiv] ${policy.provider}: ${policy.label} reached its daily call cap (${cap.cap}); calls pause until midnight UTC. Change it with ${cap.configHint}.`);
           }
         } catch (e) {
-          console.error(`[citezeno] ${policy.provider}: could not log the call`, e);
+          console.error(`[citexiv] ${policy.provider}: could not log the call`, e);
         }
         return res;
       },

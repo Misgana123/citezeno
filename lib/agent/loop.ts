@@ -202,7 +202,7 @@ async function think(d: LoopDeps, history: ChatMessage[], turns: number): Promis
     if (d.naming && named.title) {
       const naming = d.naming;
       d.naming = undefined;
-      await naming.onTitle(named.title).catch((e) => console.warn('[citezeno] agent: naming the chat failed', e));
+      await naming.onTitle(named.title).catch((e) => console.warn('[citexiv] agent: naming the chat failed', e));
     }
     const assistant: ChatMessage = { role: 'assistant', text, toolCalls: res.toolCalls, native: res.native };
     const [seq] = (await d.save([{ message: assistant, costUsd: res.costUsd }])) ?? [];

@@ -2,7 +2,7 @@
    only adds what is missing.
 
    One row per paper: keyed by its DOI when it has one (so the same paper from
-   two providers is one row), else by its Citezeno ID. `data` is the Paper as
+   two providers is one row), else by its Citexiv ID. `data` is the Paper as
    its provider gave it; every column used to search and filter is computed
    from it, so the two can never disagree. No users and no search text.
 
@@ -13,8 +13,8 @@ export const SEARCH_DOC = `(setweight(to_tsvector('english', coalesce(data->>'ti
 
 export const PAPERS_LOCAL_SQL = `
 create table if not exists paper_record (
-  key            text        primary key,  -- "doi:10.x/y", or the Citezeno ID when there is no DOI
-  ids            text[]      not null,     -- every Citezeno ID it is known by ("openalex:W1", "arxiv:2101.00001")
+  key            text        primary key,  -- "doi:10.x/y", or the Citexiv ID when there is no DOI
+  ids            text[]      not null,     -- every Citexiv ID it is known by ("openalex:W1", "arxiv:2101.00001")
   data           jsonb       not null,     -- the Paper, from the provider that owns this row
   detail         boolean     not null default false, -- full details (topics, references), not just a result card
   origin         text        not null,     -- how it first came in: 'live' (a user saw it) or 'seed:<source>'

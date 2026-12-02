@@ -41,7 +41,7 @@ export function pickedClaims(analysis: Analysis, picked: number[]): Sentence[] {
 }
 
 /* `picked`: sentence indexes chosen by the user ("I'll pick sentences");
-   left out, Citezeno chooses the claims as it always has. */
+   left out, Citexiv chooses the claims as it always has. */
 export async function trace(text: string, prefs: Prefs, settings: ApiSettings, ev: TraceEvents, picked?: number[]): Promise<Result | null> {
   const active = PROVIDER_KEYS.filter((k) => prefs.providers[k]);
   if (!picked && words(text).length < 12) throw new TraceError('Paste at least two full sentences first.');

@@ -7,7 +7,7 @@ export type PaperAuthor = { name: string; orcid: string | null };
 export type PaperRecordLink = { label: string; url: string };
 
 export type Paper = {
-  id: string; // Citezeno paper ID: "<provider>:<the provider's ID>", e.g. "openalex:W2741809807"
+  id: string; // Citexiv paper ID: "<provider>:<the provider's ID>", e.g. "openalex:W2741809807"
   provider: string; // the paper provider it came from, e.g. "openalex"
   record: PaperRecordLink | null;
   doi: string | null; // bare DOI, e.g. "10.7717/peerj.4375"
@@ -29,5 +29,5 @@ export type Paper = {
   topics: string[];
   /* broad subject, one of lib/papers/subjects.ts ("Medicine", "Computer Science"…), when known */
   subject?: string | null;
-  referenceIds: string[]; // Citezeno IDs of the papers it cites
+  referenceIds: string[]; // Citexiv IDs of the papers it cites
 };

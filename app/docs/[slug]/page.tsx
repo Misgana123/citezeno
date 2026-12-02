@@ -9,7 +9,8 @@ import { DocsToc } from '@/components/docs/DocsToc';
 import { Icon } from '@/components/Icon';
 import { Footer, Nav } from '@/components/Nav';
 import { DOC_ARTICLES, DOC_CATEGORIES, docArticle, docCategory, docHeadings, docHref, docSearchIndex, docsIn } from '@/lib/docs';
-import { pageMeta } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { articleLd, breadcrumbLd, pageMeta } from '@/lib/seo';
 import '../docs.css';
 
 /* One page per guide, built at deploy time from lib/docs.ts. */
@@ -50,8 +51,12 @@ export default async function DocPage({ params }: Props) {
       d.title
     );
 
+  const catHref = docHref(docsIn(cat.key)[0].slug);
+
   return (
     <>
+      <JsonLd data={articleLd({ title: d.title, description: d.summary, path: docHref(slug), updated: d.updated, section: cat.title })} />
+      <JsonLd data={breadcrumbLd([['Docs', '/docs'], [cat.title, catHref], [d.title, docHref(slug)]])} />
       <Nav />
       <main className="dk" id="top">
         <aside className="dk-side" aria-label="Docs">
@@ -88,7 +93,7 @@ export default async function DocPage({ params }: Props) {
           <nav className="dk-crumbs" aria-label="Breadcrumb">
             <Link href="/docs">Docs</Link>
             <Icon name="chevron" className="ic" />
-            <Link href={docHref(docsIn(cat.key)[0].slug)}>{cat.title}</Link>
+            <Link href={catHref}>{cat.title}</Link>
             <Icon name="chevron" className="ic" />
             <span aria-current="page">{d.title}</span>
           </nav>

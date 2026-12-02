@@ -4,12 +4,13 @@ import { COLLECTIONS, READING_STATUSES, type Collection, type ReadingStatus } fr
 /* The shelf view's filters, kept in the address bar so back, reload and links work. */
 
 export type ShelfFilters = {
-  /* Library (found by Citezeno) or My uploads; every view is inside one */
+  /* Library (found by Citexiv) or My uploads; every view is inside one */
   collection: Collection;
   q: string;
   project: string; // a project ID, "unsorted", or "" for everything
   folder: string;
-  tag: string;
+  /* papers with any of these tags */
+  tags: string[];
   status: ReadingStatus | '';
   from: string;
   to: string;
@@ -25,7 +26,7 @@ export type ShelfFilters = {
   dups: boolean;
 };
 
-export const EMPTY_FILTERS: ShelfFilters = { collection: 'library', q: '', project: '', folder: '', tag: '', status: '', from: '', to: '', oa: false, retracted: false, pdf: false, matched: '', wip: false, sort: 'added_desc', dups: false };
+export const EMPTY_FILTERS: ShelfFilters = { collection: 'library', q: '', project: '', folder: '', tags: [], status: '', from: '', to: '', oa: false, retracted: false, pdf: false, matched: '', wip: false, sort: 'added_desc', dups: false };
 
 const one = (v: string | null) => (v ?? '').trim();
 
@@ -39,7 +40,7 @@ export function filtersFromParams(p: URLSearchParams): ShelfFilters {
     q: one(p.get('q')).slice(0, 500),
     project: one(p.get('project')),
     folder: one(p.get('folder')),
-    tag: one(p.get('tag')),
+    tags: [...new Set(one(p.get('tag')).split(',').map((t) => t.trim()).filter(Boolean))].slice(0, 20),
     status: (READING_STATUSES as readonly string[]).includes(status) ? (status as ReadingStatus) : '',
     from: year(one(p.get('from'))),
     to: year(one(p.get('to'))),
@@ -61,7 +62,7 @@ export function filtersToParams(f: ShelfFilters, extra: Record<string, string | 
   if (f.q.trim()) p.set('q', f.q.trim());
   if (f.project) p.set('project', f.project);
   if (f.folder) p.set('folder', f.folder);
-  if (f.tag) p.set('tag', f.tag);
+  if (f.tags.length) p.set('tag', f.tags.join(','));
   if (f.status) p.set('status', f.status);
   if (f.from) p.set('from', f.from);
   if (f.to) p.set('to', f.to);
@@ -80,13 +81,19 @@ export function filtersToParams(f: ShelfFilters, extra: Record<string, string | 
    never shows uploads. */
 export const listParams = (f: ShelfFilters) => filtersToParams(f, { c: f.collection });
 
-export const COLLECTION_LABELS: Record<Collection, { name: string; hint: string; lede: string }> = {
-  library: { name: 'Library', hint: 'Found by Citezeno', lede: 'Papers Citezeno found for you, from search, DOI, links and imported references.' },
-  uploads: { name: 'My uploads', hint: 'Your own files', lede: 'Your own PDFs: course notes, reports and papers you brought. Read, highlight and ask about them.' },
+export const COLLECTION_LABELS: Record<Collection, { name: string; hint: string }> = {
+  library: { name: 'Library', hint: 'found by Citexiv' },
+  uploads: { name: 'My uploads', hint: 'your own files' },
 };
 
-/* Filters beyond the project / folder / tag the sidebar picks. */
-export const activeFilterCount = (f: ShelfFilters) => [f.status, f.from, f.to, f.oa, f.retracted, f.pdf, f.matched, f.wip].filter(Boolean).length;
+/* The filters under the Filter button (a year range counts once). */
+export const filterCount = (f: ShelfFilters) => (f.collection === 'uploads' ? [f.matched, f.wip] : [f.oa, f.pdf, f.from || f.to, f.retracted]).filter(Boolean).length;
+
+/* Anything narrowing the collection: scope, tags, status, filters or a search. */
+export const isNarrowed = (f: ShelfFilters) => !!(f.q.trim() || f.project || f.folder || f.tags.length || f.status || f.from || f.to || f.oa || f.retracted || f.pdf || f.matched || f.wip);
+
+/* Back to the whole collection (the collection, sort and search stay). */
+export const CLEAR_SCOPE: Partial<ShelfFilters> = { project: '', folder: '', tags: [], status: '', from: '', to: '', oa: false, retracted: false, pdf: false, matched: '', wip: false };
 
 export const STATUS_LABELS: Record<ReadingStatus, string> = { to_read: 'To read', reading: 'Reading', done: 'Done' };
 

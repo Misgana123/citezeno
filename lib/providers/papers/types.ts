@@ -2,9 +2,9 @@ import type { SortKey, WorkType } from '@/lib/papers/search/options';
 import type { Paper } from '@/lib/papers/types';
 import type { Env, ProviderDefinition } from '../types';
 
-/* The paper data job. Every paper provider returns the Citezeno Paper format
+/* The paper data job. Every paper provider returns the Citexiv Paper format
    (lib/papers/types.ts); nothing outside its adapter sees the vendor's data.
-   Papers it returns carry Citezeno IDs ("<provider>:<its ID>"); the methods
+   Papers it returns carry Citexiv IDs ("<provider>:<its ID>"); the methods
    below take the provider's own IDs (for OpenAlex, "W123"). */
 
 export type PaperFilters = {

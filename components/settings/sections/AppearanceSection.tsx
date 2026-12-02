@@ -44,7 +44,7 @@ export function AppearanceSection() {
   return (
     <section>
       <h3>Appearance</h3>
-      <p className="st-lead">How Citezeno looks on this device.</p>
+      <p className="st-lead">How Citexiv looks on this device.</p>
       <div className="st-group">
         <h4>Theme</h4>
         <div className="st-themes" role="radiogroup" aria-label="Theme">

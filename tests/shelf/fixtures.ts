@@ -1,9 +1,9 @@
 import type { Paper } from '@/lib/papers/types';
 
-/* "W1" → "openalex:W1" (the Citezeno paper ID of an OpenAlex work). */
+/* "W1" → "openalex:W1" (the Citexiv paper ID of an OpenAlex work). */
 export const oa = (workId: string) => (workId.includes(':') ? workId : `openalex:${workId}`);
 
-/* A complete Paper in the Citezeno format, for Shelf tests. `id` may be a bare OpenAlex work ID. */
+/* A complete Paper in the Citexiv format, for Shelf tests. `id` may be a bare OpenAlex work ID. */
 export function paper(id: string, over: Partial<Paper> = {}): Paper {
   const work = id.replace(/^openalex:/, '');
   return {

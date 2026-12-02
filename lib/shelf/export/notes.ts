@@ -8,7 +8,7 @@ export function notesMarkdown(rows: ExportRow[]): string {
     const meta = [p.authors.slice(0, 3).map((a) => a.name).join(', ') + (p.authors.length > 3 ? ' et al.' : ''), p.year, p.doi && `https://doi.org/${p.doi}`].filter(Boolean).join(' · ');
     return `## ${p.title}\n\n${meta ? `_${meta}_\n\n` : ''}${tags.length ? `Tags: ${tags.map((t) => `#${t}`).join(' ')}\n\n` : ''}${item.note!.trim()}\n`;
   });
-  return `# Notes from my Citezeno shelf\n\n${withNotes.length} paper${withNotes.length === 1 ? '' : 's'} with notes.\n\n${parts.join('\n---\n\n')}`;
+  return `# Notes from my Citexiv shelf\n\n${withNotes.length} paper${withNotes.length === 1 ? '' : 's'} with notes.\n\n${parts.join('\n---\n\n')}`;
 }
 
 /* "Lovelace 2020 - Analytical engines.pdf", safe on every system, never repeated. */

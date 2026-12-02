@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { MARK_PATH } from '@/lib/brand';
 
 /* A small hand-drawn icon set (24px grid, 1.8 stroke) so the app has no icon dependency. */
 const PATHS: Record<string, string> = {
@@ -116,13 +117,11 @@ export function Icon({ name, ...rest }: { name: IconName } & SVGProps<SVGSVGElem
   );
 }
 
+/* The brand mark, drawn in the current text colour (see .logo-mark in globals.css). */
 export function LogoMark({ className = 'brand-mark' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#133a63" />
-      <path d="M21.5 10.2A8 8 0 1 0 21.5 21.8" fill="none" stroke="#e9f1f6" strokeWidth="2.8" strokeLinecap="round" />
-      <path d="M21.5 21.8c1.6-1.4 2.4-3.4 2.6-5.6" fill="none" stroke="#e2a01b" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="1.8 2.2" />
-      <circle cx="24.2" cy="13.6" r="2.4" fill="#e2a01b" />
+    <svg viewBox="-50 -50 100 100" className={`logo-mark ${className}`} aria-hidden="true">
+      <path d={MARK_PATH} fill="currentColor" />
     </svg>
   );
 }

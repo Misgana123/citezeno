@@ -31,7 +31,7 @@ export function ExportPanel({
     const blob = new Blob([exportText(fmt, rendered)], { type: meta.mime + ';charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `citezeno-${style}.${meta.ext}`;
+    a.download = `citexiv-${style}.${meta.ext}`;
     document.body.appendChild(a);
     a.click();
     a.remove();

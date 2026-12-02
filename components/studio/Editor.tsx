@@ -384,7 +384,7 @@ export function Editor({
             <b>{pick.count}</b> selected{pick.count >= pick.max ? ` (the most per trace)` : ''}
           </span>
           <div className="pickbar-btns">
-            <button type="button" className="at-tool" onClick={pick.suggest} title="Add the sentences Citezeno would choose" aria-label="Add suggested sentences">
+            <button type="button" className="at-tool" onClick={pick.suggest} title="Add the sentences Citexiv would choose" aria-label="Add suggested sentences">
               <Icon name="sparkle" /> <span>Add suggested</span>
             </button>
             {pick.count > 0 && (
@@ -392,7 +392,7 @@ export function Editor({
                 <Icon name="eraser" /> <span>Clear</span>
               </button>
             )}
-            <button type="button" className="at-tool" onClick={pick.done} title="Go back to letting Citezeno choose" aria-label="Stop picking">
+            <button type="button" className="at-tool" onClick={pick.done} title="Go back to letting Citexiv choose" aria-label="Stop picking">
               <Icon name="x" /> <span>Stop picking</span>
             </button>
             <button type="button" className="btn btn-thread btn-sm pickbar-go" onClick={onRun} disabled={!pick.count}>

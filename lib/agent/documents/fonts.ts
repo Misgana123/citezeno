@@ -20,7 +20,7 @@ let files: Promise<string[]> | null = null;
 export function robotoFontFiles(): Promise<string[]> {
   return (files ??= (async () => {
     const [{ mkdir, writeFile }, { tmpdir }, { join }] = await Promise.all([import('node:fs/promises'), import('node:os'), import('node:path')]);
-    const dir = join(tmpdir(), 'citezeno-fonts');
+    const dir = join(tmpdir(), 'citexiv-fonts');
     await mkdir(dir, { recursive: true });
     return Promise.all(
       Object.entries(await robotoFonts()).map(async ([name, bytes]) => {

@@ -1,8 +1,8 @@
-# Citezeno
+# Citexiv
 
 Real, verifiable citations for AI-generated text, built with Next.js 15 and React 19.
 
-Paste text from any AI model. Citezeno picks out the sentences that make factual claims, searches live public databases (OpenAlex, Crossref, Open Library, Wikipedia) for real published works behind each one, and formats the results in the citation style and output form you choose. Every reference comes from a record that exists. Nothing is invented.
+Paste text from any AI model. Citexiv picks out the sentences that make factual claims, searches live public databases (OpenAlex, Crossref, Open Library, Wikipedia) for real published works behind each one, and formats the results in the citation style and output form you choose. Every reference comes from a record that exists. Nothing is invented.
 
 ## Run it
 
@@ -13,6 +13,7 @@ npm install
 cp .env.example .env.local   # then fill in DATABASE_URL and BETTER_AUTH_SECRET
 npm run db:migrate           # creates the tables; safe to run again
 npm run dev                  # http://localhost:3000
+npm run seo:indexnow         # after a deploy: tell Bing & co. which pages changed (needs INDEXNOW_KEY)
 ```
 
 Without `RESEND_API_KEY`, emails (confirmation, password reset, contact messages) are printed in the terminal instead of sent, and email confirmation is not required. That's handy for local testing.
@@ -20,7 +21,7 @@ Without `RESEND_API_KEY`, emails (confirmation, password reset, contact messages
 ### Deploying to Vercel
 
 1. Create a Postgres database and copy its connection string.
-2. In Vercel → Project → Settings → Environment Variables, add every key from `.env.example` that you use. At minimum: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (your live URL, e.g. `https://citezeno.vercel.app`), `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_TO`, plus the Polar keys to take payments.
+2. In Vercel → Project → Settings → Environment Variables, add every key from `.env.example` that you use. At minimum: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (your live URL, e.g. `https://citexiv.vercel.app`), `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_TO`, plus the Polar keys to take payments.
 3. Run the migration once against the production database: `DATABASE_URL="…" npm run db:migrate` (or put it in `.env.local` temporarily).
 4. Redeploy.
 
@@ -78,7 +79,7 @@ Each button appears only when its keys are set. Register these callback URLs wit
 
 ## Studio features
 
-- **Cite a single claim.** Select any passage in your draft and choose **Cite this claim**. Pick 1–3 sources and Citezeno searches for that passage alone. The citation is placed right after the selected words, and is added to any citations you already have.
+- **Cite a single claim.** Select any passage in your draft and choose **Cite this claim**. Pick 1–3 sources and Citexiv searches for that passage alone. The citation is placed right after the selected words, and is added to any citations you already have.
 - **Live claim highlighting.** As you type, citable sentences are underlined. Heavier lines mean a stronger factual claim.
 - **12 citation styles.** APA 7, MLA 9, Chicago 17 (notes and author-date), Turabian 9, Harvard, ASA 7, IEEE, Vancouver, AMA 11, ACS, CSE 9.
 - **5 output forms.** In-text citations, footnotes, endnotes, bibliography only, or an annotated bibliography with editable annotations.
@@ -97,7 +98,7 @@ Each button appears only when its keys are set. Register these callback URLs wit
 - **Download all drafts.** A button on the library page and in the studio's library drawer builds a .zip in the browser with, for every trace, the draft (.txt), the bibliography in that trace's style (.txt) and the full trace data (.json), named by date and title (`lib/export-all.ts`).
 - **Share link expiry and password.** In the share dialog, set a link to expire never (the default), after 1, 7 or 30 days, or on a date, and optionally require a password. Passwords are hashed with the same scrypt hashing Better Auth uses for account passwords; the public page only reads a fingerprint of the hash. Wrong passwords are limited to 5 a minute per address and link, in Better Auth's `rateLimit` table. Expired links show "This link has expired"; protected links ask for the password first and remember it in that browser for 12 hours (until the password changes). The library page shows each link's expiry and password status. Turning a link off clears both. Run `npm run db:migrate` once to add the `shareExpiresAt` and `sharePassword` columns.
 - **Clearer privacy wording.** The trace settings panel now says: "Searches run in your browser. If you're signed in, your drafts and results are saved to your account so you can find them later."
-- **Pick the sentences to cite.** Beside the trace button (and in Trace settings) choose **Let Citezeno choose** (the default, unchanged) or **I'll pick sentences**. In pick mode, click sentences in the draft (or move the caret and press Enter) to select or unselect them, any sentence, underlined or not; **Add suggested** starts from Citezeno's own choice. **Trace selected** searches only those sentences with the same search and ranking, charging one credit per picked claim through the existing credit code. Up to 40 per trace.
+- **Pick the sentences to cite.** Beside the trace button (and in Trace settings) choose **Let Citexiv choose** (the default, unchanged) or **I'll pick sentences**. In pick mode, click sentences in the draft (or move the caret and press Enter) to select or unselect them, any sentence, underlined or not; **Add suggested** starts from Citexiv's own choice. **Trace selected** searches only those sentences with the same search and ranking, charging one credit per picked claim through the existing credit code. Up to 40 per trace.
 - **One source for two claims.** After every claim gets its best unused source (as before), a claim may also cite a source already used elsewhere, but only on a strong match: at least 0.55 and 0.15 above the match strictness (`SHARED_SOURCE_THRESHOLD` in `lib/engine.ts`), one such source per claim. It appears once in the reference list, keeps one number in numbered styles, and later notes use the short form. Its source card says "Also cited for another claim".
 - **Citations follow reworded sentences.** When the draft is edited and you cite another claim, each earlier citation stays on its sentence if it is unchanged, or moves to the closest reworded sentence if they are at least 75% alike (`REATTACH_MIN_SIMILARITY` in `lib/reattach.ts`, word overlap plus edit distance). Anything else is listed as **detached** above the results, to re-attach to a sentence or remove, never dropped silently. The editor's "cited" marks follow the same rule while you type.
 - **Import references (BibTeX and RIS).** In the Sources tab, **My sources** imports .bib and .ris files (or pasted text) from Zotero, Mendeley, EndNote and similar, parsed in the browser (`lib/bibimport.ts`). Duplicates are skipped by DOI or title and year, including ones already in the trace, and a summary lists anything that couldn't be read and why. Cite any imported reference on any sentence or put it in the reference list; the style engine formats it like any other source. Importing is free.
@@ -170,7 +171,7 @@ components/
   Specimens.tsx       interactive style specimens
   CommandPalette.tsx  Ctrl K menu with a small command registry
   studio/             Editor, Controls, Progress, Results, SourceCards,
-                      CitezenoMap, Insights, SettingsDialog
+                      CitexivMap, Insights, SettingsDialog
 lib/
   auth.ts             Better Auth config (providers, email, rate limits)
   auth-client.ts      browser auth client and error messages
@@ -244,4 +245,4 @@ In the studio, open **Database settings** to add a contact email (puts your requ
 
 ## Important
 
-Citezeno finds works that are about the same topic as each claim. It can't read every paper in full. Open each source and check that it supports your sentence before you submit or publish.
+Citexiv finds works that are about the same topic as each claim. It can't read every paper in full. Open each source and check that it supports your sentence before you submit or publish.

@@ -204,7 +204,7 @@ export function AppShell({
               <div className="at-page-in">
                 {children}
                 <footer className="at-page-foot">
-                  <span>© {new Date().getFullYear()} Citezeno</span>
+                  <span>© {new Date().getFullYear()} Citexiv</span>
                   <Link href="/pricing">Pricing</Link>
                   <Link href="/contact">Contact</Link>
                   <Link href="/privacy">Privacy</Link>

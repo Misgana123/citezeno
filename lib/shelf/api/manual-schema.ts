@@ -32,7 +32,7 @@ export const manualPaperSchema = z.object({
 });
 export type ManualPaperInput = z.infer<typeof manualPaperSchema>;
 
-/* The Citezeno Paper details for a manual entry (no provider record). */
+/* The Citexiv Paper details for a manual entry (no provider record). */
 export function manualDetails(v: ManualPaperInput): Omit<Paper, 'id' | 'provider'> {
   return {
     record: null,

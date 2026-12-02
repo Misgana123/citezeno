@@ -44,7 +44,7 @@ export async function readerAi(deps: ReaderDeps, who: { userId: string | null; p
         } catch (e) {
           // the fast model's vendor is down or refuses its key: the main model does the job instead
           if (!isProviderError(e) || e.code === 'budget' || model.id === models.main.id) throw e;
-          console.warn(`[citezeno] reader: ${model.id} failed (${e.message}); using ${models.main.id}`);
+          console.warn(`[citexiv] reader: ${model.id} failed (${e.message}); using ${models.main.id}`);
           model = models.main;
           res = await call(model);
         }

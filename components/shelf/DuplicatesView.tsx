@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { ShelfItem } from '@/lib/shelf/types';
 import { Icon } from '../Icon';
 import { authorsShort } from '../papers/format';
+import type { Groups } from './useShelfGroups';
 import { toast } from '../toast';
 import { ShelfApiError, shelfFetch } from './api';
 
@@ -15,9 +16,9 @@ const REASONS: Record<Pair['reason'], string> = {
   similar_title: 'Very similar title, same year',
 };
 
-/* Pairs that look like the same paper: merge them (the more complete details
-   stay, and every project, tag, note and PDF is kept) or keep both. */
-export function DuplicatesView({ onChanged }: { onChanged: (removedId?: string) => void }) {
+/* Pairs that look like the same paper: keep one of them (every project, tag,
+   note and PDF of the other merges into it) or say they aren't duplicates. */
+export function DuplicatesView({ groups, onChanged }: { groups: Groups; onChanged: (removedId?: string) => void }) {
   const [pairs, setPairs] = useState<Pair[] | null>(null);
   const [error, setError] = useState<ShelfApiError | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -32,12 +33,12 @@ export function DuplicatesView({ onChanged }: { onChanged: (removedId?: string) 
   }, []);
   useEffect(() => void load(), [load]);
 
-  const act = async (pair: Pair, action: 'merge' | 'keep_both') => {
+  const act = async (pair: Pair, action: 'merge' | 'keep_both', keep?: string) => {
     const key = `${pair.a.id}|${pair.b.id}`;
-    setBusy(key);
+    setBusy(keep ?? key);
     try {
-      const r = await shelfFetch<{ removedId?: string }>('/api/shelf/duplicates', { method: 'POST', body: { action, a: pair.a.id, b: pair.b.id } });
-      toast(action === 'merge' ? 'Merged into one paper' : 'Kept both');
+      const r = await shelfFetch<{ removedId?: string }>('/api/shelf/duplicates', { method: 'POST', body: { action, a: pair.a.id, b: pair.b.id, keep } });
+      toast(action === 'merge' ? 'Merged into one paper' : 'Marked as not duplicates');
       onChanged(r.removedId);
       // a merge can settle other pairs with the removed paper too
       if (action === 'merge') await load();
@@ -51,22 +52,21 @@ export function DuplicatesView({ onChanged }: { onChanged: (removedId?: string) 
 
   if (error) {
     return (
-      <div className="fp-error" role="alert">
+      <div className="sh-error" role="alert">
         <Icon name="alert" />
         <p>{error.message}</p>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={load}>
+        <button type="button" className="sh-btn sh-btn-ghost sh-btn-sm" onClick={load}>
           Try again
         </button>
       </div>
     );
   }
-  if (!pairs) return <div className="hist-loading fp-skel" role="status" aria-label="Looking for duplicates" />;
+  if (!pairs) return <div className="sh-skel sh-dup-skel" role="status" aria-label="Looking for duplicates" />;
   if (!pairs.length) {
     return (
-      <div className="lib-empty fp-empty">
-        <Icon name="check" />
-        <h2 className="h3">No possible duplicates</h2>
-        <p>Papers that look like the same one show up here, so you can merge them.</p>
+      <div className="sh-empty">
+        <h2>No possible duplicates</h2>
+        <p>Papers that look like the same work show up here, so you can keep one.</p>
       </div>
     );
   }
@@ -77,19 +77,22 @@ export function DuplicatesView({ onChanged }: { onChanged: (removedId?: string) 
         const key = `${pair.a.id}|${pair.b.id}`;
         return (
           <li key={key} className="sh-dup">
-            <p className="fp-count">{REASONS[pair.reason]}</p>
+            <p className="sh-dup-why">
+              <Icon name="swap" />
+              {REASONS[pair.reason]}
+            </p>
             <div className="sh-dup-pair">
-              <DupSide item={pair.a} />
-              <DupSide item={pair.b} />
+              {[pair.a, pair.b].map((item) => (
+                <DupSide key={item.id} item={item} groups={groups}>
+                  <button type="button" className="sh-btn sh-btn-ghost sh-btn-sm" disabled={!!busy} onClick={() => act(pair, 'merge', item.id)}>
+                    {busy === item.id && <span className="spin" aria-hidden="true" />} Keep this one
+                  </button>
+                </DupSide>
+              ))}
             </div>
-            <div className="sh-dup-actions">
-              <button type="button" className="btn btn-thread btn-sm" disabled={!!busy} onClick={() => act(pair, 'merge')}>
-                {busy === key ? <span className="spin" aria-hidden="true" /> : <Icon name="layers" />} Merge
-              </button>
-              <button type="button" className="btn btn-ghost btn-sm" disabled={!!busy} onClick={() => act(pair, 'keep_both')}>
-                Keep both
-              </button>
-            </div>
+            <button type="button" className="sh-dup-skip" disabled={!!busy} onClick={() => act(pair, 'keep_both')}>
+              {busy === key ? 'Saving…' : 'Not duplicates'}
+            </button>
           </li>
         );
       })}
@@ -97,14 +100,24 @@ export function DuplicatesView({ onChanged }: { onChanged: (removedId?: string) 
   );
 }
 
-function DupSide({ item }: { item: ShelfItem }) {
+/* One side: the paper, where it came from, and what the user keeps with it. */
+function DupSide({ item, groups, children }: { item: ShelfItem; groups: Groups; children: React.ReactNode }) {
   const p = item.paper;
-  const facts = [p.origin === 'provider' ? (p.record?.label ?? 'Paper database') : p.origin === 'manual' ? 'Added manually' : 'Imported', p.doi && `DOI ${p.doi}`, item.note && 'has a note', item.tagIds.length && `${item.tagIds.length} tag${item.tagIds.length === 1 ? '' : 's'}`].filter(Boolean);
+  const from = p.origin === 'provider' ? (p.record?.label ?? 'Paper database') : p.origin === 'manual' ? 'added by hand' : 'imported';
+  const meta = [authorsShort(p.authors, 2), [p.source, p.year].filter(Boolean).join(' '), p.doi ? 'DOI' : null, from].filter(Boolean);
+  const projects = item.projectIds.map((id) => groups.projects.find((x) => x.id === id)?.name).filter(Boolean);
+  const kept = [
+    projects.length ? projects.join(', ') : 'Unsorted',
+    item.tagIds.length ? `${item.tagIds.length} tag${item.tagIds.length === 1 ? '' : 's'}` : 'no tags',
+    item.pdfs.length ? 'your PDF' : null,
+    item.note ? 'a note' : null,
+  ].filter(Boolean);
   return (
-    <div className="sh-dup-side">
-      <b className="sh-match-title">{p.title}</b>
-      <span className="sh-match-meta">{[authorsShort(p.authors, 2), p.year, p.source].filter(Boolean).join(' · ')}</span>
-      <span className="sh-dup-facts">{facts.join(' · ')}</span>
+    <div className="sh-dup-card">
+      <b>{p.title}</b>
+      <span>{meta.join(' · ')}</span>
+      <span className="sh-dup-in">{kept.join(' · ')}</span>
+      {children}
     </div>
   );
 }

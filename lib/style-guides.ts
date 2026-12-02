@@ -13,6 +13,9 @@ export type StyleGuide = {
   faq: [string, string][];
 };
 
+/* when the guides' text last changed (YYYY-MM-DD), for the sitemap */
+export const STYLE_GUIDES_UPDATED = '2026-12-01';
+
 export const STYLE_GUIDES: Record<string, StyleGuide> = {
   apa: {
     label: 'APA 7th edition',
@@ -131,7 +134,7 @@ export const STYLE_GUIDES: Record<string, StyleGuide> = {
     full: 'Vancouver style, as set out by the ICMJE and the NLM’s Citing Medicine',
     usedIn: 'medicine, nursing and the health sciences',
     summary: 'Vancouver is a numeric style used by most medical journals. Sources are numbered in order of citation and listed in that order.',
-    inText: 'Use numbers in round brackets (1), square brackets [1] or superscript¹, as your journal or course asks. Citezeno uses round brackets.',
+    inText: 'Use numbers in round brackets (1), square brackets [1] or superscript¹, as your journal or course asks. Citexiv uses round brackets.',
     rules: [
       'List up to six authors, then “et al.”',
       'Give surnames with initials and no full stops: Esteva A, Kuprel B.',
@@ -160,7 +163,7 @@ export const STYLE_GUIDES: Record<string, StyleGuide> = {
     label: 'ACS',
     full: 'The ACS Guide to Scholarly Communication (American Chemical Society)',
     usedIn: 'chemistry and related sciences',
-    summary: 'ACS allows numbered or author–date citations. Citezeno uses the numbered form with superscript numbers, which most ACS journals use.',
+    summary: 'ACS allows numbered or author–date citations. Citexiv uses the numbered form with superscript numbers, which most ACS journals use.',
     inText: 'Use superscript numbers: “a known reaction.²”',
     rules: [
       'Separate authors with semicolons, surname first: Esteva, A.; Kuprel, B.',
@@ -173,7 +176,7 @@ export const STYLE_GUIDES: Record<string, StyleGuide> = {
     label: 'CSE 9th edition',
     full: 'Scientific Style and Format, 9th edition (Council of Science Editors), citation–sequence system',
     usedIn: 'biology and the life sciences',
-    summary: 'CSE offers three systems. Citezeno uses citation–sequence: sources are numbered in the order you cite them.',
+    summary: 'CSE offers three systems. Citexiv uses citation–sequence: sources are numbered in the order you cite them.',
     inText: 'Use superscript numbers, or numbers in brackets if your course asks: “as observed earlier.³”',
     rules: [
       'Give surnames with initials and no full stops: Esteva A, Kuprel B.',

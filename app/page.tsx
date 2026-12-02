@@ -12,14 +12,14 @@ import '@/components/landing/band.css';
 import './landing.css';
 
 export const metadata = pageMeta({
-  title: 'Citezeno: the AI research assistant that cites real sources',
+  title: 'Citexiv: the AI research assistant that cites real sources',
   description: SITE.description,
   path: '/',
 });
 
 const FAQ: [string, string][] = [
   [
-    'What is Citezeno?',
+    'What is Citexiv?',
     'An AI research platform. A research assistant that answers with real sources, deep research reports, a search across 250 million scholarly works, a reader that lets you ask questions of any PDF, a shelf for the papers you keep, and a citation studio for 12 styles.',
   ],
   [
@@ -43,7 +43,7 @@ const FAQ: [string, string][] = [
     'Twelve: APA 7, MLA 9, Chicago 17 (notes and author–date), Turabian 9, Harvard, ASA 7, IEEE, Vancouver, AMA 11, ACS and CSE 9, with Word, PDF, BibTeX, RIS and CSL-JSON exports.',
   ],
   [
-    'How much does Citezeno cost?',
+    'How much does Citexiv cost?',
     'Plans start at $7 a month (20% less billed yearly). One credit balance pays for the assistant, deep research, the reader and the citation studio. Exports, share links and reading never cost credits.',
   ],
 ];
@@ -74,6 +74,8 @@ const RECORDS = [
   { db: 'OpenAlex', title: 'Attention is all you need', id: '10.48550/arXiv.1706.03762' },
 ];
 const DB_COLOR: Record<string, string> = { OpenAlex: 'var(--c-openalex)', Crossref: 'var(--c-crossref)', 'Open Library': 'var(--c-openlibrary)', Web: 'var(--c-web)', 'Your PDF': 'var(--c-uploads)' };
+/* white text is too faint on Crossref's amber (3:1); dark ink reads at 5.4:1 */
+const DB_INK: Record<string, string> = { Crossref: '#13213a' };
 
 const STEPS = [
   {
@@ -160,7 +162,7 @@ export default function Home() {
               <sup aria-hidden="true">[1]</sup>
             </h1>
             <p className="lede rise">
-              Ask a question. Citezeno’s research assistant searches 250 million scholarly works and the open web, reads your PDFs, and answers with every claim linked to a
+              Ask a question. Citexiv’s research assistant searches 250 million scholarly works and the open web, reads your PDFs, and answers with every claim linked to a
               source you can open. Then save it, read it and cite it, in one place.
             </p>
             <div className="hero-cta rise">
@@ -184,7 +186,7 @@ export default function Home() {
               <div className="hero-window">
                 <div className="hero-bar">
                   <i /><i /><i />
-                  <span>citezeno.com/app/chat</span>
+                  <span>citexiv.com/app/chat</span>
                 </div>
                 <div className="lp-hero-chat">
                   <div className="lp-hero-main">
@@ -271,7 +273,7 @@ export default function Home() {
               <ul className="marquee-track" key={copy}>
                 {RECORDS.map((r) => (
                   <li className="river-rec" key={r.id}>
-                    <span className="river-db" style={{ background: DB_COLOR[r.db] }}>{r.db}</span>
+                    <span className="river-db" style={{ background: DB_COLOR[r.db], color: DB_INK[r.db] }}>{r.db}</span>
                     <em>{r.title}</em>
                     <code>{r.id}</code>
                   </li>

@@ -32,7 +32,7 @@ const paper = (id: string, over: Partial<Paper> = {}): Paper => ({
   ...over,
 });
 
-/* Work IDs, without the "openalex:" of Citezeno paper IDs. */
+/* Work IDs, without the "openalex:" of Citexiv paper IDs. */
 const ids = (papers: Paper[]) => papers.map((p) => p.id.replace(/^openalex:/, ''));
 const parse = (qs: string) => parseSearchRequest(new URLSearchParams(qs));
 

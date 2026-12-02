@@ -8,16 +8,16 @@ import '../legal.css';
 
 export const metadata: Metadata = pageMeta({
   title: 'Privacy policy',
-  description: 'What Citezeno stores about you, why, and how to delete it. No advertising or tracking cookies, and we never sell your data.',
+  description: 'What Citexiv stores about you, why, and how to delete it. No advertising or tracking cookies, and we never sell your data.',
   path: '/privacy',
 });
 
-const UPDATED = '17 November 2026';
+const UPDATED = '1 December 2026';
 
 const GLANCE: [IconName, string, string, string][] = [
   ['device', 'ok', 'Searches run in your browser', 'Short phrases from your draft go straight to the databases, not through us.'],
   ['database', 'br', 'Your account keeps your library', 'Signed in, your drafts and results are saved so you can find them later.'],
-  ['x', 'no', 'No ads, no selling', 'No advertising or tracking cookies, no third-party analytics. We never sell data.'],
+  ['x', 'no', 'No ads, no selling', 'No advertising or tracking cookies. Visits are counted without cookies. We never sell data.'],
   ['trash', 'am', 'Delete any time', 'Remove a trace, or your whole account, from the account page.'],
 ];
 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
           <h1>
             Your data, <em>in plain words.</em>
           </h1>
-          <p>What Citezeno stores about you, why, and what you can do about it. No advertising, no tracking cookies, and we never sell your data.</p>
+          <p>What Citexiv stores about you, why, and what you can do about it. No advertising, no tracking cookies, and we never sell your data.</p>
           <div className="lg-meta">
             <span className="lg-stamp">
               <i aria-hidden="true" /> Last updated {UPDATED}
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
         <div className="lg-body wrap">
           <LegalToc items={SECTIONS} />
           <article className="lg-doc">
-            <p className="lg-intro">This page explains what Citezeno stores about you, why, and what you can do about it.</p>
+            <p className="lg-intro">This page explains what Citexiv stores about you, why, and what you can do about it.</p>
 
             <Sec n={1} id="searching" title="How searching works">
               <p>
@@ -131,12 +131,17 @@ export default function PrivacyPage() {
             </Sec>
 
             <Sec n={5} id="cookies" title="Cookies">
-              <p>We use only the cookies needed to keep you signed in. There are no advertising or tracking cookies and no third-party analytics.</p>
+              <p>We use only the cookies needed to keep you signed in. There are no advertising or tracking cookies.</p>
+              <p>
+                We count page visits and measure how fast pages load with Vercel Web Analytics and Speed Insights. They use no cookies,
+                don’t follow you across other sites and don’t identify you: a visit is recognised only for the day, from a hash that is
+                discarded after 24 hours.
+              </p>
             </Sec>
 
             <Sec n={6} id="processors" title="Who processes your data">
               <p>
-                The site is hosted on Vercel, account data is stored in a Postgres database, email is sent through Resend, and
+                The site is hosted on Vercel, which also counts visits as described above, account data is stored in a Postgres database, email is sent through Resend, and
                 payments are processed by Polar. They process data only to provide those services to us. We never sell your
                 data.
               </p>

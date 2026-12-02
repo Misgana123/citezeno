@@ -14,7 +14,24 @@ const schema = z.object({
   c: z.enum(COLLECTIONS).optional(),
   project: id.optional(),
   folder: id.optional(),
-  tag: id.optional(),
+  /* one tag ID, or several separated by commas (items with any of them) */
+  tag: z
+    .string()
+    .max(2_000)
+    .optional()
+    .transform((v) =>
+      v
+        ? [
+            ...new Set(
+              v
+                .split(',')
+                .map((x) => x.trim())
+                .filter(Boolean),
+            ),
+          ]
+        : undefined,
+    )
+    .refine((v) => !v || (v.length <= 20 && v.every((x) => x.length <= 80)), 'Pick at most 20 tags.'),
   status: z.enum(READING_STATUSES).optional(),
   from: year,
   to: year,
@@ -48,7 +65,7 @@ export function parseListRequest(params: URLSearchParams): ListRequest {
     collection: v.c,
     project: v.project,
     folder: v.folder,
-    tag: v.tag,
+    tags: v.tag,
     status: v.status,
     yearFrom: v.from,
     yearTo: v.to,

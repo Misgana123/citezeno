@@ -134,7 +134,10 @@ describe('importing into a trace', () => {
     const apa = render(withRefs, 'apa', 'list', {}).refPlain;
     expect(apa).toContain('World Health Organization. (2018). WHO housing and health guidelines');
     expect(apa).toContain('Öztürk, A., Müller, J., & García Márquez, J. (2019)');
-    expect(apa).toContain('Plan climat de Paris & adaptation aux vagues de chaleur. (n.d.). In www.paris.fr.');
+    // a web page that isn't Wikipedia gets the web page format, with its organisation as author
+    expect(apa).toContain('City of Paris. (n.d.). Plan climat de Paris & adaptation aux vagues de chaleur. www.paris.fr. https://www.paris.fr/pages/plan-climat');
+    // a chapter names its editors
+    expect(apa).toContain('In J. Smith (Ed.), Urban Climate Adaptation (pp. 45–67). Springer.');
     const ieee = render(withRefs, 'ieee', 'list', {}).refPlain;
     expect(ieee).toMatch(/\[\d+\] .*World Health Organization/);
   });

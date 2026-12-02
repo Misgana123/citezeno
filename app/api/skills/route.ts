@@ -7,11 +7,11 @@ import { parseSkillMarkdown, SKILL_LIMITS, SkillError } from '@/lib/skills/types
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-/* This user's skills, and Citezeno's skills they can add. */
+/* This user's skills, and Citexiv's skills they can add. */
 export const GET = skillRoute(async ({ db, userId, lab }) => json(await skillCatalog(db, userId, await lab())));
 
 const body = z.union([
-  /* add one of Citezeno's skills */
+  /* add one of Citexiv's skills */
   z.object({ builtin: z.string().trim().min(1).max(80) }),
   /* upload a skill written as Markdown */
   z.object({ markdown: z.string().max(SKILL_LIMITS.instructionsMax + 2000, 'The file is too long for a skill.'), fileName: z.string().trim().max(200).optional(), forLab: z.boolean().optional() }),

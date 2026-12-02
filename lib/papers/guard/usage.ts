@@ -26,7 +26,7 @@ export async function reserveSearches(
     reserved: n,
     async settle(used) {
       const unused = n - Math.max(0, used);
-      if (unused > 0) await store.refund(userId, day, unused).catch((e) => console.warn('[citezeno] papers: refund failed', e));
+      if (unused > 0) await store.refund(userId, day, unused).catch((e) => console.warn('[citexiv] papers: refund failed', e));
     },
   };
 }

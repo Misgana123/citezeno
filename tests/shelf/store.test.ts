@@ -26,10 +26,10 @@ describe('shelf config', () => {
 
 describe('list query builder', () => {
   it('always scopes to the user and passes every value as a parameter', () => {
-    const b = buildListQuery('u1', Q({ project: "x' or 1=1 --", tag: 't1', status: 'done', yearFrom: 2000, openAccess: true }));
+    const b = buildListQuery('u1', Q({ project: "x' or 1=1 --", tags: ['t1'], status: 'done', yearFrom: 2000, openAccess: true }));
     expect(b.where.startsWith(`i."userId" = $1`)).toBe(true);
     expect(b.where).not.toContain('or 1=1');
-    expect(b.values).toEqual(['u1', "x' or 1=1 --", 't1', 'done', 2000, true]);
+    expect(b.values).toEqual(['u1', "x' or 1=1 --", ['t1'], 'done', 2000, true]);
   });
 
   it('pages and clamps', () => {

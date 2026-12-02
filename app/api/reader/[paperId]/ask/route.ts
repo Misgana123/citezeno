@@ -42,7 +42,7 @@ export const POST = readerRoute<P>(async (ctx, { paperId }) => {
       if (e instanceof InsufficientCredits) emit({ type: 'error', message: e.message, code: 'insufficient_credits' });
       else if (isReaderError(e)) emit({ type: 'error', message: e.message, code: e.code });
       else {
-        console.error('[citezeno] reader: answer failed', e);
+        console.error('[citexiv] reader: answer failed', e);
         emit({ type: 'error', message: 'Something went wrong. Please try again.', code: 'unavailable' });
       }
     } finally {

@@ -14,7 +14,7 @@ export function storeHealth(label: string, now: () => number = Date.now, skipMs 
   return {
     usable: () => now() >= skipUntil,
     failed(e) {
-      if (now() >= skipUntil) console.warn(`[citezeno] ${label} failed; using the backup store for ${skipMs / 1000}s:`, (e as Error)?.message ?? e);
+      if (now() >= skipUntil) console.warn(`[citexiv] ${label} failed; using the backup store for ${skipMs / 1000}s:`, (e as Error)?.message ?? e);
       skipUntil = now() + skipMs;
     },
   };

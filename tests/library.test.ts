@@ -56,7 +56,7 @@ describe('download all drafts', () => {
     expect(safeName('One two three four five six seven eight nine ten eleven twelve thirteen')).not.toMatch(/\s$/);
     expect(safeName('trailing dots...')).toBe('trailing dots');
     expect(datePart(at(2026, 3, 7))).toBe('2026-03-07');
-    expect(archiveName(at(2026, 11, 17))).toBe('citezeno-drafts-2026-11-17.zip');
+    expect(archiveName(at(2026, 11, 17))).toBe('citexiv-drafts-2026-11-17.zip');
   });
 
   it('writes draft, bibliography and data files per trace', () => {

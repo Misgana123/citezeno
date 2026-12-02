@@ -5,17 +5,21 @@ import type { Project } from '../types';
 
 /* Projects: a user's top-level groups ("Thesis", "Climate essay"). */
 
-const toProject = (r: { id: string; name: string; createdAt: Date; count: string | number }): Project => ({
+const toProject = (r: { id: string; name: string; createdAt: Date; updatedAt?: Date | null; count: string | number }): Project => ({
   id: r.id,
   name: r.name,
   createdAt: iso(r.createdAt) as string,
+  updatedAt: iso(r.updatedAt ?? r.createdAt) as string,
   count: Number(r.count),
 });
 
 export async function listProjects(q: Queryable, userId: string): Promise<Project[]> {
   const { rows } = await q.query(
-    `select pr.id, pr.name, pr."createdAt", (select count(*) from shelf_item_project ip where ip."projectId" = pr.id) as count
-     from shelf_project pr where pr."userId" = $1 order by lower(pr.name)`,
+    `select pr.id, pr.name, pr."createdAt", m.count, greatest(pr."createdAt", m.latest) as "updatedAt"
+     from shelf_project pr
+     cross join lateral (select count(*) as count, max(coalesce(ip."addedAt", i."addedAt")) as latest
+       from shelf_item_project ip join shelf_item i on i.id = ip."itemId" where ip."projectId" = pr.id) m
+     where pr."userId" = $1 order by lower(pr.name)`,
     [userId],
   );
   return rows.map((r) => toProject(r as never));

@@ -35,7 +35,7 @@ export const withBudget =
               }
             }
           } catch (e) {
-            console.error(`[citezeno] ${policy.provider}: could not log the call's cost`, e);
+            console.error(`[citexiv] ${policy.provider}: could not log the call's cost`, e);
           }
         }
         return res;

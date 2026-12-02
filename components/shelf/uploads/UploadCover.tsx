@@ -1,17 +1,17 @@
-/* A PDF's first page, drawn: its title in the reading serif over text lines,
-   with how far it has been read along the bottom. Drawn rather than rendered
-   so the gallery never downloads every PDF. */
-const LINES = Array.from({ length: 10 }, (_, i) => 62 + ((i * 37) % 34));
+/* A PDF's first page, drawn: a coloured band, a heading and text lines, its
+   page count, and how far it has been read along the bottom. Drawn rather
+   than rendered so the gallery never downloads every PDF. */
+const LINES = [92, 100, 86, 97, 74, 100, 90, 63, 95, 88, 70];
 
-export function UploadCover({ title, progress }: { title: string; progress: number | null }) {
+export function UploadCover({ band, pages, progress }: { band: string; pages: number | null; progress: number | null }) {
   return (
     <span className="sh-cover" aria-hidden="true">
-      <b>{title}</b>
-      <span className="sh-cover-lines">
-        {LINES.map((w, i) => (
-          <i key={i} style={{ width: `${w}%` }} />
-        ))}
-      </span>
+      <i className="sh-cover-band" style={{ background: band }} />
+      <i className="sh-cover-h" />
+      {LINES.map((w, i) => (
+        <i key={i} className="sh-cover-ln" style={{ width: `${w}%` }} />
+      ))}
+      {pages != null && <span className="sh-cover-pg">{pages} p</span>}
       {progress != null && (
         <span className="sh-cover-prog">
           <i style={{ width: `${Math.max(3, Math.round(progress * 100))}%` }} />

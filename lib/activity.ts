@@ -25,6 +25,6 @@ export function logActivity(userId: string, kind: ActivityKind, o: { traceId?: s
     ])
     .then(
       () => undefined,
-      (e) => console.warn('[citezeno] activity log failed', kind, e?.message),
+      (e) => console.warn('[citexiv] activity log failed', kind, e?.message),
     );
 }

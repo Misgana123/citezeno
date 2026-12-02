@@ -6,7 +6,7 @@ import '../legal.css';
 
 export const metadata: Metadata = pageMeta({
   title: 'Terms of use',
-  description: 'The terms for using Citezeno: accounts, credits and payments, your content, and what Citezeno can and can’t check.',
+  description: 'The terms for using Citexiv: accounts, credits and payments, your content, and what Citexiv can and can’t check.',
   path: '/terms',
 });
 
@@ -53,11 +53,11 @@ export default function TermsPage() {
 
         <div className="wrap">
           <article className="lg-paper">
-            <p className="lg-preamble">By using Citezeno you agree to these terms. If you don’t agree, please don’t use the service.</p>
+            <p className="lg-preamble">By using Citexiv you agree to these terms. If you don’t agree, please don’t use the service.</p>
 
-            <Clause n={1} title="What Citezeno does, and doesn’t do" short="Check every source yourself before you rely on it.">
+            <Clause n={1} title="What Citexiv does, and doesn’t do" short="Check every source yourself before you rely on it.">
               <p>
-                Citezeno finds published works in public databases that match the topic of the sentences in your draft, and
+                Citexiv finds published works in public databases that match the topic of the sentences in your draft, and
                 formats them as citations. It matches by topic and does not read every work in full.
               </p>
               <p className="lg-warn">It cannot confirm that a source supports your sentence.</p>
@@ -107,7 +107,7 @@ export default function TermsPage() {
 
             <Clause n={5} title="Fair use" short="No abuse, overloading or spam.">
               <p>
-                Don’t use Citezeno to break the law, to overload it or the databases it searches with automated requests, to
+                Don’t use Citexiv to break the law, to overload it or the databases it searches with automated requests, to
                 get into other people’s accounts, or to send spam through the contact form. We may suspend accounts that do.
               </p>
             </Clause>
@@ -121,7 +121,7 @@ export default function TermsPage() {
 
             <Clause n={7} title="No warranty" short="Provided as is.">
               <p>
-                Citezeno is provided “as is”. We work to keep it accurate and available, but we can’t promise it will be
+                Citexiv is provided “as is”. We work to keep it accurate and available, but we can’t promise it will be
                 error-free or always online. To the extent the law allows, we aren’t liable for losses that come from relying
                 on its output.
               </p>
@@ -134,7 +134,7 @@ export default function TermsPage() {
             </Clause>
 
             <footer className="lg-sign">
-              <span className="lg-seal">Citezeno</span>
+              <span className="lg-seal">Citexiv</span>
               <span>Terms of use · version of {UPDATED}</span>
             </footer>
           </article>

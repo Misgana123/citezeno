@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Icon } from './Icon';
 
 type T = { id: number; msg: string; err?: boolean };
-const EVT = 'citezeno:toast';
+const EVT = 'citexiv:toast';
 let seq = 0;
 
 /* Fire a toast from anywhere on the client. */

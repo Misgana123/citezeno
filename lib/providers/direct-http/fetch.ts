@@ -21,7 +21,7 @@ const MAX_REDIRECTS = 5;
 const TIMEOUT_MS = 30_000;
 /* PDFs may have a little junk before the header; the spec allows 1024 bytes. */
 const HEADER_WINDOW = 1024;
-const USER_AGENT = 'Mozilla/5.0 (compatible; CitezenoReader/1.0; +https://citezeno.com)';
+const USER_AGENT = 'Mozilla/5.0 (compatible; CitexivReader/1.0; +https://citexiv.com)';
 
 const refuse = (reason: WebPdfRefusal, message: string, status?: number) =>
   new ProviderError(reason === 'not_found' ? 'not_found' : 'bad_request', message, { provider: PROVIDER, reason, status });

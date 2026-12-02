@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import '@/app/app-styles';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const row = can === 'open' ? await load(token) : null;
   return {
     title: row ? row.title : 'Shared trace',
-    description: can !== 'missing' ? `A cited draft with real, verifiable sources, shared from Citezeno.` : undefined,
+    description: can !== 'missing' ? `A cited draft with real, verifiable sources, shared from Citexiv.` : undefined,
     robots: { index: false, follow: false },
   };
 }

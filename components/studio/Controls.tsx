@@ -100,7 +100,7 @@ export function Controls({
         <div className="at-opts" role="radiogroup" aria-label="Claims to cite">
           {(
             [
-              { id: 'auto', label: 'Let Citezeno choose', hint: 'Default. Your strongest claims, up to “Sources to find”.', glyph: '✦' },
+              { id: 'auto', label: 'Let Citexiv choose', hint: 'Default. Your strongest claims, up to “Sources to find”.', glyph: '✦' },
               { id: 'pick', label: 'I’ll pick sentences', hint: claimMode === 'pick' ? `${picked} picked. Click sentences in your draft.` : 'Click sentences in your draft, then trace those.', glyph: '¶' },
             ] as const
           ).map((o) => (
@@ -238,7 +238,7 @@ export function Controls({
       </p>
       <div className="at-callout">
         <b>Check before you cite</b>
-        Citezeno matches sources by topic. Open each one and confirm it supports your sentence.
+        Citexiv matches sources by topic. Open each one and confirm it supports your sentence.
       </div>
     </>
   );

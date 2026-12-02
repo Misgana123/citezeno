@@ -93,16 +93,16 @@ function Cta({ wide = false }: { wide?: boolean }) {
     <aside className={`sh-cta${wide ? ' sh-cta-wide' : ''}`}>
       <div>
         <h2>Need real sources for your own draft?</h2>
-        <p>Paste any AI-written text. Citezeno finds the claims, searches real databases and formats the citations in 12 styles.</p>
+        <p>Paste any AI-written text. Citexiv finds the claims, searches real databases and formats the citations in 12 styles.</p>
       </div>
       <a className="btn btn-thread" href="/sign-up">
-        Try Citezeno free
+        Try Citexiv
       </a>
     </aside>
   );
 }
 
-const sharedBy = (v: ShareView) => (v.owner ? `by ${v.owner}` : 'from Citezeno');
+const sharedBy = (v: ShareView) => (v.owner ? `by ${v.owner}` : 'from Citexiv');
 
 /* ------------------------------------------------------------------ */
 /* 1 · Reading Room                                                    */
@@ -145,7 +145,7 @@ export function Reading({ v, tools }: ThemeProps) {
             ))}
             <div className="rr-rail-foot">
               <b>Check before you cite</b>
-              Citezeno matches by topic; it doesn’t read the paper. Open each record and confirm it supports the sentence.
+              Citexiv matches by topic; it doesn’t read the paper. Open each record and confirm it supports the sentence.
             </div>
           </aside>
         </div>
@@ -251,7 +251,7 @@ export function Dossier({ v, tools }: ThemeProps) {
             </div>
           </div>
           <a className="btn btn-thread ds-cta" href="/sign-up">
-            Trace your own draft · free
+            Trace your own draft
           </a>
         </aside>
       </div>
@@ -414,7 +414,7 @@ export function Monograph({ v, tools }: ThemeProps) {
           </p>
           <h1 className="mg-title">{v.title}</h1>
           <p className="mg-abs">
-            {plural(v.stats.claims, 'claim')}, {n} <b>real, published {n === 1 ? 'source' : 'sources'}</b>. Each note links to the record it came from. Citezeno matches by topic
+            {plural(v.stats.claims, 'claim')}, {n} <b>real, published {n === 1 ? 'source' : 'sources'}</b>. Each note links to the record it came from. Citexiv matches by topic
             — read each one to confirm it supports the sentence.
           </p>
           {v.hasDoc && (

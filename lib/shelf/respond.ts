@@ -15,7 +15,7 @@ export function shelfErrorResponse(e: unknown): Response {
     const err = e as PapersError;
     return papersErrorResponse(new PapersError(err.code, err.message, err.details ?? {}));
   }
-  console.error('[citezeno] shelf: unexpected error', e);
+  console.error('[citexiv] shelf: unexpected error', e);
   return json({ error: 'Something went wrong. Please try again.', code: 'unavailable' }, 500);
 }
 

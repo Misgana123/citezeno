@@ -29,7 +29,7 @@ export async function agentFetch<T>(url: string, init: { method?: string; body?:
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
     });
   } catch {
-    throw new Error('Could not reach Citezeno. Check your connection and try again.');
+    throw new Error('Could not reach Citexiv. Check your connection and try again.');
   }
   if (!res.ok) throw await readError(res);
   return (await res.json()) as T;
@@ -53,7 +53,7 @@ export async function streamReply(url: string, body: unknown, onEvent: (e: Agent
     res = await fetch(url, { method: 'POST', cache: 'no-store', signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   } catch (e) {
     if ((e as Error).name === 'AbortError') return;
-    throw new Error('Could not reach Citezeno. Check your connection and try again.');
+    throw new Error('Could not reach Citexiv. Check your connection and try again.');
   }
   if (!res.ok || !res.body) throw await readError(res);
   const reader = res.body.getReader();

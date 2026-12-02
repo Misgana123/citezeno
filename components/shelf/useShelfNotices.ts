@@ -13,10 +13,10 @@ export function useShelfNotices(): number {
         .then((r: { unread?: number; labUnread?: number } | null) => alive && setN((r?.unread ?? 0) + (r?.labUnread ?? 0)))
         .catch(() => {});
     void load();
-    window.addEventListener('citezeno:shelf-notices', load);
+    window.addEventListener('citexiv:shelf-notices', load);
     return () => {
       alive = false;
-      window.removeEventListener('citezeno:shelf-notices', load);
+      window.removeEventListener('citexiv:shelf-notices', load);
     };
   }, []);
   return n;

@@ -15,7 +15,7 @@ export function splitName(full: string): Name {
 
 export function toSource(p: Pick<ReaderPaper, 'title' | 'authors' | 'year' | 'source' | 'type' | 'doi' | 'landingUrl' | 'isRetracted'>): Source {
   return {
-    provider: 'citezeno',
+    provider: 'citexiv',
     type: TYPES[p.type ?? ''] ?? 'article',
     title: p.title,
     authors: p.authors.map((a) => splitName(a.name)),

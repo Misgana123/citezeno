@@ -58,7 +58,7 @@ export function buildArchive(list: Saved[]): Uint8Array {
   return zip([...list].sort((a, b) => b.savedAt - a.savedAt).flatMap((s) => traceFiles(s, taken)));
 }
 
-export const archiveName = (now = Date.now()) => `citezeno-drafts-${datePart(now)}.zip`;
+export const archiveName = (now = Date.now()) => `citexiv-drafts-${datePart(now)}.zip`;
 export const singleArchiveName = (s: Saved) => `${datePart(s.savedAt)} ${safeName(s.title)}.zip`;
 
 /* Fetch the full data of every library row, a few at a time. Rows that fail are

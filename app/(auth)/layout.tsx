@@ -9,12 +9,12 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="au">
       <div className="au-left">
-        <Link className="au-logo" href="/" aria-label="Citezeno home">
-          <LogoMark className="au-mark" /> Citezeno
+        <Link className="au-logo" href="/" aria-label="Citexiv home">
+          <LogoMark className="au-mark" /> Citexiv
         </Link>
         <main className="au-main">{children}</main>
         <footer className="au-foot">
-          <span>© {new Date().getFullYear()} Citezeno</span>
+          <span>© {new Date().getFullYear()} Citexiv</span>
           <span>
             <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
           </span>

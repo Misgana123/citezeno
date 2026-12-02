@@ -116,7 +116,7 @@ export async function completeUpload(deps: PdfDeps & MatchDeps, userId: string, 
   try {
     info = await readPdf(deps.pdfText, bytes);
   } catch (e) {
-    console.warn('[citezeno] shelf: could not read a PDF', (e as Error).message);
+    console.warn('[citexiv] shelf: could not read a PDF', (e as Error).message);
   }
   const found: PdfFound = { doi: info?.doi ?? null, title: info?.title ?? null };
   const ready = await markReady(deps.db, userId, row.id, {

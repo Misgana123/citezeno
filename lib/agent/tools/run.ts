@@ -32,7 +32,7 @@ export function failureMessage(e: unknown): { message: string; code?: string } {
     return { message: userMessage(pe), code: papersCode };
   }
   if (isProviderError(e)) return { message: 'A service this needs is unavailable right now. Please try again shortly.', code: e.code };
-  console.error('[citezeno] agent: tool failed', e);
+  console.error('[citexiv] agent: tool failed', e);
   return { message: 'Something went wrong with this step.', code: 'unavailable' };
 }
 

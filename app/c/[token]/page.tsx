@@ -5,6 +5,7 @@ import { SharedChat } from '@/components/chat/SharedChat';
 import { Footer, Nav } from '@/components/Nav';
 import { pool } from '@/lib/db';
 import { countShareView, openSharedChat } from '@/lib/agent/share';
+import '@/app/app-styles';
 import '../../app/chat/chat.css';
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const chat = await load((await params).token);
   return {
     title: chat ? chat.title : 'Shared chat',
-    description: chat ? 'A research conversation with cited, real papers, shared from Citezeno.' : undefined,
+    description: chat ? 'A research conversation with cited, real papers, shared from Citexiv.' : undefined,
     robots: { index: false, follow: false },
   };
 }

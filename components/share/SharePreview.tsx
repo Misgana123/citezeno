@@ -16,7 +16,7 @@ export function SharePreview({ theme, view, style, onStyle, token }: { theme: Sh
   const frame = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
   const [height, setHeight] = useState(1200);
-  const [host, setHost] = useState('citezeno.com');
+  const [host, setHost] = useState('citexiv.com');
 
   useEffect(() => {
     setHost(window.location.host.replace(/^www\./, ''));

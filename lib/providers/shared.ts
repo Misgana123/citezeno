@@ -7,13 +7,13 @@ import type { Env } from './types';
      PROVIDER_MAX_WAIT_MS     how long a call may wait its turn in a service's
                               waiting line before the user gets "busy" (default 10000) */
 
-export const SITE = 'https://citezeno.com';
+export const SITE = 'https://citexiv.com';
 export const DEFAULT_MAX_WAIT_MS = 10_000;
 
 export type SharedProviderConfig = {
   contactEmail: string | null;
   maxWaitMs: number;
-  /* "Citezeno/1.0 (+https://citezeno.com; mailto:…)" */
+  /* "Citexiv/1.0 (+https://citexiv.com; mailto:…)" */
   userAgent: string;
 };
 
@@ -26,6 +26,6 @@ export function sharedProviderConfig(env: Env = process.env): SharedProviderConf
   return {
     contactEmail,
     maxWaitMs: env.PROVIDER_MAX_WAIT_MS?.trim() && Number.isFinite(wait) && wait >= 0 ? Math.min(60_000, Math.floor(wait)) : DEFAULT_MAX_WAIT_MS,
-    userAgent: `Citezeno/1.0 (+${SITE}${contactEmail ? `; mailto:${contactEmail}` : ''})`,
+    userAgent: `Citexiv/1.0 (+${SITE}${contactEmail ? `; mailto:${contactEmail}` : ''})`,
   };
 }

@@ -15,6 +15,6 @@ export async function logAiCall(
       [e.userId, e.paperId, e.action, e.model, e.inputTokens, e.outputTokens, e.costUsd],
     );
   } catch (err) {
-    console.error('[citezeno] reader: could not log an AI call', err);
+    console.error('[citexiv] reader: could not log an AI call', err);
   }
 }

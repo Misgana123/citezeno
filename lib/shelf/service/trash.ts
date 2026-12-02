@@ -13,7 +13,7 @@ export async function emptyTrash(db: Db, store: FileStore | null, limit = 25): P
       await store.remove(key);
       removed.push(key);
     } catch (e) {
-      console.warn('[citezeno] shelf: could not remove a stored file', (e as Error).message);
+      console.warn('[citexiv] shelf: could not remove a stored file', (e as Error).message);
       failed.push(key);
     }
   }

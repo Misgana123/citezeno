@@ -1,50 +1,70 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
-import { READING_STATUSES } from '@/lib/shelf/types';
 import { Icon } from '../Icon';
-import { STATUS_LABELS, type ShelfFilters } from './shelf-state';
-import { useDismiss } from './useDismiss';
+import { filterCount, type ShelfFilters } from './shelf-state';
+import { useMenu } from './useMenu';
 
-/* The filters the chips don't cover: reading status and a year range. */
+const SINCE = '2020';
+
+/* "Filter": access, years and retracted papers in the Library; the kind of
+   file in My uploads. The button counts what is on. */
 export function FilterMenu({ filters, onChange }: { filters: ShelfFilters; onChange: (p: Partial<ShelfFilters>) => void }) {
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  const close = useCallback(() => setOpen(false), []);
-  useDismiss(box, open, close);
-  const n = [filters.status, filters.from || filters.to].filter(Boolean).length;
+  const m = useMenu();
+  const n = filterCount(filters);
+  const uploads = filters.collection === 'uploads';
+  const year = (v: string) => v.replace(/\D/g, '').slice(0, 4);
+
   return (
-    <div className="sh-tool" ref={box}>
-      <button type="button" className={`sh-tool-btn${n ? ' is-on' : ''}`} onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open} aria-label="More filters" title="More filters">
+    <div className="sh-pop-wrap" ref={m.ref}>
+      <button type="button" className={`sh-tool${n ? ' is-on' : ''}`} onClick={m.toggle} aria-haspopup="dialog" aria-expanded={m.open}>
         <Icon name="filter" />
-        {n > 0 && <b className="sh-tool-n">{n}</b>}
+        Filter
+        {n > 0 && <span className="sh-tool-n">{n}</span>}
       </button>
-      {open && (
-        <div className="umenu-pop sh-filter-pop" role="dialog" aria-label="More filters">
-          <span className="sh-pop-h">Reading status</span>
-          <div className="sh-pop-seg">
-            <button type="button" aria-pressed={!filters.status} onClick={() => onChange({ status: '' })}>
-              Any
-            </button>
-            {READING_STATUSES.map((s) => (
-              <button key={s} type="button" aria-pressed={filters.status === s} onClick={() => onChange({ status: s })}>
-                {STATUS_LABELS[s]}
+      {m.open && (
+        <div className="sh-pop is-right sh-filter-pop" role="dialog" aria-label="Filters">
+          {uploads ? (
+            <>
+              <div className="sh-mh">Kind</div>
+              <Check on={filters.matched === 'no'} label="Your documents" onClick={() => onChange({ matched: filters.matched === 'no' ? '' : 'no' })} />
+              <Check on={filters.matched === 'yes'} label="Matched to a paper" onClick={() => onChange({ matched: filters.matched === 'yes' ? '' : 'yes' })} />
+              <Check on={filters.wip} label="In progress" onClick={() => onChange({ wip: !filters.wip })} />
+            </>
+          ) : (
+            <>
+              <div className="sh-mh">Access</div>
+              <Check on={filters.oa} label="Open access" onClick={() => onChange({ oa: !filters.oa })} />
+              <Check on={filters.pdf} label="Has your PDF" onClick={() => onChange({ pdf: !filters.pdf })} />
+              <div className="sh-mh">Published</div>
+              <div className="sh-years">
+                From
+                <input inputMode="numeric" maxLength={4} placeholder="year" value={filters.from} onChange={(e) => onChange({ from: year(e.target.value) })} aria-label="From year" />
+                to
+                <input inputMode="numeric" maxLength={4} placeholder="year" value={filters.to} onChange={(e) => onChange({ to: year(e.target.value) })} aria-label="To year" />
+              </div>
+              <button
+                type="button"
+                className={`sh-mi${filters.from === SINCE && !filters.to ? ' is-on' : ''}`}
+                onClick={() => onChange(filters.from === SINCE && !filters.to ? { from: '' } : { from: SINCE, to: '' })}
+              >
+                <Icon name="clock" />
+                Since {SINCE}
               </button>
-            ))}
-          </div>
-          <span className="sh-pop-h">Year</span>
-          <div className="sh-pop-years">
-            <input className="input" inputMode="numeric" maxLength={4} placeholder="From" value={filters.from} onChange={(e) => onChange({ from: e.target.value.replace(/\D/g, '') })} aria-label="From year" />
-            <span>–</span>
-            <input className="input" inputMode="numeric" maxLength={4} placeholder="To" value={filters.to} onChange={(e) => onChange({ to: e.target.value.replace(/\D/g, '') })} aria-label="To year" />
-          </div>
-          {n > 0 && (
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange({ status: '', from: '', to: '' })}>
-              Clear these filters
-            </button>
+              <div className="sh-mh">Flags</div>
+              <Check on={filters.retracted} label="Retracted only" onClick={() => onChange({ retracted: !filters.retracted })} />
+            </>
           )}
         </div>
       )}
     </div>
+  );
+}
+
+function Check({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
+  return (
+    <button type="button" role="menuitemcheckbox" aria-checked={on} className="sh-mi" onClick={onClick}>
+      <span className={`sh-check${on ? ' is-on' : ''}`}>{on && <Icon name="check" />}</span>
+      {label}
+    </button>
   );
 }

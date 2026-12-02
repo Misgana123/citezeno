@@ -23,7 +23,7 @@ export async function enrichPapers(papers: Paper[], enrichers: PaperEnricher[], 
     try {
       found = await e.lookup(wanting.map((p) => p.doi as string));
     } catch (err) {
-      console.warn(`[citezeno] papers: filling details with ${e.name} failed`, (err as Error)?.message ?? err);
+      console.warn(`[citexiv] papers: filling details with ${e.name} failed`, (err as Error)?.message ?? err);
       continue;
     }
     let n = 0;

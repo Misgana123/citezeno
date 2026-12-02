@@ -148,8 +148,8 @@ export async function buildPptx(input: { title?: string; author?: string; slides
   };
   pptx.layout = 'LAYOUT_WIDE';
   pptx.title = input.title ?? '';
-  pptx.author = input.author ?? 'Citezeno';
-  pptx.company = 'Citezeno';
+  pptx.author = input.author ?? 'Citexiv';
+  pptx.company = 'Citexiv';
 
   for (const s of input.slides) {
     const slide = pptx.addSlide();

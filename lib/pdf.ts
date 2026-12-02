@@ -279,7 +279,7 @@ export async function buildPdf(model: DocModel, o: DocOptions): Promise<Uint8Arr
   obj(1, `<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /DisplayDocTitle true >> >>`);
   obj(2, `<< /Type /Pages /Kids [${pageNums.map((n) => `${n} 0 R`).join(' ')}] /Count ${pageNums.length} >>`);
   FONTS.forEach((f, i) => obj(3 + i, `<< /Type /Font /Subtype /Type1 /BaseFont /${f} /Encoding /WinAnsiEncoding >>`));
-  obj(7, `<< /Title ${utf16Hex(o.title || 'Manuscript')} /Author ${utf16Hex(o.author || '')} /Producer (Citezeno) /Creator (Citezeno) >>`);
+  obj(7, `<< /Title ${utf16Hex(o.title || 'Manuscript')} /Author ${utf16Hex(o.author || '')} /Producer (Citexiv) /Creator (Citexiv) >>`);
 
   for (let i = 0; i < pages.length; i++) {
     const p = pages[i];

@@ -75,7 +75,7 @@ function RunModeMenu({ mode, setMode }: { mode: ClaimMode; setMode: (m: ClaimMod
     };
   }, [open]);
   const opts: { id: ClaimMode; label: string; hint: string }[] = [
-    { id: 'auto', label: 'Let Citezeno choose', hint: 'Default. Traces your strongest claims.' },
+    { id: 'auto', label: 'Let Citexiv choose', hint: 'Default. Traces your strongest claims.' },
     { id: 'pick', label: 'I’ll pick sentences', hint: 'Click sentences in your draft, then trace only those.' },
   ];
   return (
@@ -244,7 +244,7 @@ export function Studio() {
   const deferred = useDeferredValue(draft);
   const analysis = useMemo(() => (deferred.trim() ? analyse(deferred) : null), [deferred]);
 
-  /* which sentences get traced: chosen by Citezeno (as always) or picked by the user.
+  /* which sentences get traced: chosen by Citexiv (as always) or picked by the user.
      Picks are kept by sentence text, so they survive edits elsewhere in the draft. */
   const [claimMode, setClaimMode] = usePersistent<ClaimMode>('claim-mode', 'auto');
   const [picks, setPicks] = useState<string[]>([]);
@@ -731,7 +731,7 @@ export function Studio() {
     </button>
   ) : (
     <div className={`at-run-group${picking ? ' is-pick' : ''}`}>
-      <button className="at-run" onClick={run} title={picking ? 'Trace only the sentences you picked' : 'Let Citezeno choose the claims to trace'}>
+      <button className="at-run" onClick={run} title={picking ? 'Trace only the sentences you picked' : 'Let Citexiv choose the claims to trace'}>
         <Icon name="search" /> <span className="at-run-lbl">{picking ? 'Trace selected' : 'Trace all claims'}</span>
         {cost > 0 && <span className="at-run-cost">{cost} credit{cost === 1 ? '' : 's'}</span>}
         <span className="kbd">Ctrl ↵</span>

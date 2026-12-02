@@ -65,9 +65,9 @@ describe('code sandbox (E2B)', () => {
 
   it('passes on the code’s own error, cuts the internet when told, and uses a custom template', async () => {
     const sdk = fakeSdk({ error: true });
-    const box = createE2b({ E2B_API_KEY: 'k', CODE_SANDBOX_INTERNET: 'off', E2B_TEMPLATE: 'citezeno-office' }, ungated, async () => sdk.api)!;
+    const box = createE2b({ E2B_API_KEY: 'k', CODE_SANDBOX_INTERNET: 'off', E2B_TEMPLATE: 'citexiv-office' }, ungated, async () => sdk.api)!;
     expect((await box.run({ ...req, sessionId: null })).error).toEqual({ name: 'ValueError', message: 'bad', traceback: 'Traceback…' });
-    expect(sdk.created[0]).toMatchObject({ allowInternetAccess: false, template: 'citezeno-office' });
+    expect(sdk.created[0]).toMatchObject({ allowInternetAccess: false, template: 'citexiv-office' });
   });
 
   it('keeps files inside the work folder', () => {

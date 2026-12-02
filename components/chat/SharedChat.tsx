@@ -70,7 +70,7 @@ export function SharedChat({ chat }: { chat: SharedChatData }) {
       </div>
 
       <footer className="ch-shared-foot">
-        <p>This is a copy of a chat with the Citezeno research assistant. Answers come only from real papers; check important claims against the source.</p>
+        <p>This is a copy of a chat with the Citexiv research assistant. Answers come only from real papers; check important claims against the source.</p>
         <Link className="btn btn-sm btn-thread" href="/app/chat">
           Ask your own question
         </Link>

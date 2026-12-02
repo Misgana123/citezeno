@@ -210,6 +210,9 @@ function fromCrossref(it: any): Source {
     doi: it.DOI || '',
     url: it.DOI ? `https://doi.org/${it.DOI}` : it.URL,
     isbn: (it.ISBN || [])[0] || '',
+    edition: it['edition-number'] || undefined,
+    institution: (it.institution || [])[0]?.name || undefined,
+    number: it.number || undefined,
     citedBy: it['is-referenced-by-count'] || 0,
     abstract: stripTags(it.abstract || ''),
     oa: false,
@@ -331,6 +334,29 @@ export async function openlibraryISBN(isbn: string) {
   const s = fromOpenLibrary(data.docs[0]);
   s.isbn = isbn;
   return s;
+}
+
+/* One edition's details by ISBN: the publisher, place and date of that very
+   edition. (The search index behind openlibraryISBN mixes every edition of the
+   work, so its first publisher can be a translation's.) */
+export async function openlibraryEdition(isbn: string): Promise<Source | null> {
+  isbn = isbn.replace(/[^0-9Xx]/g, '');
+  const data = await getJSON(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);
+  const e = data && data[`ISBN:${isbn}`];
+  if (!e) return null;
+  return {
+    provider: 'Open Library',
+    providerId: e.key,
+    type: 'book',
+    title: e.title + (e.subtitle ? `: ${e.subtitle}` : ''),
+    authors: (e.authors || []).slice(0, 12).map((a: any) => parseName(a.name)).filter(Boolean),
+    year: Number((String(e.publish_date || '').match(/\d{4}/) || [])[0]) || null,
+    publisher: (e.publishers || [])[0]?.name || '',
+    place: (e.publish_places || [])[0]?.name || '',
+    isbn,
+    url: e.url || `https://openlibrary.org${e.key}`,
+    oa: false,
+  };
 }
 
 /* ---------- Wikipedia ---------- */

@@ -67,7 +67,7 @@ const width = (c: Cell): number => (c == null ? 0 : typeof c === 'object' ? ('da
 export async function buildXlsx(input: { sheets: Sheet[]; pictures: Map<string, LoadedPicture> }): Promise<Uint8Array> {
   const ExcelJS = ((await import('exceljs')) as unknown as { default?: typeof import('exceljs') }).default ?? (await import('exceljs'));
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Citezeno';
+  wb.creator = 'Citexiv';
   wb.created = new Date();
   for (const s of input.sheets) {
     const ws = wb.addWorksheet(s.name, { views: s.headers?.length ? [{ state: 'frozen', ySplit: 1 }] : [] });

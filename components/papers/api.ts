@@ -23,7 +23,7 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
     res = await fetch(url, { signal, headers: { accept: 'application/json' }, cache: 'no-store' });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
-    throw new PapersApiError('network', 'Could not reach Citezeno. Check your connection and try again.');
+    throw new PapersApiError('network', 'Could not reach Citexiv. Check your connection and try again.');
   }
   const body = (await res.json().catch(() => null)) as { error?: string; code?: ApiErrorCode; resetsAt?: string } | null;
   if (!res.ok) {

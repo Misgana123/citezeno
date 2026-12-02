@@ -29,7 +29,7 @@ export function PurchaseWatcher({ startTotal }: { startTotal: number }) {
       <h1>{arrived ? 'Credits added' : 'Payment received'}</h1>
       <p className="sub">
         {arrived
-          ? `You now have ${b!.total.toLocaleString()} credits. Thanks for supporting Citezeno.`
+          ? `You now have ${b!.total.toLocaleString()} credits. Thanks for supporting Citexiv.`
           : tries > 20
             ? 'Your credits are taking longer than usual. They’ll appear in your balance shortly. A receipt is on its way by email.'
             : 'Adding the credits to your account. This usually takes a few seconds…'}

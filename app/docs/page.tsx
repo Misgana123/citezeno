@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/seo';
 import './docs.css';
 
 export const metadata = pageMeta({
-  title: 'Docs: guides for every Citezeno tool',
+  title: 'Docs: guides for every Citexiv tool',
   description: 'Guides, how-tos and answers for the research assistant, deep research, the paper reader, Shelf and the citation studio.',
   path: '/docs',
 });
@@ -22,7 +22,7 @@ export default function DocsHome() {
         <header className="dh-hero">
           <span className="kicker">Documentation</span>
           <h1>
-            Learn Citezeno, <em>page by page.</em>
+            Learn Citexiv, <em>page by page.</em>
           </h1>
           <p>Guides, how-tos and answers for every tool, from your first question to a finished, cited draft.</p>
           <SearchTrigger className="dh-search">

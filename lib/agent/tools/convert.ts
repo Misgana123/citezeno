@@ -7,7 +7,7 @@ import { defineTool } from './types';
 /* Converting a file to another format. Markdown and plain text become Word or
    PDF on our server (the document builders). Office files go through
    LibreOffice or pandoc in the chat's sandbox, which needs the office template
-   (e2b/citezeno-office.Dockerfile, E2B_TEMPLATE). */
+   (e2b/citexiv-office.Dockerfile, E2B_TEMPLATE). */
 
 export const CONVERT_TO = ['pdf', 'docx', 'odt', 'xlsx', 'csv', 'pptx', 'html', 'md', 'txt'] as const;
 type Target = (typeof CONVERT_TO)[number];
@@ -32,7 +32,7 @@ const FAMILY: Record<string, 'text' | 'sheet' | 'slides'> = {
 };
 const TARGETS: Record<'text' | 'sheet' | 'slides', Target[]> = { text: ['pdf', 'docx', 'odt', 'html', 'md', 'txt'], sheet: ['pdf', 'xlsx', 'csv', 'html'], slides: ['pdf', 'pptx'] };
 const CONVERT_TIMEOUT_S = 35;
-const MISSING = 'CITEZENO_MISSING_TOOL';
+const MISSING = 'CITEXIV_MISSING_TOOL';
 
 type Source = { name: string; ext: string; bytes: Uint8Array; /* the text the user's browser read out of an attached file */ textOnly: boolean };
 

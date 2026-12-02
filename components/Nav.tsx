@@ -7,7 +7,7 @@ import { Icon, LogoMark } from './Icon';
 import { useSession } from '@/lib/auth-client';
 
 const LINKS = [
-  { href: '/#deep', label: 'Deep research' },
+  { href: '/deep-research', label: 'Deep research' },
   { href: '/#method', label: 'How it works' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/docs', label: 'Docs' },
@@ -60,9 +60,9 @@ export function Nav({ onBlue = false }: { onBlue?: boolean }) {
   return (
     <header className={`nav${onBlue ? ' on-blue' : ''}${dark ? ' is-glass' : ''}${scrolled ? ' scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="nav-pill">
-        <Link className="brand" href="/" aria-label="Citezeno home">
+        <Link className="brand" href="/" aria-label="Citexiv home">
           <LogoMark />
-          Citezeno
+          Citexiv
         </Link>
         <nav className="nav-links" aria-label="Main">
           {LINKS.map((l) => (
@@ -82,7 +82,7 @@ export function Nav({ onBlue = false }: { onBlue?: boolean }) {
           {!isPending && (
             <Link className="btn btn-thread nav-cta" href={signedIn ? '/app/chat' : '/sign-up'}>
               <span className="nav-cta-long">{signedIn ? 'Open the app' : 'Get started'}</span>
-              <span className="nav-cta-short">{signedIn ? 'Open app' : 'Start'}</span>
+              <span className="nav-cta-short">{signedIn ? 'Open app' : 'Sign up'}</span>
               <Icon name="arrow" />
             </Link>
           )}
@@ -106,7 +106,7 @@ export function Nav({ onBlue = false }: { onBlue?: boolean }) {
 }
 
 const FOOT_COLS: [string, [string, string][]][] = [
-  ['Product', [['/app/chat', 'Research assistant'], ['/#deep', 'Deep research'], ['/app/papers', 'Find papers'], ['/app/read', 'Reader'], ['/app/shelf', 'Shelf'], ['/app/citation', 'Citation studio'], ['/pricing', 'Pricing']]],
+  ['Product', [['/research-assistant', 'Research assistant'], ['/deep-research', 'Deep research'], ['/paper-search', 'Paper search'], ['/chat-with-pdf', 'Chat with PDF'], ['/literature-review', 'Literature review'], ['/tools', 'Free citation tools'], ['/pricing', 'Pricing']]],
   [
     'Citation guides',
     [
@@ -114,7 +114,7 @@ const FOOT_COLS: [string, [string, string][]][] = [
       ['/styles/ama', 'AMA'], ['/styles/asa', 'ASA'], ['/styles/acs', 'ACS'], ['/styles/cse', 'CSE'], ['/styles/turabian', 'Turabian'], ['/styles', 'All 12 styles'],
     ],
   ],
-  ['Company', [['/docs', 'Docs'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']]],
+  ['Company', [['/about', 'About'], ['/guides', 'Guides'], ['/compare', 'Compare'], ['/docs', 'Docs'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']]],
 ];
 
 /* "Signature": a short promise, three link columns, the data credit and a
@@ -148,11 +148,11 @@ export function Footer() {
             <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a> and the open web. Check every source
             before you rely on it.
           </p>
-          <span>© {new Date().getFullYear()} Citezeno</span>
+          <span>© {new Date().getFullYear()} Citexiv</span>
         </div>
       </div>
       <div className="foot-word" aria-hidden="true">
-        Citezeno<span>.</span>
+        Citexiv<span>.</span>
       </div>
     </footer>
   );

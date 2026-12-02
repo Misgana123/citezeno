@@ -1,5 +1,5 @@
 /* Shelf (Keep Papers): each user's personal library of papers.
-   Every paper uses the Citezeno Paper format from Find Papers. Papers from a
+   Every paper uses the Citexiv Paper format from Find Papers. Papers from a
    paper provider are one shared record reused by everyone who saves them;
    papers added by hand, or imported without a match, are private to one user. */
 import type { Paper } from '@/lib/papers/types';
@@ -18,7 +18,7 @@ export type AddedVia = (typeof ADDED_VIA)[number];
 
 /* The shelf's two collections: "uploads" holds what the user brought a PDF
    for (matched to a known paper or kept as their own document); "library"
-   holds everything Citezeno found (search, DOI, link, title, imports, by hand).
+   holds everything Citexiv found (search, DOI, link, title, imports, by hand).
    An entry stays where it was added: attaching a PDF later doesn't move it. */
 export const COLLECTIONS = ['library', 'uploads'] as const;
 export type Collection = (typeof COLLECTIONS)[number];
@@ -49,6 +49,7 @@ export type ShelfItem = {
 export type PdfTextStatus = 'pending' | 'done' | 'none' | 'failed';
 export type ShelfPdf = { id: string; fileName: string; sizeBytes: number; pageCount: number | null; textStatus: PdfTextStatus };
 
-export type Project = { id: string; name: string; createdAt: string; count: number };
+/* updatedAt: when a paper last joined it (or when it was created) */
+export type Project = { id: string; name: string; createdAt: string; updatedAt: string; count: number };
 export type Folder = { id: string; projectId: string; name: string; createdAt: string; count: number };
 export type Tag = { id: string; name: string; color: string | null; count: number };

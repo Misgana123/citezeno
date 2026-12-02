@@ -6,7 +6,7 @@ import { uploadPdf } from '../shelf/pdf/upload';
 import { markSaved } from '../shelf/saved-store';
 import type { ReaderData } from './api';
 
-/* The reader's paper in the Citezeno Paper format (what the shelf saves). */
+/* The reader's paper in the Citexiv Paper format (what the shelf saves). */
 export const asPaper = (p: ReaderData['paper']): Paper => ({ ...p, provider: p.provider ?? '', topics: [], referenceIds: [] });
 
 /* Make sure the paper is on the user's shelf; its item ID. */

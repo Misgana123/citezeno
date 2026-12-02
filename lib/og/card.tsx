@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { MARK_LIGHT, MARK_PATH } from '@/lib/brand';
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -13,12 +14,10 @@ export function ogCard(o: { kicker: string; title: string; sample?: string }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          <svg width="56" height="56" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="9" fill="#0b2645" stroke="rgba(233,241,246,.35)" />
-            <path d="M21.5 10.2A8 8 0 1 0 21.5 21.8" fill="none" stroke="#e9f1f6" strokeWidth="2.8" strokeLinecap="round" />
-            <circle cx="24.2" cy="13.6" r="2.4" fill="#e2a01b" />
+          <svg width="56" height="56" viewBox="-50 -50 100 100">
+            <path d={MARK_PATH} fill={MARK_LIGHT} />
           </svg>
-          <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: -1 }}>Citezeno</span>
+          <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: -1 }}>Citexiv</span>
           <span style={{ marginLeft: 'auto', fontSize: 24, color: '#a9c3d6' }}>{o.kicker}</span>
         </div>
         <div style={{ display: 'flex', fontSize: o.title.length > 60 ? 60 : 72, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2, maxWidth: 1000 }}>{o.title}</div>

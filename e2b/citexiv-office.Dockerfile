@@ -3,8 +3,8 @@
 # pandoc, and fonts for many scripts (Noto, including Ethiopic, Arabic, CJK).
 #
 # Build it with the E2B CLI (see e2b.dev/docs for the current command), e.g.
-#   e2b template build --name citezeno-office --dockerfile e2b/citezeno-office.Dockerfile
-# then set E2B_TEMPLATE=citezeno-office. run_python uses the same template.
+#   e2b template build --name citexiv-office --dockerfile e2b/citexiv-office.Dockerfile
+# then set E2B_TEMPLATE=citexiv-office. run_python uses the same template.
 FROM e2bdev/code-interpreter:latest
 
 RUN apt-get update \

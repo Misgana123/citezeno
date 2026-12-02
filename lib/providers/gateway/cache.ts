@@ -42,7 +42,7 @@ export const withCache =
         }
         throw e;
       }
-      await store.set(key, res.body, info.cacheTtlS, staleS).catch((e) => console.warn(`[citezeno] ${policy.provider}: cache write failed`, e));
+      await store.set(key, res.body, info.cacheTtlS, staleS).catch((e) => console.warn(`[citexiv] ${policy.provider}: cache write failed`, e));
       return res;
     },
   });

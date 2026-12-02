@@ -7,7 +7,7 @@ import type { SpendAlert } from './budget';
 export async function sendSpendAlert(a: SpendAlert) {
   const what = a.kind === 'cap' ? 'reached the daily cap — calls are paused until midnight UTC' : 'passed the daily alert level';
   const line = `${a.label} spending ${what}: $${a.spentUsd.toFixed(4)} of $${a.limitUsd} on ${a.day}.`;
-  console.warn(`[citezeno] ${a.provider}: ${line}`);
+  console.warn(`[citexiv] ${a.provider}: ${line}`);
   const to = (process.env.ADMIN_EMAILS || '')
     .split(',')
     .map((s) => s.trim())
@@ -16,11 +16,11 @@ export async function sendSpendAlert(a: SpendAlert) {
   try {
     await sendEmail({
       to,
-      subject: a.kind === 'cap' ? `Citezeno: ${a.label} calls paused (daily cap reached)` : `Citezeno: ${a.label} spending alert`,
+      subject: a.kind === 'cap' ? `Citexiv: ${a.label} calls paused (daily cap reached)` : `Citexiv: ${a.label} spending alert`,
       text: `${line}\n\nChange the limits with ${a.configHint}.`,
       html: `<p>${line}</p><p>Change the limits with ${a.configHint}.</p>`,
     });
   } catch (e) {
-    console.error(`[citezeno] ${a.provider}: spending alert email failed`, e);
+    console.error(`[citexiv] ${a.provider}: spending alert email failed`, e);
   }
 }

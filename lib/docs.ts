@@ -51,7 +51,7 @@ export const DOC_CATEGORIES: DocCategory[] = [
   { key: 'account', title: 'Account & plans', icon: 'user', blurb: 'Your account, security and what each plan includes.' },
 ];
 
-const UPDATED = '2026-11-27';
+const UPDATED = '2026-12-01';
 const a = (slug: string, category: string, title: string, summary: string, minutes: number, blocks: DocBlock[], extra: Partial<DocArticle> = {}): DocArticle => ({
   slug,
   category,
@@ -66,8 +66,8 @@ const a = (slug: string, category: string, title: string, summary: string, minut
 /* in reading order: the sidebar, prev/next and the topic counts all follow it */
 export const DOC_ARTICLES: DocArticle[] = [
   /* ---------------- getting started ---------------- */
-  a('welcome', 'getting-started', 'Welcome to Citezeno', 'What Citezeno does, and where each tool lives.', 2, [
-    { type: 'p', text: 'Citezeno is a research platform built around one rule: every answer comes from sources that exist. You ask, it searches real papers and the open web, reads them, and answers with numbered references you can open and check.' },
+  a('welcome', 'getting-started', 'Welcome to Citexiv', 'What Citexiv does, and where each tool lives.', 2, [
+    { type: 'p', text: 'Citexiv is a research platform built around one rule: every answer comes from sources that exist. You ask, it searches real papers and the open web, reads them, and answers with numbered references you can open and check.' },
     { type: 'h2', text: 'The tools' },
     {
       type: 'table',
@@ -83,7 +83,7 @@ export const DOC_ARTICLES: DocArticle[] = [
     },
     { type: 'h2', text: 'How the docs are organised' },
     { type: 'p', text: 'Start with **Getting started**, then open the topic for the tool you’re using. Press `Ctrl K` (or `⌘ K` on a Mac) on any docs page to search every guide.' },
-    { type: 'callout', tone: 'note', title: 'Check before you cite', text: 'Citezeno only cites sources it found, but you are still the author. Open the source and check that it says what you claim before you use it.' },
+    { type: 'callout', tone: 'note', title: 'Check before you cite', text: 'Citexiv only cites sources it found, but you are still the author. Open the source and check that it says what you claim before you use it.' },
   ]),
   a('create-an-account', 'getting-started', 'Create an account', 'Sign up, confirm your email and sign in.', 2, [
     { type: 'h2', text: 'Sign up' },
@@ -285,7 +285,7 @@ export const DOC_ARTICLES: DocArticle[] = [
     },
     { type: 'p', text: 'Sort results by **Best match**, **Most cited** or **Newest**.' },
     { type: 'h2', text: 'Browse' },
-    { type: 'p', text: 'With nothing typed, Explore shows **Trending** (papers Citezeno readers viewed most in the last 7 days), **Most cited**, **Newest** and **Free to read**. Subject chips narrow it to a field.' },
+    { type: 'p', text: 'With nothing typed, Explore shows **Trending** (papers Citexiv readers viewed most in the last 7 days), **Most cited**, **Newest** and **Free to read**. Subject chips narrow it to a field.' },
     { type: 'h2', text: 'Filters' },
     { type: 'list', items: ['**Type**: article, review, preprint, book chapter, dataset and more.', '**Published**: a year range.', '**Access**: open access only, has a free PDF, has an abstract.', '**Citations**: 10+, 100+ or 1,000+.', '**Language**, under more filters.'] },
     { type: 'h2', text: 'Preview and save' },
@@ -336,7 +336,7 @@ export const DOC_ARTICLES: DocArticle[] = [
 
   /* ---------------- shelf ---------------- */
   a('shelf-basics', 'shelf', 'Organise a literature review on your shelf', 'Projects, folders, tags, reading status and notes.', 4, [
-    { type: 'p', text: '[My shelf](/app/shelf) holds everything you save. It has two views: **Library** for papers Citezeno found, and **My uploads** for your own files.' },
+    { type: 'p', text: '[My shelf](/app/shelf) holds everything you save. It has two views: **Library** for papers Citexiv found, and **My uploads** for your own files.' },
     { type: 'h2', text: 'Organise' },
     {
       type: 'table',
@@ -404,7 +404,7 @@ export const DOC_ARTICLES: DocArticle[] = [
     {
       type: 'steps',
       items: [
-        { title: 'Choose what to trace', text: 'Use the arrow beside the main button: **Let Citezeno choose** traces your strongest claims, **I’ll pick sentences** lets you choose.' },
+        { title: 'Choose what to trace', text: 'Use the arrow beside the main button: **Let Citexiv choose** traces your strongest claims, **I’ll pick sentences** lets you choose.' },
         { title: 'Run it', text: 'Choose **Trace all claims** (or **Trace selected**), or press `Ctrl Enter`. Up to 40 sentences at a time.' },
         { title: 'Review the sources', text: 'Results open with your manuscript, references and each source’s match.' },
       ],
@@ -558,7 +558,7 @@ export const DOC_ARTICLES: DocArticle[] = [
     { type: 'callout', tone: 'note', title: 'Invitations', text: 'Email invitations work once, for that address, for 7 days. The share link works for anyone until you turn it off, and joins them as a member while seats are free.' },
   ]),
   a('skills', 'account', 'Skills for the assistant', 'Ready-made ways of working (a literature review, a citation check) and your own instructions.', 2, [
-    { type: 'p', text: 'A skill is a set of instructions the assistant follows for one message, like “write a literature review” or “check my citations”. Citezeno makes some; you can write your own, such as your lab’s citation style.' },
+    { type: 'p', text: 'A skill is a set of instructions the assistant follows for one message, like “write a literature review” or “check my citations”. Citexiv makes some; you can write your own, such as your lab’s citation style.' },
     {
       type: 'steps',
       items: [
@@ -579,7 +579,7 @@ export const DOC_FEATURED = 'shelf-basics';
 /* the help strip; a link without an href shows as "coming soon" */
 export const DOC_HELP: { icon: IconName; title: string; text: string; link: string; href?: string }[] = [
   { icon: 'mail', title: 'Talk to a person', text: 'Can’t find it here? Write to us and a person will reply.', link: 'Contact us', href: '/contact' },
-  { icon: 'pencil', title: 'What’s new', text: 'Every change to Citezeno, newest first.', link: 'Read the changelog' },
+  { icon: 'pencil', title: 'What’s new', text: 'Every change to Citexiv, newest first.', link: 'Read the changelog' },
   { icon: 'pulse', title: 'System status', text: 'Check whether search and the assistant are running.', link: 'See status' },
 ];
 

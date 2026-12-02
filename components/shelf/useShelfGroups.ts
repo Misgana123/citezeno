@@ -9,7 +9,8 @@ import { shelfFetch } from './api';
 /* The user's projects, folders, tags and totals, for the sidebar and pickers,
    with the calls that change them. Every change reloads the lot (they are small). */
 
-export type Groups = { projects: Project[]; folders: Folder[]; tags: Tag[]; counts: ShelfCounts & { duplicates: number } };
+/* access: on a lab's shelf, the projects a guest may see (and whether they may edit them) */
+export type Groups = { projects: Project[]; folders: Folder[]; tags: Tag[]; counts: ShelfCounts & { duplicates: number }; access?: Record<string, 'view' | 'edit'> };
 
 const EMPTY: Groups = { projects: [], folders: [], tags: [], counts: { all: 0, library: 0, uploads: 0, unsorted: 0, retracted: 0, duplicates: 0 } };
 

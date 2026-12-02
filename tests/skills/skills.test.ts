@@ -51,10 +51,10 @@ describe.skipIf(!TEST_DB_URL)('skills (postgres)', () => {
   });
   afterAll(async () => t?.close());
 
-  it('adds Citezeno’s skills once, and lists them with Discover', async () => {
+  it('adds Citexiv’s skills once, and lists them with Discover', async () => {
     const user = await t.addUser();
     const a = await addBuiltin(t.pool, user, 'literature-review');
-    expect(a).toMatchObject({ name: 'literature-review', by: 'citezeno', enabled: true });
+    expect(a).toMatchObject({ name: 'literature-review', by: 'citexiv', enabled: true });
     expect(a.instructions).toBeUndefined();
     await addBuiltin(t.pool, user, 'literature-review');
     const cat = await skillCatalog(t.pool, user);

@@ -17,7 +17,7 @@ type Filter = 'all' | 'on' | 'off';
 
 const FILTERS: [Filter, string][] = [
   ['all', 'All skills'],
-  ['on', 'By Citezeno'],
+  ['on', 'By Citexiv'],
   ['off', 'Made by you'],
 ];
 
@@ -197,7 +197,7 @@ function SkillsDiscover({ listings, filter, matches, onOpen }: { listings: { slu
                   {l.slug} <Icon name="verified" className="st-ver" />
                 </h5>
                 <p>{l.description}</p>
-                <div className="st-by">by Citezeno · {l.category}</div>
+                <div className="st-by">by Citexiv · {l.category}</div>
               </div>
               <Corner done={l.added} label={l.added ? 'Added' : `Add ${l.slug}`} onAdd={() => add(l.slug)} />
             </div>
@@ -212,7 +212,7 @@ function SkillsDiscover({ listings, filter, matches, onOpen }: { listings: { slu
 
 function SkillsYours({ skills, filter, matches, onOpen, onBrowse, onWrite }: { skills: Skill[]; filter: Filter; matches: Matches; onOpen(id: string): void; onBrowse(): void; onWrite(): void }) {
   const found = skills.filter((s) => matches(s.name, s.description));
-  const added = filter === 'off' ? [] : found.filter((s) => s.by === 'citezeno');
+  const added = filter === 'off' ? [] : found.filter((s) => s.by === 'citexiv');
   const own = filter === 'on' ? [] : found.filter((s) => s.by === 'you');
   const lab = filter === 'on' ? [] : found.filter((s) => s.by === 'lab');
   const toggle = async (s: Skill) => {
@@ -232,7 +232,7 @@ function SkillsYours({ skills, filter, matches, onOpen, onBrowse, onWrite }: { s
         <h5>{s.name}</h5>
         <p>{s.description || 'Your own instructions'}</p>
         <div className="st-by">
-          {s.by === 'you' ? 'by you' : s.by === 'lab' ? 'shared by your lab' : 'by Citezeno'}
+          {s.by === 'you' ? 'by you' : s.by === 'lab' ? 'shared by your lab' : 'by Citexiv'}
           {s.uses ? ` · used in ${s.uses} message${s.uses === 1 ? '' : 's'}` : ''}
         </div>
       </div>
@@ -263,7 +263,7 @@ function SkillsYours({ skills, filter, matches, onOpen, onBrowse, onWrite }: { s
             <div className="st-cards">{added.map(card)}</div>
           ) : (
             <div className="st-empty">
-              No Citezeno skills added yet.
+              No Citexiv skills added yet.
               <button type="button" onClick={onBrowse}>
                 Browse skills
               </button>

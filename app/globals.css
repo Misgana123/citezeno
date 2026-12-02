@@ -1,5 +1,5 @@
 /* =====================================================================
-   Citezeno — cyanotype archive design system
+   Citexiv — cyanotype archive design system
    Ground: cool rag paper. Field: Prussian cyanotype blue.
    Thread: saffron, the colour of the line that ties a claim to its source.
    ===================================================================== */
@@ -10,8 +10,9 @@
   --sheet: #fafbf8;
   --card: #f3f6f4;
   --ink: #13213a;
+  --mark: #14273e;
   --ink-2: #44526a;
-  --ink-3: #75819a;
+  --ink-3: #5f6a81; /* 4.5:1 or more on ground, sheet and card */
   --rule: #cbd3d5;
   --rule-2: #dbe1e1;
   --prussian: #133a63;
@@ -48,8 +49,9 @@
   --sheet: #102740;
   --card: #0f233a;
   --ink: #e4ecf2;
+  --mark: #e9f1f6;
   --ink-2: #a9b8c8;
-  --ink-3: #7489a0;
+  --ink-3: #7b8fa5; /* 4.5:1 or more on ground, sheet and card */
   --rule: #213b57;
   --rule-2: #1a3149;
   --prussian: #0f3156;
@@ -158,6 +160,9 @@ img, svg { display: block; }
 .nav.on-blue.scrolled { color: var(--on-prussian); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18.5px; letter-spacing: -0.03em; color: inherit; }
 .brand-mark { width: 30px; height: 30px; }
+/* the logo mark: its navy on light surfaces, the light ink on dark ones */
+.logo-mark { flex: none; color: var(--mark); }
+.nav.is-glass .logo-mark, .nav.on-blue.scrolled .logo-mark { color: inherit; }
 .nav .brand { margin-right: auto; }
 .nav-links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
 .nav-links a { position: relative; text-decoration: none; font-size: 14.5px; font-weight: 550; padding: 8px 14px; border-radius: 999px; color: inherit; opacity: 0.76; transition: opacity 0.2s, background 0.2s; }
@@ -228,6 +233,10 @@ img, svg { display: block; }
 .hero .rise { animation: heroRise 0.8s var(--ease) both; }
 .hero .rise:nth-child(2) { animation-delay: 0.08s; } .hero .rise:nth-child(3) { animation-delay: 0.16s; } .hero .rise:nth-child(4) { animation-delay: 0.24s; } .hero .rise:nth-child(5) { animation-delay: 0.3s; }
 @keyframes heroRise { from { opacity: 0; transform: translateY(14px); } }
+/* the headline and intro are the page's largest text: they rise without fading in,
+   so the browser counts them as painted from the first frame (LCP) */
+.hero h1.rise, .hero .lede.rise { animation-name: heroLift; }
+@keyframes heroLift { from { transform: translateY(14px); } }
 
 /* the product, peeking up from the bottom of the hero */
 .hero-stage { position: relative; max-width: 1080px; margin: 64px auto 0; perspective: 1600px; }
@@ -523,7 +532,6 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .palette-item[aria-selected='true'] svg { color: var(--ink); }
 .palette-empty { padding: 28px; text-align: center; color: var(--ink-3); font-size: 14.5px; }
 .palette-foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--rule-2); font-size: 12.5px; color: var(--ink-3); }
-.nav.is-glass .brand-mark rect { stroke: rgba(233, 241, 246, 0.35); stroke-width: 1.5; }
 
 /* ---------- search (Ctrl K) ---------- */
 .sd-overlay { place-items: center; padding: 16px; background: rgba(8, 24, 44, 0.38); }

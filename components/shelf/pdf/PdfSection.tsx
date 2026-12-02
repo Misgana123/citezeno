@@ -10,7 +10,7 @@ import { toast } from '../../toast';
 import { shelfFetch, shelfSpace } from '../api';
 import { fileSize, pdfHref, uploadPdf } from './upload';
 
-/* The drawer's PDF section: the paper's PDFs (download, delete) and "Attach a PDF". */
+/* The drawer's PDF section: the paper's PDFs (read, download, delete) and "Attach your PDF". */
 export function PdfSection({ item, onChange }: { item: ShelfItem; onChange: (item: ShelfItem) => void }) {
   const [status, setStatus] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -45,34 +45,26 @@ export function PdfSection({ item, onChange }: { item: ShelfItem; onChange: (ite
   };
 
   return (
-    <section className="fp-detail-sec" aria-labelledby="sh-pdf-h">
-      <h3 id="sh-pdf-h">Your PDF</h3>
-      {item.pdfs.length > 0 && (
-        <ul className="sh-pdfs">
-          {item.pdfs.map((f) => (
-            <li key={f.id}>
-              <Icon name="pdf" />
-              <span className="sh-pdf-name">
-                <Link href={readHref(item.paper.id, f.id, shelfSpace())} prefetch={false} title="Read it">
-                  {f.fileName}
-                </Link>
-                <span className="small">
-                  {[fileSize(f.sizeBytes), f.pageCount && `${f.pageCount} pages`, f.textStatus === 'none' && 'text not available for search'].filter(Boolean).join(' · ')}
-                </span>
-              </span>
-              <a className="icon-btn sh-remove" href={pdfHref(f.id)} target="_blank" rel="noopener noreferrer" aria-label={`Download ${f.fileName}`} title="Download">
-                <Icon name="download" />
-              </a>
-              <button type="button" className="icon-btn sh-remove" onClick={() => remove(f.id, f.fileName)} aria-label={`Delete ${f.fileName}`} title="Delete">
-                <Icon name="trash" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="sh-pdf-attach">
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => input.current?.click()} disabled={!!status}>
-          {status ? <span className="spin" aria-hidden="true" /> : <Icon name="upload" />} {status ?? (item.pdfs.length ? 'Attach another PDF' : 'Attach a PDF')}
+    <section className="sh-det-sec" aria-labelledby="sh-pdf-h">
+      <h3 id="sh-pdf-h">PDF</h3>
+      {item.pdfs.map((f) => (
+        <div key={f.id} className="sh-pdfrow">
+          <Icon name="pdf" />
+          <Link className="sh-pdfrow-name" href={readHref(item.paper.id, f.id, shelfSpace())} prefetch={false} title="Read it">
+            {f.fileName}
+          </Link>
+          <small>{[f.pageCount && `${f.pageCount} pages`, fileSize(f.sizeBytes), f.textStatus === 'none' && 'not searchable'].filter(Boolean).join(' · ')}</small>
+          <a className="sh-ib" href={pdfHref(f.id)} target="_blank" rel="noopener noreferrer" aria-label={`Download ${f.fileName}`} title="Download">
+            <Icon name="download" />
+          </a>
+          <button type="button" className="sh-ib is-danger" onClick={() => remove(f.id, f.fileName)} aria-label={`Delete ${f.fileName}`} title="Delete">
+            <Icon name="trash" />
+          </button>
+        </div>
+      ))}
+      <div>
+        <button type="button" className="sh-pchip is-add" onClick={() => input.current?.click()} disabled={!!status}>
+          {status ? <span className="spin" aria-hidden="true" /> : <Icon name="upload" />} {status ?? (item.pdfs.length ? 'Attach another PDF' : 'Attach your PDF')}
         </button>
         <input
           ref={input}

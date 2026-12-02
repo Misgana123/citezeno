@@ -10,7 +10,7 @@ export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 export type CustomizeView = 'yours' | 'discover';
 export type SettingsTarget = { section: SettingsSection; view?: CustomizeView };
 
-export const SETTINGS_EVENT = 'citezeno:settings';
+export const SETTINGS_EVENT = 'citexiv:settings';
 
 export const openSettings = (section: SettingsSection = 'account', opts: { view?: CustomizeView } = {}) =>
   window.dispatchEvent(new CustomEvent<SettingsTarget>(SETTINGS_EVENT, { detail: { section, ...opts } }));

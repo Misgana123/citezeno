@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 
 /* The steps a deep research run really takes (lib/agent/research.ts):
@@ -16,21 +16,32 @@ const STEPS: { title: string; body: string; at: string; tags?: string[] }[] = [
 ];
 
 /* The deep research panel: the run plays step by step, ends on the finished
-   report, pauses, and starts again. Reduced motion shows the finished run. */
+   report, pauses, and starts again. Reduced motion shows the finished run. It
+   only plays while it's on screen, so it costs nothing while you read the rest. */
 export function DeepRun() {
   const [step, setStep] = useState(0);
+  const [onScreen, setOnScreen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setStep(STEPS.length);
       return;
     }
+    if (!onScreen) return;
     const t = window.setTimeout(() => setStep((s) => (s > STEPS.length ? 0 : s + 1)), step === STEPS.length ? 3200 : 1500);
     return () => window.clearTimeout(t);
-  }, [step]);
+  }, [step, onScreen]);
 
   const done = step >= STEPS.length;
   return (
-    <div className="lp-run" aria-label="An example deep research run">
+    <div ref={ref} className="lp-run" data-paused={onScreen ? undefined : ''} aria-label="An example deep research run">
       <div className="lp-run-top">
         <div>
           <small>DEEP RESEARCH</small>

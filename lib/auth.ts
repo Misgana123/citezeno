@@ -4,6 +4,7 @@ import { nextCookies } from 'better-auth/next-js';
 import { logActivity } from './activity';
 import { twoFactor } from 'better-auth/plugins';
 import { pool } from './db';
+import { trackEvent } from './analytics';
 import { deleteEmail, emailEnabled, resetEmail, sendEmail, verifyEmail, welcomeEmail } from './email';
 import { billing as plans } from './credits/server';
 import { isPackProduct, isPlanProduct, polarPlugin } from './polar';
@@ -24,7 +25,7 @@ async function welcome(user: { email: string; name: string }) {
   try {
     await sendEmail({ to: user.email, ...welcomeEmail(user.name, `${siteURL}/app/citation`, `${siteURL}/pricing`) });
   } catch (e) {
-    console.warn('[citezeno] welcome email failed', e);
+    console.warn('[citexiv] welcome email failed', e);
   }
 }
 
@@ -47,7 +48,7 @@ function origins() {
 }
 
 export const authOptions = {
-  appName: 'Citezeno',
+  appName: 'Citexiv',
   baseURL,
   secret: process.env.BETTER_AUTH_SECRET,
   database: pool,
@@ -125,6 +126,8 @@ export const authOptions = {
         // Google/GitHub accounts arrive already confirmed; email accounts get it after confirming.
         // Without email set up nobody confirms, so welcome them straight away.
         after: async (user) => {
+          // Google/GitHub sign-ups arrive confirmed; email ones don't yet
+          await trackEvent('Sign up', { method: user.emailVerified ? 'social' : 'email' });
           if (user.emailVerified || !emailEnabled) await welcome(user);
         },
       },
@@ -181,7 +184,7 @@ export const authOptions = {
   // nextCookies must stay last
   plugins: [
     // authenticator-app codes with backup codes; trusted devices skip the prompt for 30 days
-    twoFactor({ issuer: 'Citezeno', backupCodeOptions: { amount: 10 } }),
+    twoFactor({ issuer: 'Citexiv', backupCodeOptions: { amount: 10 } }),
     ...(billing ? [billing] : []),
     nextCookies(),
   ],
