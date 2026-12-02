@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: '*', allow: '/', disallow: PRIVATE_PATHS },
       { userAgent: AI_CRAWLERS, allow: '/', disallow: PRIVATE_PATHS },
     ],
-    sitemap: `${siteURL}/sitemap.xml`,
+    sitemap: [`${siteURL}/sitemap.xml`, `${siteURL}/papers/sitemap.xml`],
     host: siteURL,
   };
 }
