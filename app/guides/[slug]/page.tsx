@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation';
 import { DocBlocks } from '@/components/docs/DocBlocks';
 import { JsonLd } from '@/components/JsonLd';
 import { Footer, Nav } from '@/components/Nav';
+import { CitePage } from '@/components/tools/CitePage';
 import { CiteQuick } from '@/components/tools/CiteQuick';
 import '@/components/tools/tools.css';
 import '@/app/docs/docs.css';
 import '@/components/guides/guides.css';
 import { GUIDES, guide } from '@/lib/guides';
-import { articleLd, breadcrumbLd, pageMeta } from '@/lib/seo';
+import { abs, articleLd, breadcrumbLd, pageMeta } from '@/lib/seo';
 
 /* One guide (design 9B): a centred long read with its key takeaways. */
 
@@ -60,6 +61,7 @@ export default async function GuidePage({ params }: Props) {
             <span className="lab">Cite a source in APA</span>
             <CiteQuick styleId="apa" noun="source" placeholder="Paste a DOI, an ISBN or a title" />
           </div>
+          <CitePage title={g.title} url={abs(`/guides/${g.slug}`)} updated={g.updated} />
           <nav className="gd-more" aria-label="More guides">
             <span className="kicker">More guides</span>
             <ul>

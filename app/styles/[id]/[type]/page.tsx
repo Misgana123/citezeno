@@ -5,10 +5,11 @@ import type { CSSProperties } from 'react';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { Footer, Nav } from '@/components/Nav';
+import { CitePage } from '@/components/tools/CitePage';
 import { CiteQuick } from '@/components/tools/CiteQuick';
 import '@/components/tools/tools.css';
 import { FIELD_LABEL, fieldsOf, pattern, patternRules, type Field, type PatternKind } from '@/lib/cite/pattern';
-import { articleLd, breadcrumbLd, pageMeta, sourceGuideDescription } from '@/lib/seo';
+import { abs, articleLd, breadcrumbLd, pageMeta, sourceGuideDescription } from '@/lib/seo';
 import { SOURCE_GUIDES, sourceGuide } from '@/lib/source-guides';
 import { STYLE_GUIDES, STYLE_GUIDES_UPDATED } from '@/lib/style-guides';
 import { ORDER, STYLES, plain, specimen } from '@/lib/styles';
@@ -197,6 +198,9 @@ export default async function SourceTypePage({ params }: Props) {
             </div>
           </aside>
         </section>
+        <div style={{ maxWidth: 760 }}>
+          <CitePage title={`How to cite ${sg.article} ${sg.noun} in ${g.label}`} url={abs(path)} updated={STYLE_GUIDES_UPDATED} />
+        </div>
       </main>
       <Footer />
     </>

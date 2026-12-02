@@ -129,6 +129,13 @@ export default async function StylePage({ params }: Props) {
             <p className="small" style={{ marginTop: 14 }}>
               {g.full}. Used in {g.usedIn}.
             </p>
+            <a className="sg-sheet" href={`/styles/${id}/cheat-sheet.pdf`} target="_blank" rel="noopener">
+              <Icon name="download" />
+              <span>
+                <b>{g.label} cheat sheet</b>
+                <small>One printable page: an example for every source type and the key rules (PDF)</small>
+              </span>
+            </a>
           </div>
           <aside className="sg-cta">
             <h2 className="h3">Stop checking whether citations are real</h2>

@@ -4,9 +4,10 @@ import { notFound } from 'next/navigation';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { Footer, Nav } from '@/components/Nav';
+import { CitePage } from '@/components/tools/CitePage';
 import '@/components/guides/guides.css';
 import { COMPARISONS, comparison } from '@/lib/compare';
-import { breadcrumbLd, pageMeta } from '@/lib/seo';
+import { PAGE_UPDATED, abs, breadcrumbLd, pageMeta } from '@/lib/seo';
 
 /* One comparison (design 10A): what Citexiv does, in a table, then a verdict.
    The other tool gets one neutral line, never claims that could go stale. */
@@ -78,6 +79,7 @@ export default async function ComparisonPage({ params }: Props) {
             Try Citexiv <Icon name="arrow" />
           </Link>
         </section>
+        <CitePage title={x.title} url={abs(`/compare/${x.slug}`)} updated={PAGE_UPDATED.guides} />
         <p className="small cp-other">
           More comparisons:{' '}
           {others.map((o) => (

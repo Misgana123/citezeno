@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...FEATURES.map((f) => page(`/${f.slug}`, PAGE_UPDATED.features, 0.9, 'monthly')),
     page('/styles', PAGE_UPDATED.styles, 0.9, 'monthly'),
     ...Object.keys(STYLE_GUIDES).map((id) => page(`/styles/${id}`, STYLE_GUIDES_UPDATED, 0.8, 'monthly')),
+    ...Object.keys(STYLE_GUIDES).map((id) => page(`/styles/${id}/cheat-sheet.pdf`, STYLE_GUIDES_UPDATED, 0.6, 'yearly')),
     ...Object.keys(STYLE_GUIDES).flatMap((id) => SOURCE_GUIDES.map((sg) => page(`/styles/${id}/${sg.slug}`, STYLE_GUIDES_UPDATED, 0.7, 'monthly'))),
     page('/tools', PAGE_UPDATED.tools, 0.8, 'monthly'),
     ...['citation-checker', 'doi-to-citation', 'bibtex-converter', 'ris-converter'].map((t) => page(`/tools/${t}`, PAGE_UPDATED.tools, 0.8, 'monthly')),
